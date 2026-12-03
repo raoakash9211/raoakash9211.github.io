@@ -1,50 +1,72 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function getHtmlInputs() {
+  const inputs: Record<string, string> = {
+    main: path.resolve(__dirname, 'index.html'),
+    about: path.resolve(__dirname, 'about-us.html'),
+    products: path.resolve(__dirname, 'products.html'),
+    blog: path.resolve(__dirname, 'blog.html'),
+    contact: path.resolve(__dirname, 'contact-us.html'),
+  };
+
+  for (const folder of ['products', 'blog']) {
+    const dir = path.resolve(__dirname, folder);
+    if (fs.existsSync(dir)) {
+      for (const file of fs.readdirSync(dir)) {
+        if (file.endsWith('.html')) {
+          inputs[`${folder}/${file.replace(/\.html$/, '')}`] = path.join(dir, file);
+        }
+      }
+    }
+  }
+  return inputs;
+}
+
 export default defineConfig(() => {
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base: './',
+    build: {
+      rollupOptions: {
+        input: getHtmlInputs(),
+      },
+    },
     plugins: [
-      react(),
-      tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-static-site-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          if (!fs.existsSync(distDir)) return;
+
+          for (const dirName of ['css', 'js', 'assets']) {
+            const srcDir = path.resolve(__dirname, dirName);
+            const destDir = path.resolve(distDir, dirName);
+            if (fs.existsSync(srcDir)) {
+              fs.cpSync(srcDir, destDir, {recursive: true, force: true});
+            }
           }
-          // Copy compiled index.html to 404.html so direct deep-link visits on GitHub Pages work
-          const indexHtml = path.resolve(distDir, 'index.html');
-          const notFoundHtml = path.resolve(distDir, '404.html');
-          if (fs.existsSync(indexHtml)) {
-            fs.copyFileSync(indexHtml, notFoundHtml);
+
+          for (const fileName of [
+            'Vista-Scaffoldings-Product-Catalogue.pdf',
+            'robots.txt',
+            'sitemap.xml',
+          ]) {
+            const srcFile = path.resolve(__dirname, fileName);
+            const destFile = path.resolve(distDir, fileName);
+            if (fs.existsSync(srcFile)) {
+              fs.copyFileSync(srcFile, destFile);
+            }
           }
         },
       },
     ],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

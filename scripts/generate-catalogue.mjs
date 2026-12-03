@@ -165,7 +165,7 @@ doc.setFontSize(8.5);
 doc.text('Phone / WhatsApp: +91 7056400331  |  Location: Gurgaon, Haryana, India', 23, y + 20);
 doc.text('Email: vistascaffoldings@gmail.com  |  GSTIN: [To be updated]  |  Full Specs on Enquiry', 23, y + 27);
 
-const outDir = path.resolve('public');
+const outDir = path.resolve('.');
 fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, 'Vista-Scaffoldings-Product-Catalogue.pdf');
 const pdfBytes = Buffer.from(doc.output('arraybuffer'));
