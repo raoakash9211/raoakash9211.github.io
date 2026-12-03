@@ -36,7 +36,7 @@ export const companyData = {
     minimumOrderPolicy: 'No minimum order requirement, subject to product and order confirmation.',
   },
   catalogue: {
-    filePath: '/Vista-Scaffoldings-Product-Catalogue.pdf',
+    filePath: `${import.meta.env.BASE_URL}Vista-Scaffoldings-Product-Catalogue.pdf`,
     fileName: 'Vista-Scaffoldings-Product-Catalogue.pdf',
     versionLabel: '2026 Corporate Product Overview',
   },
