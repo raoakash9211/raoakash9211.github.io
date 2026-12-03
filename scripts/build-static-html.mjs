@@ -7,15 +7,12 @@ const company = {
   establishedYear: 2026,
   businessType: 'Manufacturer and supplier of shuttering and scaffolding products',
   locationShort: 'Gurgaon, Haryana, India',
-  officePlaceholder: '[Registered Office Address — Gurgaon, Haryana, India (To be updated)]',
-  factoryPlaceholder: '[Manufacturing Facility Address — Gurgaon, Haryana, India (To be updated)]',
   market: 'All India',
   phoneDisplay: '+91 7056400331',
   phoneHref: 'tel:+917056400331',
   whatsappHref: 'https://wa.me/917056400331',
   email: 'vistascaffoldings@gmail.com',
   emailHref: 'mailto:vistascaffoldings@gmail.com',
-  gstPlaceholder: '[GSTIN: To be updated]',
   minOrderPolicy: 'No minimum order requirement, subject to product and order confirmation.',
   catalogueFile: 'Vista-Scaffoldings-Product-Catalogue.pdf',
 };
@@ -166,8 +163,8 @@ const products = [
     name: 'Scaffolding Standards',
     category: 'Scaffolding Systems',
     featured: false,
-    image: null,
-    imageAlt: 'Technical elevation schematic of vertical Scaffolding Standards with cup nodes',
+    image: 'assets/images/product_standards_ledgers_1796295272364.jpg',
+    imageAlt: 'Vertical steel Cuplock Scaffolding Standards with fixed and captive cup joints',
     schematic: 'standard',
     short: 'Vertical load-bearing steel posts fitted with fixed bottom cups and captive top cups at regular intervals.',
     overview: 'Scaffolding Standards serve as the primary vertical structural columns of a Cuplock scaffolding grid, transferring deck and shoring loads down to the base jacks.',
@@ -200,8 +197,8 @@ const products = [
     name: 'Scaffolding Ledgers',
     category: 'Scaffolding Systems',
     featured: false,
-    image: null,
-    imageAlt: 'Technical elevation schematic of horizontal Scaffolding Ledgers with forged end blades',
+    image: 'assets/images/product_standards_ledgers_1796295272364.jpg',
+    imageAlt: 'Horizontal steel Scaffolding Ledgers with forged blade ends for Cuplock assembly',
     schematic: 'ledger',
     short: 'Horizontal steel tie members with forged blade ends that lock securely into Cuplock standard cups.',
     overview: 'Scaffolding Ledgers provide horizontal bracing and bay spacing between vertical standards, locking firmly into the cup assembly to create a rigid grid.',
@@ -232,8 +229,8 @@ const products = [
     name: 'U Jacks',
     category: 'Jacks & Supports',
     featured: false,
-    image: null,
-    imageAlt: 'Technical elevation schematic of adjustable steel U Jack with threaded collar nut',
+    image: 'assets/images/product_u_base_jacks_1796295273444.jpg',
+    imageAlt: 'Adjustable threaded steel U Jacks with heavy-duty U-head saddle cradles',
     schematic: 'u-jack',
     short: 'Adjustable threaded U-head jacks placed atop scaffolding standards to cradle primary timber or MS channel beams.',
     overview: 'U Jacks provide fine height leveling and positive lateral cradling for primary beams and MS channels at the top of a scaffolding shoring grid.',
@@ -264,8 +261,8 @@ const products = [
     name: 'Base Jacks',
     category: 'Jacks & Supports',
     featured: false,
-    image: null,
-    imageAlt: 'Technical elevation schematic of adjustable steel Base Jack with flat base plate',
+    image: 'assets/images/product_u_base_jacks_1796295273444.jpg',
+    imageAlt: 'Adjustable threaded steel Base Jacks with flat square foundation plates',
     schematic: 'base-jack',
     short: 'Threaded steel foundation jacks with flat load-bearing plates for leveling scaffolding towers on uneven ground.',
     overview: 'Base Jacks anchor the foot of vertical scaffolding standards, distributing structural loads evenly onto concrete slabs, sole plates, or prepared ground.',
@@ -360,8 +357,8 @@ const products = [
     name: 'Joint Pins',
     category: 'Structural & Accessories',
     featured: false,
-    image: null,
-    imageAlt: 'Technical elevation schematic of steel scaffolding Joint Pin with locking pin aperture',
+    image: 'assets/images/product_accessories_pins_1796295273445.jpg',
+    imageAlt: 'Steel scaffolding Joint Pins with locking clips and vertical coupling pins',
     schematic: 'joint-pin',
     short: 'Expanding or spigot-style steel coupling pins for vertical alignment of scaffolding standards and tubes.',
     overview: 'Joint Pins align and connect vertical scaffolding tubes end-to-end when extending scaffolding towers across multiple height tiers.',
@@ -392,8 +389,8 @@ const products = [
     name: 'Scaffolding Accessories',
     category: 'Structural & Accessories',
     featured: false,
-    image: null,
-    imageAlt: 'Technical schematic showing scaffolding couplers, tie rod, wing nut, and shuttering clamps',
+    image: 'assets/images/product_accessories_pins_1796295273445.jpg',
+    imageAlt: 'Steel scaffolding couplers, tie rods, wing nuts, joint pins, and shuttering clamps',
     schematic: 'accessories',
     short: 'Couplers, clamps, tie rods, wing nuts, anchor nuts, and fastening hardware for complete formwork and scaffolding erection.',
     overview: 'A complete range of steel scaffolding couplers, formwork tie systems, and site hardware to keep shuttering panels and tubular grids tightly secured.',
@@ -688,18 +685,16 @@ function schematicSvg(type, label) {
   </div>`;
 }
 
-function facilityBox(title, desc) {
-  return `<div class="facility-placeholder" role="img" aria-label="${title} — replaceable facility photograph placeholder">
-    <div class="facility-top"><span>GURGAON, HARYANA</span><span>PHOTO SLOT</span></div>
-    <div class="facility-center">
-      <div class="facility-icon-box">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
-      </div>
-      <h3 style="font-size:1rem;font-weight:700;">${title}</h3>
-      <p style="margin-top:0.375rem;font-size:0.75rem;color:#475569;max-width:18rem;margin-left:auto;margin-right:auto;">${desc}</p>
+function facilityCard(imagePath, title, desc, showDesc = true) {
+  return `<figure class="card" style="margin:0;">
+    <div class="card-media">
+      <img src="${imagePath}" alt="${title}" loading="lazy" />
     </div>
-    <div class="facility-bottom"><span>Photo Slot Pending Upload</span><span>assets/images/</span></div>
-  </div>`;
+    <figcaption style="padding:1rem;">
+      <div style="font-size:${showDesc ? '0.9375rem' : '0.875rem'};font-weight:${showDesc ? '700' : '600'};color:#0b1f3a;">${title}</div>
+      ${showDesc ? `<p style="margin-top:0.25rem;font-size:0.8125rem;color:#475569;">${desc}</p>` : ''}
+    </figcaption>
+  </figure>`;
 }
 
 function productCardHtml(p, prefix, filterAttrs = false) {
@@ -860,11 +855,9 @@ ${content}
             <h3 class="footer-heading">Enquiries &amp; Office</h3>
             <div style="display:flex;flex-direction:column;gap:0.625rem;font-size:0.875rem;">
               <p>${company.locationShort}</p>
-              <p style="font-size:0.75rem;color:#94a3b8;">${company.officePlaceholder}</p>
               <a href="${company.phoneHref}" class="tabular-nums" style="color:#ffffff;font-weight:600;">${company.phoneDisplay}</a>
               <a href="${waDefault}" target="_blank" rel="noopener noreferrer" style="color:#e2e8f0;text-decoration:underline;text-underline-offset:4px;">WhatsApp Sales Team</a>
               <a href="${company.emailHref}" style="font-size:0.75rem;color:#cbd5e1;word-break:break-all;">${company.email}</a>
-              <p style="font-size:0.75rem;color:#94a3b8;">${company.gstPlaceholder}</p>
             </div>
           </div>
         </div>
@@ -954,7 +947,7 @@ const homeContent = `
             </div>
           </div>
           <div class="col-span-6">
-            ${facilityBox('Gurgaon Manufacturing Facility', 'Facility exterior & fabrication bay photograph (replace slot when supplied)')}
+            ${facilityCard('./assets/images/facility_manufacturing_bay_1796295271909.jpg', 'Gurgaon Manufacturing Facility', 'In-house fabrication bay for MS shuttering plates, Cuplock grids, and prop jacks')}
           </div>
         </div>
       </section>
@@ -1004,15 +997,15 @@ const homeContent = `
           <div style="margin-bottom:2.5rem;">
             <p class="kicker">Visual Showcase</p>
             <h2 class="section-title">Product &amp; Manufacturing Gallery</h2>
-            <p class="section-lead" style="font-size:0.875rem;">Studio product visuals alongside designated Gurgaon facility photography slots ready for on-site factory photos.</p>
+            <p class="section-lead" style="font-size:0.875rem;">Studio product visuals alongside views from our Gurgaon manufacturing facility, welding line, and dispatch bay.</p>
           </div>
           <div class="grid-3">
             <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_shuttering_plates_1796264698249.jpg" alt="MS Shuttering Plates stacked neatly" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">MS Shuttering Plates</figcaption></figure>
             <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_cuplock_scaffolding_1796264699898.jpg" alt="Cuplock Scaffolding standard and ledger assembly" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Cuplock Node Assembly</figcaption></figure>
             <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_prop_jacks_1796264699681.jpg" alt="Adjustable Prop Jacks and U-head jacks" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Adjustable Prop Jacks &amp; U-Jacks</figcaption></figure>
             <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_steel_channels_walkway_1796264699844.jpg" alt="MS Channels, MS Challi Walkway, and Joint Pins" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">MS Channels, Walkways &amp; Joint Pins</figcaption></figure>
-            ${facilityBox('Fabrication & Welding Line', 'In-house welding, forming & finishing line photograph (awaiting supplied media)')}
-            ${facilityBox('Quality Check & Dispatch Bay', 'Finished goods inspection & All-India dispatch yard photograph (awaiting supplied media)')}
+            ${facilityCard('./assets/images/facility_welding_line_1796295271615.jpg', 'Fabrication & Welding Line', '', false)}
+            ${facilityCard('./assets/images/facility_dispatch_yard_1796295272317.jpg', 'Quality Check & Dispatch Bay', '', false)}
           </div>
         </div>
       </section>
@@ -1102,7 +1095,7 @@ const aboutContent = `
             </div>
           </div>
           <div class="col-span-6">
-            ${facilityBox('Gurgaon Manufacturing Facility', 'Facility exterior & fabrication bay photograph (awaiting supplied media)')}
+            ${facilityCard('./assets/images/facility_manufacturing_bay_1796295271909.jpg', 'Gurgaon Manufacturing Facility', 'In-house steel fabrication floor for shuttering plates and scaffolding systems')}
           </div>
         </div>
       </section>
@@ -1137,8 +1130,8 @@ const aboutContent = `
             <div class="card" style="padding:1.5rem;background:#f8fafc;"><h3 style="font-size:1.125rem;font-weight:700;">Direct Team Access</h3><p style="margin-top:0.625rem;font-size:0.875rem;color:#475569;">Speak directly with our Gurgaon sales desk regarding specifications, pricing, and dispatch timelines.</p><div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;"><a href="${company.phoneHref}" class="text-link tabular-nums">${company.phoneDisplay}</a><a href="${company.emailHref}" class="text-link" style="font-size:0.8125rem;">${company.email}</a></div></div>
           </div>
           <div class="grid-2" style="margin-top:2.5rem;">
-            ${facilityBox('Fabrication & Welding Line', 'In-house welding, forming & finishing line photograph (awaiting supplied media)')}
-            ${facilityBox('Quality Check & Dispatch Bay', 'Finished goods inspection & All-India dispatch yard photograph (awaiting supplied media)')}
+            ${facilityCard('./assets/images/facility_welding_line_1796295271615.jpg', 'Fabrication & Welding Line', 'Fixture-guided welding, forming & finishing workflow for consistent site fitment')}
+            ${facilityCard('./assets/images/facility_dispatch_yard_1796295272317.jpg', 'Quality Check & Dispatch Bay', 'Finished goods inspection and bundled All-India dispatch readiness')}
           </div>
         </div>
       </section>
@@ -1507,13 +1500,11 @@ const contactContent = `
                 <div>
                   <p class="kicker" style="margin-bottom:0.25rem;">Location</p>
                   <p style="font-weight:600;color:#0f172a;">${company.locationShort}</p>
-                  <p style="margin-top:0.25rem;font-size:0.75rem;color:#64748b;">${company.officePlaceholder}</p>
-                  <p style="margin-top:0.25rem;font-size:0.75rem;color:#64748b;">${company.factoryPlaceholder}</p>
+                  <p style="margin-top:0.25rem;font-size:0.75rem;color:#64748b;">Own Manufacturing Facility · Gurgaon, Haryana</p>
                 </div>
                 <div>
-                  <p class="kicker" style="margin-bottom:0.25rem;">Email &amp; Tax Details</p>
+                  <p class="kicker" style="margin-bottom:0.25rem;">Email</p>
                   <a href="${company.emailHref}" style="font-weight:600;color:#0b1f3a;word-break:break-all;">${company.email}</a>
-                  <p style="margin-top:0.375rem;font-size:0.75rem;color:#64748b;">${company.gstPlaceholder}</p>
                 </div>
               </div>
             </div>
