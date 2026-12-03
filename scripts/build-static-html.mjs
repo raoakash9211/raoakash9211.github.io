@@ -709,6 +709,7 @@ function productCardHtml(p, prefix, filterAttrs = false) {
   const attrs = filterAttrs
     ? ` data-product-card data-category="${p.category}" data-search="${p.name} ${p.category} ${p.short}"`
     : '';
+  const waCardUrl = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Vista Scaffoldings, I would like details for ${p.name}.`)}`;
   return `<article class="card card-interactive"${attrs}>
     <a href="${prefix}products/${p.slug}.html" class="card-media" aria-label="View details for ${p.name}">${visual}</a>
     <div class="card-body">
@@ -717,13 +718,14 @@ function productCardHtml(p, prefix, filterAttrs = false) {
       <p class="card-text">${p.short}</p>
       <div class="card-footer">
         <a href="${prefix}products/${p.slug}.html" class="text-link">View Details &rarr;</a>
-        <a href="${prefix}contact-us.html?product=${encodeURIComponent(p.name)}" class="btn btn-primary btn-sm">Enquire Now</a>
+        <a href="${waCardUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
       </div>
     </div>
   </article>`;
 }
 
 function catalogueSectionHtml(prefix, compact = false) {
+  const waCatalogueUrl = `${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, please share product details and pricing.')}`;
   return `<section class="bg-navy ${compact ? 'section-sm' : 'section'}" aria-labelledby="catalogue-heading">
     <div class="container">
       <div class="grid-split-12" style="align-items:center;">
@@ -734,7 +736,10 @@ function catalogueSectionHtml(prefix, compact = false) {
         </div>
         <div class="col-span-4" style="display:flex;flex-direction:column;gap:0.75rem;">
           <a href="${prefix}${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-white btn-lg">Download Catalogue (PDF)</a>
-          <a href="${prefix}contact-us.html" class="btn btn-outline-dark">Request Custom Spec Sheet &rarr;</a>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+            <a href="${company.phoneHref}" class="btn btn-outline-dark">Call Now</a>
+            <a href="${waCatalogueUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
@@ -807,9 +812,8 @@ function pageShell({ prefix, activeNav, title, description, ogType = 'website', 
           ${navLinksHtml}
         </nav>
         <div class="mobile-drawer-actions">
-          <a href="${prefix}contact-us.html" class="btn btn-primary" style="width:100%;">Request a Quote</a>
           <div class="mobile-drawer-row">
-            <a href="${company.phoneHref}" class="btn btn-outline">Call Now</a>
+            <a href="${company.phoneHref}" class="btn btn-primary">Call Now</a>
             <a href="${waDefault}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
           </div>
         </div>
@@ -889,7 +893,8 @@ const homeContent = `
             <p class="hero-subtitle">Manufacturing reliable shuttering and scaffolding solutions for India's growing construction and infrastructure industry.</p>
             <div class="hero-cta-row">
               <a href="./products.html" class="btn btn-white btn-lg">Explore Products &rarr;</a>
-              <a href="./contact-us.html" class="btn btn-outline-dark btn-lg">Request a Quote</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
+              <a href="${company.phoneHref}" class="btn btn-outline-dark btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
             </div>
             <div class="hero-facts">
               <div><p class="hero-fact-label">Manufacturing</p><p class="hero-fact-value">Own Facility, Gurgaon</p></div>
@@ -1021,8 +1026,8 @@ const homeContent = `
               <p class="section-lead">Need non-standard shuttering plate sizes, tailored Cuplock bay lengths, specific U-jack saddle widths, or cut-to-length MS channels? Share your project drawings or requirements with our team. ${company.minOrderPolicy}</p>
             </div>
             <div class="col-span-4" style="display:flex;flex-direction:column;gap:0.75rem;justify-content:center;">
-              <a href="./contact-us.html?type=Custom%20Manufacturing" class="btn btn-primary btn-lg">Discuss Custom Order</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to discuss a custom manufacturing requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Specifications</a>
+              <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to discuss a custom manufacturing requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Us</a>
             </div>
           </div>
         </div>
@@ -1147,8 +1152,8 @@ const aboutContent = `
             <p style="margin-top:0.25rem;font-size:0.875rem;color:#475569;">${company.minOrderPolicy}</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-            <a href="./products.html" class="btn btn-outline">Browse Products</a>
-            <a href="./contact-us.html" class="btn btn-primary">Request a Quote &rarr;</a>
+            <a href="${company.phoneHref}" class="btn btn-primary tabular-nums">Call ${company.phoneDisplay}</a>
+            <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to discuss a project or dealership requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Us</a>
           </div>
         </div>
       </section>`;
@@ -1172,7 +1177,10 @@ const productsContent = `
               <h1>Shuttering &amp; Scaffolding Product Catalogue</h1>
               <p class="page-banner-lead">Manufactured and supplied across India from our Gurgaon facility. Custom dimensions available upon order confirmation.</p>
             </div>
-            <a href="./contact-us.html" class="btn btn-white btn-lg">Request Bulk / Custom Quote &rarr;</a>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a href="${company.phoneHref}" class="btn btn-white btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to enquire about your products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
+            </div>
           </div>
         </div>
       </section>
@@ -1250,9 +1258,8 @@ products.forEach((p) => {
               <p><strong style="color:#0b1f3a;">Order Policy:</strong> ${company.minOrderPolicy}</p>
             </div>
             <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
-              <a href="../contact-us.html?product=${encodeURIComponent(p.name)}" class="btn btn-primary btn-lg">Request a Quote &rarr;</a>
-              <a href="${waProd}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Enquiry</a>
-              <a href="${company.phoneHref}" class="btn btn-outline btn-lg tabular-nums">${company.phoneDisplay}</a>
+              <a href="${waProd}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">WhatsApp Us</a>
+              <a href="${company.phoneHref}" class="btn btn-outline btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
             </div>
           </div>
         </div>
@@ -1422,9 +1429,12 @@ blogArticles.forEach((a) => {
           <div class="bg-navy" style="margin-top:2.5rem;padding:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
             <div>
               <h2 style="font-size:1.25rem;font-weight:700;color:#ffffff;">Need Pricing or Custom Sizing for Your Site?</h2>
-              <p style="margin-top:0.25rem;font-size:0.875rem;color:#cbd5e1;">Contact our Gurgaon team for direct manufacturer quotations across India.</p>
+              <p style="margin-top:0.25rem;font-size:0.875rem;color:#cbd5e1;">Call or WhatsApp our Gurgaon team for direct manufacturer support across India.</p>
             </div>
-            <a href="../contact-us.html" class="btn btn-white">Request a Quote</a>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a href="${company.phoneHref}" class="btn btn-white tabular-nums">Call ${company.phoneDisplay}</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to discuss pricing and sizing for my project.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">WhatsApp Us</a>
+            </div>
           </div>
         </div>
       </article>
@@ -1463,7 +1473,7 @@ blogArticles.forEach((a) => {
 });
 
 // 7. CONTACT US PAGE (contact-us.html)
-const enquiryTypes = [
+const enquiryTopics = [
   'Product Enquiry',
   'Bulk Manufacturing Order',
   'Wholesale Supply',
@@ -1472,21 +1482,21 @@ const enquiryTypes = [
   'Project-Based Supply',
   'Export Enquiry',
 ];
-const directWa = `${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to request a quote for shuttering/scaffolding products.')}`;
+const directWa = `${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}`;
 
 const contactContent = `
       <section class="page-banner">
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Contact Us</li></ol></nav>
-          <h1>Contact Us &amp; Request a Quote</h1>
-          <p class="page-banner-lead">Reach our Gurgaon team for standard product enquiries, bulk manufacturing, wholesale or dealer partnerships, custom fabrication, or project supply across India.</p>
+          <h1>Contact Us</h1>
+          <p class="page-banner-lead">Call or WhatsApp our Gurgaon team directly for product details, bulk manufacturing, wholesale or dealer partnerships, custom fabrication, or project supply across India.</p>
         </div>
       </section>
 
       <section class="section bg-white">
         <div class="container grid-split-12" style="align-items:start;">
-          <div class="col-span-5" style="display:flex;flex-direction:column;gap:1.5rem;">
-            <div class="card" style="padding:1.75rem;background:#f8fafc;">
+          <div class="col-span-6" style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="card" style="padding:2rem;background:#f8fafc;">
               <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1.25rem;">Direct Business Contact</h2>
               <div style="display:flex;flex-direction:column;gap:1.25rem;font-size:0.875rem;">
                 <div>
@@ -1501,112 +1511,34 @@ const contactContent = `
                   <p style="margin-top:0.25rem;font-size:0.75rem;color:#64748b;">${company.factoryPlaceholder}</p>
                 </div>
                 <div>
-                  <p class="kicker" style="margin-bottom:0.5rem;">Phone, WhatsApp &amp; Email</p>
-                  <div style="display:flex;flex-direction:column;gap:0.625rem;">
-                    <a href="${company.phoneHref}" class="btn btn-primary tabular-nums" style="width:100%;">Call ${company.phoneDisplay}</a>
-                    <a href="${directWa}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">WhatsApp Enquiry</a>
-                    <a href="${company.emailHref}" class="btn btn-outline" style="width:100%;word-break:break-all;">${company.email}</a>
-                  </div>
-                </div>
-                <div style="padding-top:1rem;border-top:1px solid #e2e8f0;font-size:0.75rem;color:#64748b;">
-                  <p>${company.gstPlaceholder}</p>
+                  <p class="kicker" style="margin-bottom:0.25rem;">Email &amp; Tax Details</p>
+                  <a href="${company.emailHref}" style="font-weight:600;color:#0b1f3a;word-break:break-all;">${company.email}</a>
+                  <p style="margin-top:0.375rem;font-size:0.75rem;color:#64748b;">${company.gstPlaceholder}</p>
                 </div>
               </div>
             </div>
 
             <div class="card" style="padding:1.5rem;font-size:0.875rem;color:#475569;display:flex;flex-direction:column;gap:0.75rem;">
-              <h3 style="font-size:1rem;font-weight:700;">Order &amp; Enquiry Notes</h3>
+              <h3 style="font-size:1rem;font-weight:700;">Order &amp; Supply Notes</h3>
               <p><strong style="color:#0f172a;">Minimum Order:</strong> ${company.minOrderPolicy}</p>
-              <p><strong style="color:#0f172a;">Export Enquiries:</strong> Visitors seeking international shipments may select <em>Export Enquiry</em> in the form to submit their requirement for review and feasibility assessment.</p>
+              <p><strong style="color:#0f172a;">Export Enquiries:</strong> Visitors seeking international shipments may contact us via Call or WhatsApp for feasibility review.</p>
             </div>
           </div>
 
-          <div class="col-span-7">
+          <div class="col-span-6" style="display:flex;flex-direction:column;gap:1.5rem;">
             <div class="card" style="padding:2rem;">
-              <h2 style="font-size:1.5rem;font-weight:700;">Send Your Requirement</h2>
-              <p style="margin-top:0.375rem;font-size:0.875rem;color:#475569;">Complete the fields below to prepare a structured enquiry for direct WhatsApp or email dispatch to our sales team.</p>
+              <h2 style="font-size:1.5rem;font-weight:700;">Speak With Our Sales Team</h2>
+              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">Connect directly via phone call or WhatsApp for immediate assistance with product specifications, custom dimensions, and All-India dispatch.</p>
 
-              <form id="enquiry-form" novalidate style="margin-top:1.5rem;display:flex;flex-direction:column;gap:1.25rem;">
-                <div class="form-grid-2">
-                  <div>
-                    <label for="enquiry-name" class="form-label">Name *</label>
-                    <input id="enquiry-name" type="text" required class="form-control" placeholder="Your full name" />
-                    <p id="err-name" class="field-error"></p>
-                  </div>
-                  <div>
-                    <label for="enquiry-company" class="form-label">Company Name</label>
-                    <input id="enquiry-company" type="text" class="form-control" placeholder="Company or firm name" />
-                  </div>
-                </div>
+              <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
+                <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums" style="width:100%;">Call ${company.phoneDisplay}</a>
+                <a href="${directWa}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" style="width:100%;">WhatsApp ${company.phoneDisplay}</a>
+              </div>
 
-                <div class="form-grid-2">
-                  <div>
-                    <label for="enquiry-phone" class="form-label">Phone Number *</label>
-                    <input id="enquiry-phone" type="tel" required class="form-control" placeholder="+91 XXXXX XXXXX" />
-                    <p id="err-phone" class="field-error"></p>
-                  </div>
-                  <div>
-                    <label for="enquiry-email" class="form-label">Email Address</label>
-                    <input id="enquiry-email" type="email" class="form-control" placeholder="name@company.com" />
-                    <p id="err-email" class="field-error"></p>
-                  </div>
-                </div>
-
-                <div class="form-grid-2">
-                  <div>
-                    <label for="enquiry-city" class="form-label">City / State *</label>
-                    <input id="enquiry-city" type="text" required class="form-control" placeholder="e.g. Gurgaon, Haryana" />
-                    <p id="err-city" class="field-error"></p>
-                  </div>
-                  <div>
-                    <label for="enquiry-quantity" class="form-label">Quantity Required</label>
-                    <input id="enquiry-quantity" type="text" class="form-control" placeholder="e.g. 500 plates / 200 props" />
-                  </div>
-                </div>
-
-                <div class="form-grid-2">
-                  <div>
-                    <label for="enquiry-product" class="form-label">Product Interested In</label>
-                    <select id="enquiry-product" class="form-control">
-                      <option value="General / Multiple Products">General / Multiple Products</option>
-                      ${products.map((p) => `<option value="${p.name}">${p.name}</option>`).join('\n                      ')}
-                    </select>
-                  </div>
-                  <div>
-                    <label for="enquiry-type" class="form-label">Type of Enquiry</label>
-                    <select id="enquiry-type" class="form-control">
-                      ${enquiryTypes.map((t) => `<option value="${t}">${t}</option>`).join('\n                      ')}
-                    </select>
-                  </div>
-                </div>
-
-                <div id="export-enquiry-note" style="display:none;padding:0.875rem;background:#f8fafc;border:1px solid #e2e8f0;font-size:0.75rem;color:#334155;">
-                  Note: Export enquiries are reviewed individually by our Gurgaon team to assess product suitability and dispatch logistics.
-                </div>
-
-                <div>
-                  <label for="enquiry-message" class="form-label">Message / Specifications *</label>
-                  <textarea id="enquiry-message" rows="4" required class="form-control" placeholder="Share required sizes, delivery location, or custom manufacturing details..."></textarea>
-                  <p id="err-message" class="field-error"></p>
-                </div>
-
-                <p style="font-size:0.75rem;color:#64748b;">
-                  Privacy Note: Your contact details are used solely to respond to your enquiry. This static site prepares your enquiry directly for WhatsApp or email transmission and does not store personal data on external third-party servers.
-                </p>
-
-                <div>
-                  <button type="submit" class="btn btn-primary btn-lg">Prepare Enquiry for Dispatch</button>
-                </div>
-              </form>
-
-              <div id="enquiry-summary-panel" class="summary-box" style="display:none;">
-                <h3 style="font-size:1rem;font-weight:700;">Your Enquiry Summary Is Ready to Send</h3>
-                <p style="margin-top:0.25rem;font-size:0.75rem;color:#475569;">Choose WhatsApp or Email below to send your pre-filled enquiry directly to ${company.name} (${company.phoneDisplay} / ${company.email}).</p>
-                <pre id="enquiry-summary-text" class="summary-pre"></pre>
-                <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
-                  <a id="send-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send via WhatsApp</a>
-                  <a id="send-email-btn" href="#" class="btn btn-outline">Send via Email</a>
-                  <button type="button" id="copy-summary-btn" class="btn btn-outline">Copy Summary</button>
+              <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+                <p class="kicker" style="margin-bottom:0.75rem;">Quick WhatsApp Topics</p>
+                <div class="grid-2" style="gap:0.625rem;">
+                  ${enquiryTopics.map((topic) => `<a href="${company.whatsappHref}?text=${encodeURIComponent(`Hello Vista Scaffoldings, I would like to discuss a ${topic}.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="justify-content:flex-start;">${topic} &rarr;</a>`).join('\n                  ')}
                 </div>
               </div>
             </div>
@@ -1617,8 +1549,8 @@ const contactContent = `
 fs.writeFileSync('contact-us.html', pageShell({
   prefix: './',
   activeNav: 'contact',
-  title: `Contact Us | Request a Quote — ${company.name}`,
-  description: `Contact ${company.name} in Gurgaon, Haryana for product enquiries, bulk orders, wholesale supply, dealer enquiries, or custom manufacturing. Call or WhatsApp +91 7056400331 or email vistascaffoldings@gmail.com.`,
+  title: `Contact Us | ${company.name} — Gurgaon, Haryana`,
+  description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at +91 7056400331 or email vistascaffoldings@gmail.com for shuttering and scaffolding supply across India.`,
   content: contactContent,
 }));
 
