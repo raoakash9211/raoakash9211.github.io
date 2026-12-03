@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/about-us</loc><priority>0.8</priority></url>
+  <url><loc>/products</loc><priority>0.9</priority></url>
+  <url><loc>/blog</loc><priority>0.8</priority></url>
+  <url><loc>/contact-us</loc><priority>0.9</priority></url>
+
+  <!-- Product Detail Pages -->
+  <url><loc>/products/ms-shuttering-plates</loc><priority>0.8</priority></url>
+  <url><loc>/products/adjustable-prop-jacks</loc><priority>0.8</priority></url>
+  <url><loc>/products/cuplock-scaffolding</loc><priority>0.8</priority></url>
+  <url><loc>/products/scaffolding-standards</loc><priority>0.8</priority></url>
+  <url><loc>/products/scaffolding-ledgers</loc><priority>0.8</priority></url>
+  <url><loc>/products/u-jacks</loc><priority>0.8</priority></url>
+  <url><loc>/products/base-jacks</loc><priority>0.8</priority></url>
+  <url><loc>/products/ms-channels</loc><priority>0.8</priority></url>
+  <url><loc>/products/ms-challi-walkway</loc><priority>0.8</priority></url>
+  <url><loc>/products/joint-pins</loc><priority>0.8</priority></url>
+  <url><loc>/products/scaffolding-accessories</loc><priority>0.8</priority></url>
+
+  <!-- Blog Articles -->
+  <url><loc>/blog/shuttering-materials-and-their-applications</loc><priority>0.7</priority></url>
+  <url><loc>/blog/types-of-scaffolding-used-in-construction</loc><priority>0.7</priority></url>
+  <url><loc>/blog/cuplock-scaffolding-guide</loc><priority>0.7</priority></url>
+  <url><loc>/blog/adjustable-prop-jack-applications</loc><priority>0.7</priority></url>
+  <url><loc>/blog/how-to-choose-shuttering-plates</loc><priority>0.7</priority></url>
+  <url><loc>/blog/scaffolding-safety-and-maintenance</loc><priority>0.7</priority></url>
+  <url><loc>/blog/manufacturing-of-scaffolding-products</loc><priority>0.7</priority></url>
+  <url><loc>/blog/shuttering-and-scaffolding-procurement-guide</loc><priority>0.7</priority></url>
+</urlset>
