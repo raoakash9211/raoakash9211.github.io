@@ -1,8 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 
+const siteDomain = fs.existsSync('CNAME')
+  ? fs.readFileSync('CNAME', 'utf8').trim() || 'elegantscaffoldings.com'
+  : 'elegantscaffoldings.com';
+
 const company = {
   name: 'Elegant Scaffoldings',
+  siteUrl: `https://${siteDomain}`,
   positioning: "India's Largest Shuttering & Scaffolding Manufacturer",
   establishedYear: 2026,
   businessType: 'Manufacturer and supplier of shuttering and scaffolding products',
@@ -736,7 +741,19 @@ function catalogueSectionHtml(prefix, compact = false) {
   </section>`;
 }
 
-function pageShell({ prefix, activeNav, title, description, ogType = 'website', jsonLd = null, content }) {
+function pageShell({
+  prefix,
+  activeNav,
+  canonicalPath = '',
+  ogImage = 'assets/images/hero_scaffolding_structure_1796264699377.jpg',
+  title,
+  description,
+  ogType = 'website',
+  jsonLd = null,
+  content,
+}) {
+  const canonicalUrl = canonicalPath ? `${company.siteUrl}/${canonicalPath}` : `${company.siteUrl}/`;
+  const ogImageUrl = `${company.siteUrl}/${ogImage}`;
   const navItems = [
     { key: 'home', label: 'Home', href: `${prefix}index.html` },
     { key: 'about', label: 'About Us', href: `${prefix}about-us.html` },
@@ -764,13 +781,17 @@ function pageShell({ prefix, activeNav, title, description, ogType = 'website', 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
     <meta name="description" content="${description}" />
+    <link rel="canonical" href="${canonicalUrl}" />
     <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="${company.name}" />
+    <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
+    <meta property="og:image" content="${ogImageUrl}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
+    <meta name="twitter:image" content="${ogImageUrl}" />
     <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1049,12 +1070,14 @@ const homeContent = `
 fs.writeFileSync('index.html', pageShell({
   prefix: './',
   activeNav: 'home',
+  canonicalPath: 'index.html',
   title: `${company.name} | Shuttering &amp; Scaffolding Manufacturer in India`,
   description: `${company.name} manufactures and supplies MS shuttering plates, cuplock scaffolding, prop jacks, and formwork components across India from Gurgaon, Haryana.`,
   jsonLd: {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: company.name,
+    url: `${company.siteUrl}/index.html`,
     foundingDate: '2026',
     description: company.businessType,
     telephone: company.phoneDisplay,
@@ -1149,6 +1172,7 @@ const aboutContent = `
 fs.writeFileSync('about-us.html', pageShell({
   prefix: './',
   activeNav: 'about',
+  canonicalPath: 'about-us.html',
   title: `About Us | ${company.name} — Gurgaon, Haryana`,
   description: `Learn about ${company.name}, established in 2026 in Gurgaon, Haryana, manufacturing reliable shuttering and scaffolding products for India's construction sector.`,
   content: aboutContent,
@@ -1206,6 +1230,7 @@ const productsContent = `
 fs.writeFileSync('products.html', pageShell({
   prefix: './',
   activeNav: 'products',
+  canonicalPath: 'products.html',
   title: `Products | Shuttering &amp; Scaffolding Catalogue — ${company.name}`,
   description: 'Explore MS Shuttering Plates, Adjustable Prop Jacks, Cuplock Scaffolding, Standards, Ledgers, U Jacks, Base Jacks, MS Channels, MS Challi, Joint Pins, and Accessories.',
   content: productsContent,
@@ -1316,6 +1341,8 @@ products.forEach((p) => {
   fs.writeFileSync(`products/${p.slug}.html`, pageShell({
     prefix: '../',
     activeNav: 'products',
+    canonicalPath: `products/${p.slug}.html`,
+    ogImage: p.image,
     title: `${p.name} | ${company.name} Manufacturer India`,
     description: p.short,
     ogType: 'product',
@@ -1325,6 +1352,8 @@ products.forEach((p) => {
       name: p.name,
       category: p.category,
       description: p.overview,
+      url: `${company.siteUrl}/products/${p.slug}.html`,
+      image: `${company.siteUrl}/${p.image}`,
       brand: { '@type': 'Brand', name: company.name },
       manufacturer: { '@type': 'Organization', name: company.name },
     },
@@ -1368,6 +1397,7 @@ const blogContent = `
 fs.writeFileSync('blog.html', pageShell({
   prefix: './',
   activeNav: 'blog',
+  canonicalPath: 'blog.html',
   title: `Blog &amp; Knowledge Centre | ${company.name}`,
   description: 'Practical construction guides on MS shuttering plates, Cuplock scaffolding, adjustable prop jacks, site maintenance, and procurement across India.',
   content: blogContent,
@@ -1444,6 +1474,8 @@ blogArticles.forEach((a) => {
   fs.writeFileSync(`blog/${a.slug}.html`, pageShell({
     prefix: '../',
     activeNav: 'blog',
+    canonicalPath: `blog/${a.slug}.html`,
+    ogImage: a.image,
     title: a.metaTitle,
     description: a.metaDescription,
     ogType: 'article',
@@ -1452,6 +1484,8 @@ blogArticles.forEach((a) => {
       '@type': 'Article',
       headline: a.title,
       description: a.metaDescription,
+      url: `${company.siteUrl}/blog/${a.slug}.html`,
+      image: `${company.siteUrl}/${a.image}`,
       datePublished: a.publishedIso,
       author: { '@type': 'Organization', name: company.name },
       publisher: { '@type': 'Organization', name: company.name },
@@ -1535,26 +1569,42 @@ const contactContent = `
 fs.writeFileSync('contact-us.html', pageShell({
   prefix: './',
   activeNav: 'contact',
+  canonicalPath: 'contact-us.html',
   title: `Contact Us | ${company.name} — Gurgaon, Haryana`,
   description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at +91 7056400331 or email elegantscaffoldings@gmail.com for shuttering and scaffolding supply across India.`,
   content: contactContent,
 }));
 
-// 8. SITEMAP.XML
-const sitemapUrls = [
-  'index.html',
-  'about-us.html',
-  'products.html',
-  'blog.html',
-  'contact-us.html',
-  ...products.map((p) => `products/${p.slug}.html`),
-  ...blogArticles.map((b) => `blog/${b.slug}.html`),
+// 8. SITEMAP.XML (Google Search Console compliant absolute HTTPS URLs)
+const lastModDate = '2026-12-06';
+const sitemapEntries = [
+  { loc: `${company.siteUrl}/index.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/about-us.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/products.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/blog.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/contact-us.html`, lastmod: lastModDate },
+  ...products.map((p) => ({
+    loc: `${company.siteUrl}/products/${p.slug}.html`,
+    lastmod: lastModDate,
+  })),
+  ...blogArticles.map((b) => ({
+    loc: `${company.siteUrl}/blog/${b.slug}.html`,
+    lastmod: lastModDate,
+  })),
+  { loc: `${company.siteUrl}/${company.catalogueFile}`, lastmod: lastModDate },
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map((u) => `  <url><loc>./${u}</loc></url>`).join('\n')}
+${sitemapEntries
+  .map(
+    (entry) => `  <url>
+    <loc>${entry.loc}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
+  </url>`
+  )
+  .join('\n')}
 </urlset>
 `;
 fs.writeFileSync('sitemap.xml', sitemapXml);
 
-console.log(`Generated ${sitemapUrls.length} pure static HTML pages and sitemap.xml`);
+console.log(`Generated ${sitemapEntries.length} pure static HTML pages and sitemap.xml for ${company.siteUrl}`);

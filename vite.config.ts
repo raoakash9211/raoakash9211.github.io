@@ -53,6 +53,7 @@ export default defineConfig(() => {
 
           for (const fileName of [
             'Elegant-Scaffoldings-Product-Catalogue.pdf',
+            'CNAME',
             'robots.txt',
             'sitemap.xml',
           ]) {
