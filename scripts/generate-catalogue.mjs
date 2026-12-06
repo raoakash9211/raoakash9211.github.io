@@ -2,99 +2,124 @@ import fs from 'fs';
 import path from 'path';
 import { jsPDF } from 'jspdf';
 
-function loadJpeg(relPath) {
+function loadImageInfo(relPath) {
   const fullPath = path.resolve(relPath);
   const buf = fs.readFileSync(fullPath);
-  return `data:image/jpeg;base64,${buf.toString('base64')}`;
+  const isPng = relPath.toLowerCase().endsWith('.png');
+  const format = isPng ? 'PNG' : 'JPEG';
+  let width = 4;
+  let height = 3;
+
+  if (isPng) {
+    // PNG IHDR width/height at bytes 16..23
+    width = buf.readUInt32BE(16);
+    height = buf.readUInt32BE(20);
+  } else {
+    // Parse JPEG SOF0/SOF2 markers for natural dimensions
+    let i = 2;
+    while (i < buf.length - 8) {
+      if (buf[i] === 0xff) {
+        const marker = buf[i + 1];
+        if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+          height = buf.readUInt16BE(i + 5);
+          width = buf.readUInt16BE(i + 7);
+          break;
+        }
+        const segLen = buf.readUInt16BE(i + 2);
+        i += 2 + segLen;
+      } else {
+        i++;
+      }
+    }
+  }
+
+  return {
+    dataUri: `data:image/${isPng ? 'png' : 'jpeg'};base64,${buf.toString('base64')}`,
+    format,
+    width,
+    height,
+  };
+}
+
+function drawContainedImage(doc, relPath, boxX, boxY, boxW, boxH, alias) {
+  const info = loadImageInfo(relPath);
+  const scale = Math.min(boxW / info.width, boxH / info.height);
+  const drawW = info.width * scale;
+  const drawH = info.height * scale;
+  const offsetX = boxX + (boxW - drawW) / 2;
+  const offsetY = boxY + (boxH - drawH) / 2;
+  doc.addImage(info.dataUri, info.format, offsetX, offsetY, drawW, drawH, alias, 'MEDIUM');
 }
 
 const productList = [
   {
-    name: 'MS Shuttering Plates',
-    category: 'Formwork & Shuttering',
-    image: 'assets/images/product_shuttering_plates_1796264698249.jpg',
-    summary:
-      'Mild steel formwork panels fabricated for slab, beam, and column concrete casting across building and civil projects.',
+    name: 'Shuttering Plates',
+    category: 'Shuttering',
+    image: 'assets/images/shuttering-plates.jpg',
+    summary: 'Heavy-duty mild steel formwork plates used for slab, wall, and column concrete casting.',
     specs: 'Standard & custom dimensions available on enquiry.',
   },
   {
-    name: 'Adjustable Prop Jacks',
-    category: 'Jacks & Supports',
-    image: 'assets/images/product_prop_jacks_1796264699681.jpg',
-    summary:
-      'Telescopic steel vertical props engineered for height-adjustable slab shuttering and beam support.',
-    specs: 'Closed/extended heights and tube thicknesses available on enquiry.',
-  },
-  {
-    name: 'Cuplock Scaffolding',
-    category: 'Scaffolding Systems',
-    image: 'assets/images/product_cuplock_scaffolding_1796264699898.jpg',
-    summary:
-      'Modular node-locking steel scaffolding system for fast erection of access towers and heavy slab shoring grids.',
-    specs: 'Complete staging systems and individual members available on enquiry.',
-  },
-  {
-    name: 'Scaffolding Standards',
-    category: 'Scaffolding Systems',
-    image: 'assets/images/product_standards_ledgers_1796295272364.jpg',
-    summary:
-      'Vertical load-bearing steel posts fitted with fixed bottom cups and captive top cups at regular intervals.',
-    specs: 'Vertical lengths, cup pitch, and tube gauge available on enquiry.',
-  },
-  {
-    name: 'Scaffolding Ledgers',
-    category: 'Scaffolding Systems',
-    image: 'assets/images/product_standards_ledgers_1796295272364.jpg',
-    summary:
-      'Horizontal steel tie members with forged blade ends that lock securely into Cuplock standard cups.',
-    specs: 'Bay lengths and tube profiles available on enquiry.',
-  },
-  {
-    name: 'U Jacks',
-    category: 'Jacks & Supports',
-    image: 'assets/images/product_u_base_jacks_1796295273444.jpg',
-    summary:
-      'Adjustable threaded U-head jacks placed atop scaffolding standards to cradle primary timber or MS channel beams.',
-    specs: 'Stem lengths, thread options, and U-saddle widths available on enquiry.',
-  },
-  {
-    name: 'Base Jacks',
-    category: 'Jacks & Supports',
-    image: 'assets/images/product_u_base_jacks_1796295273444.jpg',
-    summary:
-      'Threaded steel foundation jacks with flat load-bearing plates for leveling scaffolding towers on uneven ground.',
-    specs: 'Base plate sizes and adjustment ranges available on enquiry.',
-  },
-  {
-    name: 'MS Channels',
-    category: 'Structural & Accessories',
-    image: 'assets/images/product_steel_channels_walkway_1796264699844.jpg',
-    summary:
-      'Mild steel structural channels and formwork runner sections engineered for slab framing and beam support.',
+    name: 'Shuttering Channel',
+    category: 'Shuttering',
+    image: 'assets/images/shuttering-channel.jpg',
+    summary: 'Steel channels that run beneath shuttering plates to support slab formwork and beam assemblies.',
     specs: 'Section dimensions and custom cut lengths available on enquiry.',
   },
   {
-    name: 'MS Challi / Walkway',
-    category: 'Scaffolding Systems',
-    image: 'assets/images/product_steel_channels_walkway_1796264699844.jpg',
-    summary:
-      'Anti-skid perforated mild steel scaffolding planks providing stable working platforms across scaffolding bays.',
+    name: 'Column Shuttering (Column Farma)',
+    category: 'Shuttering',
+    image: 'assets/images/column-shuttering-farma.jpg',
+    summary: 'Modular steel formwork boxes engineered for clean, rigid casting of vertical concrete columns.',
+    specs: 'Column cross-sections and heights available on enquiry.',
+  },
+  {
+    name: 'MS Cuplock Standard Vertical',
+    category: 'Cuplock',
+    image: 'assets/images/cuplock-vertical.jpg',
+    summary: 'Mild steel vertical standards fitted with fixed bottom cups and captive top cups for scaffold towers.',
+    specs: 'Vertical lengths, cup pitch, and tube gauge available on enquiry.',
+  },
+  {
+    name: 'Cuplock Horizontal Ledger',
+    category: 'Cuplock',
+    image: 'assets/images/cuplock-horizontal-ledger.jpg',
+    summary: 'Horizontal tubular steel ledgers with forged blade ends that lock securely into standard cups.',
+    specs: 'Bay lengths and tube profiles available on enquiry.',
+  },
+  {
+    name: 'Adjustable Steel Prop',
+    category: 'Props & Jacks',
+    image: 'assets/images/adjustable-steel-prop.jpg',
+    summary: 'Telescopic steel vertical props with threaded collars for height-adjustable slab and beam support.',
+    specs: 'Closed/extended heights and plate heads available on enquiry.',
+  },
+  {
+    name: 'Scaffolding Base Jack',
+    category: 'Props & Jacks',
+    image: 'assets/images/scaffolding-base-jack.jpg',
+    summary: 'Threaded steel leveling jacks with flat load-bearing plates positioned at the foot of scaffold standards.',
+    specs: 'Base plate sizes and adjustment ranges available on enquiry.',
+  },
+  {
+    name: 'Scaffolding U Jack',
+    category: 'Props & Jacks',
+    image: 'assets/images/scaffolding-u-jack.jpg',
+    summary: 'Top-mounted threaded U-head jacks designed to cradle timber or steel shuttering beams and runners.',
+    specs: 'Stem lengths and U-saddle widths available on enquiry.',
+  },
+  {
+    name: 'Walkway Plank (Chali)',
+    category: 'Access',
+    image: 'assets/images/walkway-plank-chali.png',
+    summary: 'Reusable welded steel scaffolding walkway planks providing safe, rigid working platforms across bays.',
     specs: 'Plank widths, lengths, and mounting hooks available on enquiry.',
   },
   {
-    name: 'Joint Pins',
-    category: 'Structural & Accessories',
-    image: 'assets/images/product_accessories_pins_1796295273445.jpg',
-    summary:
-      'Expanding or spigot-style steel coupling pins for vertical alignment of scaffolding standards and tubes.',
-    specs: 'Compatible bore sizes and lock options available on enquiry.',
-  },
-  {
     name: 'Scaffolding Accessories',
-    category: 'Structural & Accessories',
-    image: 'assets/images/product_accessories_pins_1796295273445.jpg',
-    summary:
-      'Couplers, clamps, tie rods, wing nuts, anchor nuts, and fastening hardware for complete formwork and scaffolding erection.',
+    category: 'Accessories',
+    image: 'assets/images/scaffolding-accessories.jpg',
+    summary: 'Swivel and fixed couplers, clamps, tie rods, pins, and structural fittings for formwork and scaffolding.',
     specs: 'Standard fittings and sample-based custom hardware available on enquiry.',
   },
 ];
@@ -130,20 +155,19 @@ function addSubHeader(subtitle) {
 function drawProductCard(item, index, y) {
   const cardX = 18;
   const cardW = pageWidth - 36;
-  const cardH = 36;
+  const cardH = 38;
 
   doc.setDrawColor(226, 232, 240);
   doc.setFillColor(248, 250, 252);
   doc.rect(cardX, y, cardW, cardH, 'FD');
 
-  // Product thumbnail (4:3 ratio: 40mm x 30mm)
   const imgX = cardX + 3;
   const imgY = y + 3;
-  const imgW = 40;
-  const imgH = 30;
+  const imgW = 42;
+  const imgH = 32;
   doc.setFillColor(255, 255, 255);
   doc.rect(imgX, imgY, imgW, imgH, 'F');
-  doc.addImage(loadJpeg(item.image), 'JPEG', imgX, imgY, imgW, imgH, item.image, 'MEDIUM');
+  drawContainedImage(doc, item.image, imgX + 1.5, imgY + 1.5, imgW - 3, imgH - 3, item.image);
   doc.setDrawColor(203, 213, 225);
   doc.rect(imgX, imgY, imgW, imgH, 'S');
 
@@ -153,18 +177,18 @@ function drawProductCard(item, index, y) {
   doc.setTextColor(100, 116, 139);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
-  doc.text(`${String(index + 1).padStart(2, '0')}  |  ${item.category.toUpperCase()}`, textX, y + 7.5);
+  doc.text(`${String(index + 1).padStart(2, '0')}  |  ${item.category.toUpperCase()}`, textX, y + 8);
 
   doc.setTextColor(11, 31, 58);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11.5);
-  doc.text(item.name, textX, y + 14);
+  doc.text(item.name, textX, y + 14.5);
 
   doc.setTextColor(51, 65, 85);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   const desc = doc.splitTextToSize(`${item.summary} (${item.specs})`, textW);
-  doc.text(desc, textX, y + 20);
+  doc.text(desc, textX, y + 20.5);
 }
 
 // ======================= PAGE 1: COVER & OVERVIEW =======================
@@ -197,7 +221,6 @@ const introLines = doc.splitTextToSize(
 );
 doc.text(introLines, 18, 64);
 
-// 2x2 Visual Showcase Grid on Page 1
 const coverPhotos = [
   {
     src: 'assets/images/hero_scaffolding_structure_1796264699377.jpg',
@@ -225,11 +248,11 @@ const coverPhotos = [
   },
 ];
 
-// Row 1
 coverPhotos.slice(0, 2).forEach((photo, i) => {
   const x = i === 0 ? 18 : 109;
   const y = 82;
-  doc.addImage(loadJpeg(photo.src), 'JPEG', x, y, photo.w, photo.h, photo.src, 'MEDIUM');
+  const info = loadImageInfo(photo.src);
+  doc.addImage(info.dataUri, info.format, x, y, photo.w, photo.h, photo.src, 'MEDIUM');
   doc.setDrawColor(203, 213, 225);
   doc.rect(x, y, photo.w, photo.h, 'S');
   doc.setFont('helvetica', 'bold');
@@ -238,11 +261,11 @@ coverPhotos.slice(0, 2).forEach((photo, i) => {
   doc.text(photo.title, x, y + photo.h + 5);
 });
 
-// Row 2
 coverPhotos.slice(2, 4).forEach((photo, i) => {
   const x = i === 0 ? 18 : 109;
   const y = 142;
-  doc.addImage(loadJpeg(photo.src), 'JPEG', x, y, photo.w, photo.h, photo.src, 'MEDIUM');
+  const info = loadImageInfo(photo.src);
+  doc.addImage(info.dataUri, info.format, x, y, photo.w, photo.h, photo.src, 'MEDIUM');
   doc.setDrawColor(203, 213, 225);
   doc.rect(x, y, photo.w, photo.h, 'S');
   doc.setFont('helvetica', 'bold');
@@ -251,7 +274,6 @@ coverPhotos.slice(2, 4).forEach((photo, i) => {
   doc.text(photo.title, x, y + photo.h + 5);
 });
 
-// Key Highlights Strip on Page 1
 const highlights = [
   ['Own Manufacturing', 'Direct factory fabrication in Gurgaon with consistent fitment across batches.'],
   ['Custom Fabrication', 'Non-standard plate sizes, bay lengths, and jacks built to project specifications.'],
@@ -279,51 +301,50 @@ highlights.forEach(([title, body], idx) => {
 
 addPageFooter(1);
 
-// ======================= PAGE 2: PRODUCTS 01 - 06 =======================
+// ======================= PAGE 2: PRODUCTS 01 - 05 =======================
 doc.addPage();
 addSubHeader('Product Catalogue (Part 1 of 2)');
 
 doc.setTextColor(11, 31, 58);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(13);
-doc.text('Shuttering, Props & Modular Cuplock Range', 18, 28);
+doc.text('Shuttering Systems & Cuplock Scaffolding', 18, 28);
 
-let y = 34;
-productList.slice(0, 6).forEach((item, idx) => {
+let y = 35;
+productList.slice(0, 5).forEach((item, idx) => {
   drawProductCard(item, idx, y);
-  y += 40;
+  y += 43;
 });
 
 addPageFooter(2);
 
-// ======================= PAGE 3: PRODUCTS 07 - 11 & CONTACT =======================
+// ======================= PAGE 3: PRODUCTS 06 - 10 & CONTACT =======================
 doc.addPage();
 addSubHeader('Product Catalogue (Part 2 of 2)');
 
 doc.setTextColor(11, 31, 58);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(13);
-doc.text('Jacks, Structural Channels, Walkways & Accessories', 18, 28);
+doc.text('Props, Jacks, Walkway Planks & Accessories', 18, 28);
 
-y = 34;
-productList.slice(6).forEach((item, idx) => {
-  drawProductCard(item, idx + 6, y);
-  y += 40;
+y = 35;
+productList.slice(5).forEach((item, idx) => {
+  drawProductCard(item, idx + 5, y);
+  y += 41;
 });
 
-// Direct Contact Banner
 doc.setFillColor(11, 31, 58);
-doc.rect(18, y + 4, pageWidth - 36, 32, 'F');
+doc.rect(18, y + 3, pageWidth - 36, 31, 'F');
 doc.setTextColor(255, 255, 255);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(11);
-doc.text('Direct Sales & Custom Manufacturing Enquiries — Elegant Scaffoldings', 24, y + 13);
+doc.text('Direct Sales & Custom Manufacturing Enquiries — Elegant Scaffoldings', 24, y + 12);
 
 doc.setFont('helvetica', 'normal');
 doc.setFontSize(9);
 doc.setTextColor(226, 232, 240);
-doc.text('Call / WhatsApp: +91 7056400331  |  Email: elegantscaffoldings@gmail.com', 24, y + 21);
-doc.text('Gurgaon, Haryana, India  |  All-India Supply  |  Full Dimensions & Specifications on Enquiry', 24, y + 28);
+doc.text('Call / WhatsApp: +91 7056400331  |  Email: elegantscaffoldings@gmail.com', 24, y + 19.5);
+doc.text('Gurgaon, Haryana, India  |  All-India Supply  |  Full Dimensions & Specifications on Enquiry', 24, y + 26.5);
 
 addPageFooter(3);
 
@@ -332,4 +353,4 @@ fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, 'Elegant-Scaffoldings-Product-Catalogue.pdf');
 const pdfBytes = Buffer.from(doc.output('arraybuffer'));
 fs.writeFileSync(outFile, pdfBytes);
-console.log('Generated image-rich PDF catalogue at:', outFile);
+console.log('Generated 10-product PDF catalogue at:', outFile);

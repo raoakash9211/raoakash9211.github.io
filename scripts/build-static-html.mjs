@@ -55,255 +55,53 @@ const industries = [
 
 const products = [
   {
-    slug: 'ms-shuttering-plates',
-    name: 'MS Shuttering Plates',
-    category: 'Formwork & Shuttering',
+    slug: 'shuttering-plates',
+    name: 'Shuttering Plates',
+    category: 'Shuttering',
     featured: true,
-    image: 'assets/images/product_shuttering_plates_1796264698249.jpg',
-    imageAlt: 'Stacked mild steel MS shuttering plates prepared for concrete formwork applications',
+    image: 'assets/images/shuttering-plates.jpg',
+    imageAlt: 'Mild steel Shuttering Plates stacked for concrete slab, wall, and column formwork',
     schematic: 'shuttering-plate',
-    short: 'Mild steel formwork panels fabricated for slab, beam, and column concrete casting across building and civil projects.',
-    overview: 'MS Shuttering Plates form the primary contact surface for poured concrete in slabs, beams, and vertical wall structures. Manufactured at our Gurgaon facility for repeated site cycles.',
-    details: 'Elegant Scaffoldings manufactures mild steel shuttering plates designed to provide clean concrete surface alignment and structural stability during pouring and curing. Custom sizing and edge-angle reinforcement configurations can be fabricated based on project drawings and order confirmation.',
+    short: 'Heavy-duty steel plates fabricated for slab, wall, beam, and column concrete formwork across building and civil projects.',
+    overview: 'Shuttering Plates form the primary contact surface for poured concrete in slabs, walls, beams, and column boxes. Manufactured at our Gurgaon facility for repeated site casting cycles.',
+    details: 'Elegant Scaffoldings manufactures mild steel shuttering plates engineered to provide clean concrete alignment and structural rigidity during pouring and vibration. Standard and custom dimensions can be fabricated based on project drawings and order confirmation.',
     specs: [
       ['Plate Dimensions', 'Specifications available on enquiry (custom sizes fabricated)'],
       ['Sheet Thickness & Frame Angle', 'Specifications available on enquiry'],
       ['Material Grade', 'Specifications available on enquiry'],
-      ['Surface Finish', 'Protective industrial primer / finish as per order'],
+      ['Surface Finish', 'Protective industrial finish as per order'],
       ['Custom Manufacturing', 'Available based on project specifications'],
     ],
     apps: [
       'Concrete roof slab and floor decking formwork',
       'Beam side and soffit shuttering assemblies',
-      'Retaining walls and column formwork boxes',
-      'Commercial, residential, and civil infrastructure casting',
+      'Retaining walls and structural column casting',
+      'Commercial, residential, and civil infrastructure works',
     ],
     features: [
-      'Rigid welded perimeter frame for dimensional consistency',
+      'Rigid welded perimeter angle frame for dimensional accuracy',
       'Designed for multi-cycle handling across construction sites',
-      'Compatible with standard prop jacks and supporting channels',
+      'Compatible with Shuttering Channels and Adjustable Steel Props',
       'Available in standard and custom project-specific dimensions',
     ],
     faqs: [
-      ['Can MS Shuttering Plates be manufactured in custom sizes?', 'Yes. Custom manufacturing is available for plate dimensions, frame configurations, and stiffener layouts subject to order confirmation.'],
-      ['Is there a minimum order quantity for shuttering plates?', 'There is no minimum order requirement, subject to product availability and final order confirmation.'],
+      ['Can Shuttering Plates be manufactured in custom sizes?', 'Yes. Custom manufacturing is available for plate dimensions, frame configurations, and stiffener layouts subject to order confirmation.'],
+      ['Is there a minimum order quantity for Shuttering Plates?', 'There is no minimum order requirement, subject to product availability and final order confirmation.'],
       ['How do I receive exact dimension and weight specifications?', 'Please contact our team on +91 7056400331 or email elegantscaffoldings@gmail.com with your required sizes for current specifications and pricing.'],
     ],
-    related: ['adjustable-prop-jacks', 'ms-channels', 'u-jacks'],
+    related: ['shuttering-channel', 'column-shuttering-farma', 'adjustable-steel-prop'],
   },
   {
-    slug: 'adjustable-prop-jacks',
-    name: 'Adjustable Prop Jacks',
-    category: 'Jacks & Supports',
+    slug: 'shuttering-channel',
+    name: 'Shuttering Channel',
+    category: 'Shuttering',
     featured: true,
-    image: 'assets/images/product_prop_jacks_1796264699681.jpg',
-    imageAlt: 'Telescopic steel adjustable prop jacks alongside U-head and base jacks',
-    schematic: 'prop-jack',
-    short: 'Telescopic steel vertical props engineered for height-adjustable slab shuttering and beam support.',
-    overview: 'Adjustable Prop Jacks provide vertical shoring support beneath shuttering plates, beams, and formwork decking with smooth height adjustment via threaded collars.',
-    details: 'Our telescopic steel prop jacks combine an outer tubular sleeve, an adjustable inner tube, a heavy-duty threaded collar nut, and base/top plates. Built for rapid installation and height calibration on site without specialized rigging.',
-    specs: [
-      ['Closed / Extended Height Range', 'Specifications available on enquiry'],
-      ['Inner & Outer Tube Diameter', 'Specifications available on enquiry'],
-      ['Wall Thickness & Load Rating', 'Specifications available on enquiry'],
-      ['Top & Base Plate Configuration', 'Standard flat or U-head options on enquiry'],
-      ['Surface Finish', 'Painted or galvanized options as per order'],
-    ],
-    apps: [
-      'Vertical shoring for concrete slab formwork',
-      'Beam soffit and cantilever slab support',
-      'Temporary structural propping during maintenance or alteration',
-      'Residential, commercial, and industrial floor casting',
-    ],
-    features: [
-      'Telescopic inner-outer tube mechanism for wide height coverage',
-      'Coarse threaded collar sleeve for fine leveling under formwork',
-      'Pin-lock hole indexing for rapid coarse height setting',
-      'Custom lengths manufactured against project requirements',
-    ],
-    faqs: [
-      ['Do you supply prop jacks with different head plates?', 'Yes, both standard flat head plates and U-head configurations can be discussed depending on your beam or shuttering channel layout.'],
-      ['Can we order mixed quantities of prop jacks and shuttering plates?', 'Yes. We support combined project orders with no rigid minimum order requirement, subject to order confirmation.'],
-    ],
-    related: ['ms-shuttering-plates', 'u-jacks', 'base-jacks'],
-  },
-  {
-    slug: 'cuplock-scaffolding',
-    name: 'Cuplock Scaffolding',
-    category: 'Scaffolding Systems',
-    featured: true,
-    image: 'assets/images/product_cuplock_scaffolding_1796264699898.jpg',
-    imageAlt: 'Precision steel cuplock scaffolding standard and ledger showing locking cup node joint',
-    schematic: 'cuplock',
-    short: 'Modular node-locking steel scaffolding system for fast erection of access towers and heavy slab shoring grids.',
-    overview: 'Cuplock Scaffolding is a versatile modular steel system built around a quick-locking cup joint that secures up to four horizontal ledgers to a vertical standard in one action.',
-    details: 'Designed for multi-level building facades, circular structures, and high-clearance slab staging, Elegant Scaffoldings supplies complete Cuplock scaffolding assemblies including standards, ledgers, jacks, and walkway planks.',
-    specs: [
-      ['System Configuration', 'Modular Standards, Ledgers, Base/U Jacks & Walkways'],
-      ['Tube Outer Diameter & Wall Thickness', 'Specifications available on enquiry'],
-      ['Cup Node Spacing', 'Specifications available on enquiry'],
-      ['Standard & Ledger Lengths', 'Specifications available on enquiry'],
-      ['Surface Treatment', 'Painted / Galvanized options available on enquiry'],
-    ],
-    apps: [
-      'High-clearance concrete slab falsework and staging',
-      'External building facade access and plastering platforms',
-      'Bridge, flyover, and civil infrastructure shoring grids',
-      'Industrial plant maintenance and circular tank access',
-    ],
-    features: [
-      'Fast cup-node locking mechanism without loose nuts or bolts',
-      'Connects up to four horizontal members at a single vertical point',
-      'Modular grid adaptability for varied bay widths and heights',
-      'Full component compatibility across standards, ledgers, and jacks',
-    ],
-    faqs: [
-      ['Do you supply complete Cuplock systems as well as individual components?', 'Yes, you can procure full Cuplock staging sets or individual standards, ledgers, U-jacks, base jacks, and joint pins.'],
-      ['Can Cuplock components be customized for specific bay spacing?', 'Custom manufacturing is available for specialized project bay sizes subject to engineering review and order confirmation.'],
-    ],
-    related: ['scaffolding-standards', 'scaffolding-ledgers', 'u-jacks'],
-  },
-  {
-    slug: 'scaffolding-standards',
-    name: 'Scaffolding Standards',
-    category: 'Scaffolding Systems',
-    featured: false,
-    image: 'assets/images/product_standards_ledgers_1796295272364.jpg',
-    imageAlt: 'Vertical steel Cuplock Scaffolding Standards with fixed and captive cup joints',
-    schematic: 'standard',
-    short: 'Vertical load-bearing steel posts fitted with fixed bottom cups and captive top cups at regular intervals.',
-    overview: 'Scaffolding Standards serve as the primary vertical structural columns of a Cuplock scaffolding grid, transferring deck and shoring loads down to the base jacks.',
-    details: 'Each Scaffolding Standard is fabricated from steel tubing fitted with welded bottom cups and sliding top cups, with spigot or pin-joint interfaces for vertical extension across multiple tiers.',
-    specs: [
-      ['Available Vertical Lengths', 'Specifications available on enquiry'],
-      ['Tube Outer Diameter & Gauge', 'Specifications available on enquiry'],
-      ['Cup Spacing Pitch', 'Specifications available on enquiry'],
-      ['Spigot / Top Connection', 'Compatible with Joint Pins / Integral Spigots'],
-      ['Surface Finish', 'Specifications available on enquiry'],
-    ],
-    apps: [
-      'Vertical load columns in Cuplock falsework structures',
-      'Multi-tier facade access scaffolding towers',
-      'High-bay commercial and infrastructure shoring grids',
-    ],
-    features: [
-      'Consistent cup spacing for level horizontal ledger alignment',
-      'Captive top cups designed for secure hammering lock',
-      'Compatible with standard base jacks, U-jacks, and joint pins',
-    ],
-    faqs: [
-      ['How are Scaffolding Standards joined vertically?', 'Standards are joined vertically using compatible joint pins or spigot connections depending on your chosen assembly specification.'],
-      ['Are multiple standard heights available?', 'Yes, various vertical lengths can be supplied or custom fabricated based on your scaffolding staging height requirements.'],
-    ],
-    related: ['cuplock-scaffolding', 'scaffolding-ledgers', 'joint-pins'],
-  },
-  {
-    slug: 'scaffolding-ledgers',
-    name: 'Scaffolding Ledgers',
-    category: 'Scaffolding Systems',
-    featured: false,
-    image: 'assets/images/product_standards_ledgers_1796295272364.jpg',
-    imageAlt: 'Horizontal steel Scaffolding Ledgers with forged blade ends for Cuplock assembly',
-    schematic: 'ledger',
-    short: 'Horizontal steel tie members with forged blade ends that lock securely into Cuplock standard cups.',
-    overview: 'Scaffolding Ledgers provide horizontal bracing and bay spacing between vertical standards, locking firmly into the cup assembly to create a rigid grid.',
-    details: 'Manufactured with precision-formed blade ends at both extremities, our Scaffolding Ledgers drop cleanly into the bottom cups of vertical standards and lock into position when the top cup is rotated and tapped tight.',
-    specs: [
-      ['Available Bay Lengths', 'Specifications available on enquiry'],
-      ['Tube Diameter & Thickness', 'Specifications available on enquiry'],
-      ['End Fitting Type', 'Forged / Pressed Cup-Lock Blades'],
-      ['Surface Finish', 'Specifications available on enquiry'],
-    ],
-    apps: [
-      'Horizontal grid framing in Cuplock shoring towers',
-      'Support rails for MS challi walkways and guardrails',
-      'Perimeter bracing for facade access platforms',
-    ],
-    features: [
-      'Symmetrical blade ends for quick, tool-minimal assembly',
-      'Rigid horizontal bay spacing across multi-bay grids',
-      'Designed to pair seamlessly with Cuplock standards',
-    ],
-    faqs: [
-      ['Can custom bay lengths be ordered for irregular slab layouts?', 'Yes, custom ledger lengths can be fabricated against confirmed project quantities and specifications.'],
-    ],
-    related: ['cuplock-scaffolding', 'scaffolding-standards', 'ms-challi-walkway'],
-  },
-  {
-    slug: 'u-jacks',
-    name: 'U Jacks',
-    category: 'Jacks & Supports',
-    featured: false,
-    image: 'assets/images/product_u_base_jacks_1796295273444.jpg',
-    imageAlt: 'Adjustable threaded steel U Jacks with heavy-duty U-head saddle cradles',
-    schematic: 'u-jack',
-    short: 'Adjustable threaded U-head jacks placed atop scaffolding standards to cradle primary timber or MS channel beams.',
-    overview: 'U Jacks provide fine height leveling and positive lateral cradling for primary beams and MS channels at the top of a scaffolding shoring grid.',
-    details: 'Featuring a heavy-duty U-shaped steel saddle welded to a threaded solid or hollow stem with an adjustable wing/collar nut, U Jacks eliminate eccentric beam slip and allow accurate soffit elevation adjustments.',
-    specs: [
-      ['Thread Diameter & Stem Type', 'Specifications available on enquiry (Solid / Hollow)'],
-      ['Total Stem Length & Adjustment Range', 'Specifications available on enquiry'],
-      ['U-Head Saddle Dimensions', 'Specifications available on enquiry'],
-      ['Surface Finish', 'Painted / Electro-galvanized options on enquiry'],
-    ],
-    apps: [
-      'Supporting primary MS channels and timber bearers atop Cuplock grids',
-      'Leveling beam and slab soffit heights during formwork alignment',
-      'Bridge deck and heavy beam shoring assemblies',
-    ],
-    features: [
-      'U-saddle profile prevents lateral rolling of primary bearers',
-      'Smooth-running collar nut for millimeter-accurate elevation control',
-      'Available in custom saddle widths to match specific beam profiles',
-    ],
-    faqs: [
-      ['Can U Jack saddle widths be matched to our MS channels?', 'Yes, custom U-saddle dimensions can be manufactured to suit your specific primary channel or runner dimensions.'],
-    ],
-    related: ['base-jacks', 'adjustable-prop-jacks', 'ms-channels'],
-  },
-  {
-    slug: 'base-jacks',
-    name: 'Base Jacks',
-    category: 'Jacks & Supports',
-    featured: false,
-    image: 'assets/images/product_u_base_jacks_1796295273444.jpg',
-    imageAlt: 'Adjustable threaded steel Base Jacks with flat square foundation plates',
-    schematic: 'base-jack',
-    short: 'Threaded steel foundation jacks with flat load-bearing plates for leveling scaffolding towers on uneven ground.',
-    overview: 'Base Jacks anchor the foot of vertical scaffolding standards, distributing structural loads evenly onto concrete slabs, sole plates, or prepared ground.',
-    details: 'Constructed with a heavy flat base plate and an adjustable threaded stem with a collar nut, Base Jacks compensate for ground slope variations and ensure every vertical standard starts plumb and level.',
-    specs: [
-      ['Thread Diameter & Stem Type', 'Specifications available on enquiry (Solid / Hollow)'],
-      ['Stem Length & Adjustment Range', 'Specifications available on enquiry'],
-      ['Base Plate Size & Thickness', 'Specifications available on enquiry'],
-      ['Surface Finish', 'Specifications available on enquiry'],
-    ],
-    apps: [
-      'Leveling Cuplock scaffolding towers on sloped or uneven sites',
-      'Distributing vertical leg loads across timber or steel sole boards',
-      'Starter elevation adjustment for multi-tier access staging',
-    ],
-    features: [
-      'Flat base plate with corner anchoring holes where required',
-      'Precision-threaded collar nut for fast plumb alignment',
-      'Available in fixed base plate and adjustable screw configurations',
-    ],
-    faqs: [
-      ['Are both solid and hollow shaft Base Jacks available?', 'Yes, shaft specifications and plate thicknesses are supplied as per customer requirement and discussed at quotation.'],
-    ],
-    related: ['u-jacks', 'scaffolding-standards', 'cuplock-scaffolding'],
-  },
-  {
-    slug: 'ms-channels',
-    name: 'MS Channels',
-    category: 'Structural & Accessories',
-    featured: true,
-    image: 'assets/images/product_steel_channels_walkway_1796264699844.jpg',
-    imageAlt: 'Structural steel MS channels alongside perforated MS challi walkway planks and joint pins',
+    image: 'assets/images/shuttering-channel.jpg',
+    imageAlt: 'Structural steel Shuttering Channel section for concrete slab and beam formwork',
     schematic: 'ms-channel',
-    short: 'Mild steel structural channels and formwork runner sections engineered for slab framing and beam support.',
-    overview: 'MS Channels provide rigid horizontal framing and primary/secondary beam support beneath shuttering plates and concrete decks.',
-    details: 'Elegant Scaffoldings supplies mild steel channels tailored for formwork runner networks, soldier framing, and structural bracing, offering straightness and dependable support alongside U Jacks and MS Shuttering Plates.',
+    short: 'Steel channels that run beneath shuttering plates to support slab formwork and distribute loads onto props or Cuplock grids.',
+    overview: 'Shuttering Channels provide rigid horizontal framing and primary or secondary bearer support beneath Shuttering Plates during concrete slab and beam casting.',
+    details: 'Elegant Scaffoldings supplies mild steel shuttering channels tailored for slab runner networks, wall soldier framing, and structural bracing, offering dependable straightness alongside Scaffolding U Jacks and Shuttering Plates.',
     specs: [
       ['Channel Section Sizes', 'Specifications available on enquiry'],
       ['Standard & Custom Lengths', 'Specifications available on enquiry'],
@@ -311,97 +109,264 @@ const products = [
       ['Material Grade', 'Specifications available on enquiry'],
     ],
     apps: [
-      'Primary and secondary runners under MS shuttering plates',
+      'Primary and secondary runners under Shuttering Plates',
       'Wall formwork soldier bracing and tie assemblies',
       'Structural framing and heavy-duty site staging supports',
     ],
     features: [
       'Consistent section straightness for flush shuttering alignment',
-      'Pairs cleanly with U Jacks and adjustable prop supports',
+      'Pairs cleanly with Scaffolding U Jacks and Adjustable Steel Props',
       'Cut-to-length and custom fabrication available on order',
     ],
     faqs: [
-      ['Can MS Channels be supplied in project-specific cut lengths?', 'Yes, custom lengths and punched hole configurations can be produced against confirmed project orders.'],
+      ['Can Shuttering Channels be supplied in project-specific cut lengths?', 'Yes, custom lengths and hole configurations can be produced against confirmed project orders.'],
     ],
-    related: ['ms-shuttering-plates', 'u-jacks', 'ms-challi-walkway'],
+    related: ['shuttering-plates', 'scaffolding-u-jack', 'adjustable-steel-prop'],
   },
   {
-    slug: 'ms-challi-walkway',
-    name: 'MS Challi / Walkway',
-    category: 'Scaffolding Systems',
+    slug: 'column-shuttering-farma',
+    name: 'Column Shuttering (Column Farma)',
+    category: 'Shuttering',
     featured: false,
-    image: 'assets/images/product_steel_channels_walkway_1796264699844.jpg',
-    imageAlt: 'Perforated anti-skid steel MS challi scaffolding walkway planks with MS channels and joint pins',
-    schematic: 'ms-challi',
-    short: 'Anti-skid perforated mild steel scaffolding planks providing stable working platforms across scaffolding bays.',
-    overview: 'MS Challi / Walkway planks create rigid, slip-resistant steel working decks for personnel and light materials on elevated scaffolding towers.',
-    details: 'Fabricated from formed mild steel sheet with embossed or perforated anti-skid grip patterns and end hooks or support channels, MS Challi planks bridge across horizontal ledgers to form safe, reusable access walkways.',
+    image: 'assets/images/column-shuttering-farma.jpg',
+    imageAlt: 'Modular steel Column Shuttering (Column Farma) formwork box for concrete column casting',
+    schematic: 'column-farma',
+    short: 'Modular steel formwork boxes engineered for clean, rigid casting of rectangular and square vertical concrete columns.',
+    overview: 'Column Shuttering (Column Farma) is a fabricated steel panel assembly that locks securely around vertical reinforcement cages to cast plumb, uniform concrete columns.',
+    details: 'Built with reinforced steel faces, corner angle stiffeners, and fast pin-and-wedge or bolt clamping points, our Column Farma boxes minimize grout leakage and speed up repetitive column casting cycles across residential, commercial, and industrial structures.',
     specs: [
-      ['Plank Width & Length', 'Specifications available on enquiry'],
-      ['Sheet Thickness & Stiffener Ribs', 'Specifications available on enquiry'],
-      ['Surface Pattern', 'Perforated / Embossed anti-skid profile'],
-      ['End Hook / Mounting Style', 'Specifications available on enquiry'],
+      ['Column Cross-Section Sizes', 'Specifications available on enquiry (custom sizes fabricated)'],
+      ['Box Height Options', 'Specifications available on enquiry'],
+      ['Steel Frame & Locking Clamps', 'Pin/bolt interlocking configurations on enquiry'],
+      ['Surface Finish', 'Protective industrial coating as per order'],
+    ],
+    apps: [
+      'Vertical RCC column casting in residential and commercial towers',
+      'Industrial warehouse and factory shed columns',
+      'Boundary wall pillars and civil substructure pedestals',
+    ],
+    features: [
+      'Rigid angle-framed corners keep column edges sharp and plumb',
+      'Rapid assembly and stripping with reusable steel locking hardware',
+      'Custom column cross-sections fabricated to structural drawings',
+    ],
+    faqs: [
+      ['Can Column Farma be customized to our structural column dimensions?', 'Yes. We fabricate Column Shuttering boxes in project-specific widths and heights based on your structural schedule and order confirmation.'],
+      ['Do you supply clamping pins and wedges with Column Farma?', 'Yes, matching pins, clamps, and Scaffolding Accessories can be bundled directly with your order.'],
+    ],
+    related: ['shuttering-plates', 'shuttering-channel', 'scaffolding-accessories'],
+  },
+  {
+    slug: 'cuplock-vertical',
+    name: 'MS Cuplock Standard Vertical',
+    category: 'Cuplock',
+    featured: true,
+    image: 'assets/images/cuplock-vertical.jpg',
+    imageAlt: 'Mild steel MS Cuplock Standard Vertical post with fixed bottom cups and movable top cups',
+    schematic: 'standard',
+    short: 'Mild steel vertical load-bearing standards fitted with fixed bottom cups and captive top cups at regular intervals.',
+    overview: 'MS Cuplock Standard Verticals serve as the primary vertical load-bearing columns of a modular Cuplock scaffolding grid, transferring slab shoring and access loads down to Base Jacks.',
+    details: 'Each MS Cuplock Standard Vertical is fabricated from structural steel tubing fitted with welded bottom cups and sliding forged top cups, allowing up to four Cuplock Horizontal Ledgers to lock tightly at each node.',
+    specs: [
+      ['Available Vertical Lengths', 'Specifications available on enquiry'],
+      ['Tube Outer Diameter & Gauge', 'Specifications available on enquiry'],
+      ['Cup Spacing Pitch', 'Specifications available on enquiry'],
+      ['Top Connection / Spigot', 'Compatible with Joint Pins / Integral Spigots'],
+      ['Surface Finish', 'Painted or galvanized options on enquiry'],
+    ],
+    apps: [
+      'Vertical load columns in Cuplock slab falsework grids',
+      'Multi-tier facade access scaffolding towers',
+      'High-bay commercial, bridge, and infrastructure shoring staging',
+    ],
+    features: [
+      'Consistent cup node spacing for level horizontal ledger alignment',
+      'Captive top cups engineered for quick, secure locking',
+      'Compatible with Scaffolding Base Jacks, U Jacks, and Horizontal Ledgers',
+    ],
+    faqs: [
+      ['How are MS Cuplock Standard Verticals extended in height?', 'Verticals stack cleanly end-to-end using spigot connections or compatible joint pins depending on your selected system specification.'],
+      ['Are multiple standard lengths available?', 'Yes, varied vertical heights can be supplied or custom fabricated based on your staging requirements.'],
+    ],
+    related: ['cuplock-horizontal-ledger', 'scaffolding-base-jack', 'scaffolding-u-jack'],
+  },
+  {
+    slug: 'cuplock-horizontal-ledger',
+    name: 'Cuplock Horizontal Ledger',
+    category: 'Cuplock',
+    featured: false,
+    image: 'assets/images/cuplock-horizontal-ledger.jpg',
+    imageAlt: 'Steel Cuplock Horizontal Ledger tube with forged blade ends on both sides',
+    schematic: 'ledger',
+    short: 'Horizontal steel tie members with forged blade ends that lock securely into MS Cuplock Standard Vertical cups.',
+    overview: 'Cuplock Horizontal Ledgers provide rigid horizontal bracing and uniform bay spacing between vertical standards, locking firmly into the cup node assembly.',
+    details: 'Manufactured with precision-formed forged blade ends at both extremities, our Cuplock Horizontal Ledgers drop cleanly into the bottom cups of vertical standards and lock into position when the top cup is rotated and tapped tight.',
+    specs: [
+      ['Available Bay Lengths', 'Specifications available on enquiry'],
+      ['Tube Diameter & Thickness', 'Specifications available on enquiry'],
+      ['End Fitting Type', 'Forged Cup-Lock Blades'],
+      ['Surface Finish', 'Specifications available on enquiry'],
+    ],
+    apps: [
+      'Horizontal grid framing in Cuplock shoring towers',
+      'Support rails for Walkway Planks (Chali) and guardrails',
+      'Perimeter bracing for multi-level access scaffolding',
+    ],
+    features: [
+      'Symmetrical forged blade ends for fast assembly without loose bolts',
+      'Rigid horizontal bay spacing across multi-bay grids',
+      'Pairs seamlessly with MS Cuplock Standard Verticals',
+    ],
+    faqs: [
+      ['Can custom ledger lengths be ordered for non-standard bays?', 'Yes, custom horizontal ledger lengths can be manufactured against confirmed project quantities and specifications.'],
+    ],
+    related: ['cuplock-vertical', 'walkway-plank-chali', 'scaffolding-accessories'],
+  },
+  {
+    slug: 'adjustable-steel-prop',
+    name: 'Adjustable Steel Prop',
+    category: 'Props & Jacks',
+    featured: true,
+    image: 'assets/images/adjustable-steel-prop.jpg',
+    imageAlt: 'Stack of painted telescopic Adjustable Steel Props with square head and base plates',
+    schematic: 'prop-jack',
+    short: 'Telescopic steel vertical props engineered for height-adjustable slab shuttering, beam soffit, and shoring support.',
+    overview: 'Adjustable Steel Props provide dependable vertical shoring support beneath Shuttering Plates, Shuttering Channels, and concrete beams with smooth collar-nut height calibration.',
+    details: 'Our telescopic Adjustable Steel Props combine a heavy outer sleeve tube, a punched inner adjustment tube, a threaded collar nut with turning handle, and drilled square top and bottom plates for rapid erection on site.',
+    specs: [
+      ['Closed / Extended Height Range', 'Specifications available on enquiry'],
+      ['Inner & Outer Tube Diameter', 'Specifications available on enquiry'],
+      ['Wall Thickness & Load Rating', 'Specifications available on enquiry'],
+      ['Top & Base Plate Configuration', 'Drilled flat square plates or U-head options on enquiry'],
+      ['Surface Finish', 'Industrial painted or galvanized options as per order'],
+    ],
+    apps: [
+      'Vertical shoring for concrete slab formwork',
+      'Beam soffit and cantilever slab propping',
+      'Temporary structural support during maintenance or slab stripping',
+      'Residential, commercial, and industrial floor casting',
+    ],
+    features: [
+      'Telescopic inner-outer tube assembly covers varied floor heights',
+      'Heavy threaded collar sleeve for fine leveling under formwork',
+      'Indexed pin-lock holes for fast coarse height setting',
+      'Custom heights manufactured against project requirements',
+    ],
+    faqs: [
+      ['Do you supply Adjustable Steel Props in multiple height ranges?', 'Yes, props are supplied across standard and custom height ranges depending on your floor-to-slab clearance requirements.'],
+      ['Can we combine Adjustable Steel Props with Shuttering Plates in one order?', 'Yes. We support mixed project orders with no rigid minimum order requirement, subject to order confirmation.'],
+    ],
+    related: ['shuttering-plates', 'shuttering-channel', 'scaffolding-u-jack'],
+  },
+  {
+    slug: 'scaffolding-base-jack',
+    name: 'Scaffolding Base Jack',
+    category: 'Props & Jacks',
+    featured: false,
+    image: 'assets/images/scaffolding-base-jack.jpg',
+    imageAlt: 'Galvanized threaded Scaffolding Base Jack with square flat floor plate and wing nut',
+    schematic: 'base-jack',
+    short: 'Threaded steel foundation jacks with flat load-bearing plates for leveling scaffolding towers at the foot of verticals.',
+    overview: 'Scaffolding Base Jacks anchor the base of MS Cuplock Standard Verticals, distributing tower loads evenly onto concrete slabs, sole boards, or prepared ground.',
+    details: 'Constructed with a heavy flat base plate and an adjustable threaded stem fitted with a forged wing nut collar, Scaffolding Base Jacks compensate for floor slope variations and ensure every vertical starts plumb.',
+    specs: [
+      ['Thread Diameter & Stem Type', 'Specifications available on enquiry (Solid / Hollow)'],
+      ['Stem Length & Adjustment Range', 'Specifications available on enquiry'],
+      ['Base Plate Size & Thickness', 'Specifications available on enquiry'],
+      ['Surface Finish', 'Electro-galvanized or painted options on enquiry'],
+    ],
+    apps: [
+      'Leveling Cuplock scaffolding towers on sloped or uneven surfaces',
+      'Distributing leg loads onto timber or steel sole plates',
+      'Starter elevation adjustment for multi-tier access staging',
+    ],
+    features: [
+      'Square flat base plate with corner anchoring holes',
+      'Smooth-running wing nut collar for fast plumb calibration',
+      'Available in solid and hollow stem configurations',
+    ],
+    faqs: [
+      ['Are both solid and hollow shaft Scaffolding Base Jacks available?', 'Yes, shaft types, thread lengths, and plate thicknesses are supplied as per project requirement and confirmed upon enquiry.'],
+    ],
+    related: ['scaffolding-u-jack', 'cuplock-vertical', 'adjustable-steel-prop'],
+  },
+  {
+    slug: 'scaffolding-u-jack',
+    name: 'Scaffolding U Jack',
+    category: 'Props & Jacks',
+    featured: false,
+    image: 'assets/images/scaffolding-u-jack.jpg',
+    imageAlt: 'Galvanized threaded Scaffolding U Jack with U-head beam saddle and wing collar nut',
+    schematic: 'u-jack',
+    short: 'Top-mounted adjustable threaded U-head jacks placed atop verticals to cradle Shuttering Channels and timber beams.',
+    overview: 'Scaffolding U Jacks provide fine soffit height leveling and lateral cradling for primary Shuttering Channels and timber bearers atop a scaffolding grid.',
+    details: 'Featuring a heavy steel U-shaped saddle welded to a threaded stem with a wing collar nut, Scaffolding U Jacks keep primary beams centered over the vertical axis and allow precise formwork deck leveling.',
+    specs: [
+      ['Thread Diameter & Stem Type', 'Specifications available on enquiry (Solid / Hollow)'],
+      ['Total Stem Length & Adjustment Range', 'Specifications available on enquiry'],
+      ['U-Head Saddle Dimensions', 'Specifications available on enquiry'],
+      ['Surface Finish', 'Galvanized / Painted options on enquiry'],
+    ],
+    apps: [
+      'Cradling primary Shuttering Channels and timber bearers atop Cuplock grids',
+      'Leveling slab and beam soffit elevations during formwork setup',
+      'Bridge deck and heavy beam shoring assemblies',
+    ],
+    features: [
+      'Deep U-saddle profile prevents lateral rolling of primary bearers',
+      'Threaded collar nut enables accurate soffit elevation adjustment',
+      'Custom saddle widths available to match specific runner profiles',
+    ],
+    faqs: [
+      ['Can Scaffolding U Jack saddle widths be matched to our Shuttering Channels?', 'Yes, custom U-saddle dimensions can be manufactured to suit your exact channel or timber runner profile.'],
+    ],
+    related: ['scaffolding-base-jack', 'shuttering-channel', 'cuplock-vertical'],
+  },
+  {
+    slug: 'walkway-plank-chali',
+    name: 'Walkway Plank (Chali)',
+    category: 'Access',
+    featured: false,
+    image: 'assets/images/walkway-plank-chali.png',
+    imageAlt: 'Heavy-duty welded steel Walkway Plank (Chali) with end mounting hooks',
+    schematic: 'ms-challi',
+    short: 'Reusable welded steel scaffolding walkway planks providing secure, slip-resistant working platforms across bays.',
+    overview: 'Walkway Planks (Chali) create rigid, durable steel working decks for site personnel and tools across elevated scaffolding levels.',
+    details: 'Fabricated from heavy-duty steel sections with cross-brace bars and end hooks that drop cleanly over Cuplock Horizontal Ledgers, Walkway Planks offer long service life and safer footing than loose timber boards.',
+    specs: [
+      ['Plank Width & Span Length', 'Specifications available on enquiry'],
+      ['Frame Profile & Cross Bars', 'Specifications available on enquiry'],
+      ['Surface & Anti-Skid Design', 'Welded grid / perforated steel options'],
+      ['End Hook Mounting Style', 'Ledger-drop end hooks on enquiry'],
     ],
     apps: [
       'Elevated access platforms on building facades',
       'Working walkways inside industrial plants and warehouses',
-      'Bridge and civil structure inspection and finishing stages',
+      'Bridge, shaft, and civil finishing access stages',
     ],
     features: [
-      'Perforated anti-slip deck surface aids water drainage and traction',
-      'Boxed underside stiffeners reduce deflection across bay spans',
-      'Longer service life compared to timber scaffold boards',
+      'Open or perforated surface prevents water and mortar buildup',
+      'Stiffened longitudinal rails reduce deflection across bay spans',
+      'Long reusable service life compared to wooden scaffold boards',
     ],
     faqs: [
-      ['Do MS Challi walkways fit standard Cuplock bay widths?', 'Yes, walkway lengths can be matched to your ledger bay spacing, with custom sizes available on enquiry.'],
+      ['Do Walkway Planks (Chali) fit standard Cuplock bay widths?', 'Yes, plank lengths can be matched directly to your horizontal ledger bay spacing, with custom sizes available on enquiry.'],
     ],
-    related: ['scaffolding-ledgers', 'cuplock-scaffolding', 'scaffolding-accessories'],
-  },
-  {
-    slug: 'joint-pins',
-    name: 'Joint Pins',
-    category: 'Structural & Accessories',
-    featured: false,
-    image: 'assets/images/product_accessories_pins_1796295273445.jpg',
-    imageAlt: 'Steel scaffolding Joint Pins with locking clips and vertical coupling pins',
-    schematic: 'joint-pin',
-    short: 'Expanding or spigot-style steel coupling pins for vertical alignment of scaffolding standards and tubes.',
-    overview: 'Joint Pins align and connect vertical scaffolding tubes end-to-end when extending scaffolding towers across multiple height tiers.',
-    details: 'Precision-manufactured steel joint pins slide neatly inside vertical standard tubes, maintaining axial alignment between upper and lower sections and securing with cross pins or bolt locks as specified.',
-    specs: [
-      ['Compatible Tube Bore', 'Specifications available on enquiry'],
-      ['Pin Length & Collar Profile', 'Specifications available on enquiry'],
-      ['Locking Mechanism', 'Spring clip / bolt / spigot options on enquiry'],
-      ['Surface Finish', 'Specifications available on enquiry'],
-    ],
-    apps: [
-      'Vertical extension of Cuplock scaffolding standards',
-      'End-to-end alignment of tubular scaffolding columns',
-      'Multi-storey staging and facade access towers',
-    ],
-    features: [
-      'Ensures coaxial alignment across stacked vertical standards',
-      'Simple drop-in installation for rapid tower assembly',
-      'Available in bulk quantities or paired with standard orders',
-    ],
-    faqs: [
-      ['Are Joint Pins sold separately for existing scaffolding fleets?', 'Yes, Joint Pins and replacement locking accessories can be ordered independently with no minimum order requirement, subject to confirmation.'],
-    ],
-    related: ['scaffolding-standards', 'scaffolding-accessories', 'cuplock-scaffolding'],
+    related: ['cuplock-horizontal-ledger', 'cuplock-vertical', 'scaffolding-accessories'],
   },
   {
     slug: 'scaffolding-accessories',
     name: 'Scaffolding Accessories',
-    category: 'Structural & Accessories',
+    category: 'Accessories',
     featured: false,
-    image: 'assets/images/product_accessories_pins_1796295273445.jpg',
-    imageAlt: 'Steel scaffolding couplers, tie rods, wing nuts, joint pins, and shuttering clamps',
+    image: 'assets/images/scaffolding-accessories.jpg',
+    imageAlt: 'Swivel couplers, double couplers, sleeve couplers, putlog clamps, tie rods, and joint pins',
     schematic: 'accessories',
-    short: 'Couplers, clamps, tie rods, wing nuts, anchor nuts, and fastening hardware for complete formwork and scaffolding erection.',
-    overview: 'A complete range of steel scaffolding couplers, formwork tie systems, and site hardware to keep shuttering panels and tubular grids tightly secured.',
-    details: 'Elegant Scaffoldings supplies essential scaffolding and shuttering accessories—including swivel and fixed couplers, tie rods, wing nuts, water stoppers, and shuttering clamps—sourced and fabricated to pair reliably with our core product lines.',
+    short: 'Couplers, clamps, tie rods, wing nuts, joint pins, and structural fittings for complete formwork and scaffolding erection.',
+    overview: 'A comprehensive range of steel scaffolding couplers, formwork tie systems, joint pins, and site hardware to keep shuttering and scaffolding assemblies tightly secured.',
+    details: 'Elegant Scaffoldings supplies essential scaffolding and shuttering accessories—including double couplers, swivel couplers, sleeve couplers, putlog clamps, beam clamps, tie rods, joint pins, and shuttering clamps—for contractors and rental fleets across India.',
     specs: [
-      ['Accessory Categories', 'Couplers, Tie Rods, Wing Nuts, Clamps, Pins & Fasteners'],
+      ['Accessory Categories', 'Double/Swivel/Sleeve Couplers, Clamps, Tie Rods, Pins & Nuts'],
       ['Compatible Pipe / Rod Sizes', 'Specifications available on enquiry'],
       ['Material & Finish', 'Specifications available on enquiry'],
       ['Custom Hardware Fabrication', 'Available based on sample or drawing'],
@@ -409,18 +374,18 @@ const products = [
     apps: [
       'Tube-to-tube bracing connections using fixed and swivel couplers',
       'Wall and column shuttering tie-rod clamping assemblies',
-      'Site fleet replenishment for rental yards and contractors',
+      'Vertical standard coupling and fleet spare replenishment',
     ],
     features: [
       'Single-source procurement alongside plates, props, and Cuplock',
-      'Consistent threading and clamp compatibility',
+      'Consistent threading and clamp fitment across batches',
       'Flexible order quantities for replacement spares or full kits',
     ],
     faqs: [
-      ['Which scaffolding accessories can be bundled with a main order?', 'You can bundle couplers, tie rods, wing nuts, joint pins, and clamps directly with shuttering plates, prop jacks, or Cuplock systems.'],
-      ['Can you fabricate custom clamping hardware from our drawing or sample?', 'Yes, custom manufacturing enquiries are welcomed. Share your drawing or sample details through our Contact Us page.'],
+      ['Which Scaffolding Accessories can be bundled with a main order?', 'You can bundle couplers, clamps, tie rods, wing nuts, joint pins, and fasteners directly with Shuttering Plates, Adjustable Steel Props, or Cuplock orders.'],
+      ['Can you fabricate custom clamping hardware from our drawing or sample?', 'Yes, custom manufacturing enquiries are welcomed. Share your drawing or sample details via Call or WhatsApp.'],
     ],
-    related: ['joint-pins', 'ms-shuttering-plates', 'cuplock-scaffolding'],
+    related: ['column-shuttering-farma', 'shuttering-plates', 'cuplock-vertical'],
   },
 ];
 
@@ -451,7 +416,7 @@ const blogArticles = [
         'When planning procurement, contractors should match plate sizes to typical room or bay dimensions so cutting and infill work on site is kept to a minimum.',
       ]],
     ],
-    relatedProducts: ['ms-shuttering-plates', 'ms-channels', 'adjustable-prop-jacks'],
+    relatedProducts: ['shuttering-plates', 'shuttering-channel', 'adjustable-steel-prop'],
     relatedArticles: ['how-to-choose-shuttering-plates', 'adjustable-prop-jack-applications'],
   },
   {
@@ -476,10 +441,10 @@ const blogArticles = [
         'Because ledgers and standards come in standardized bay lengths, Cuplock grids offer rapid assembly and predictable alignment across large floor plates.',
       ]],
       ['Tube-and-Coupler & Access Platforms', [
-        'For irregular facades, tight shafts, or specialized bracing angles, tube-and-coupler assemblies using fixed and swivel couplers provide geometric flexibility. Paired with anti-skid MS challi walkways, base jacks, and joint pins, these components create adaptable access platforms for masonry, MEP installation, and finishing trades.',
+        'For irregular facades, tight shafts, or specialized bracing angles, tube-and-coupler assemblies using fixed and swivel couplers provide geometric flexibility. Paired with Walkway Planks (Chali), base jacks, and joint pins, these components create adaptable access platforms for masonry, MEP installation, and finishing trades.',
       ]],
     ],
-    relatedProducts: ['cuplock-scaffolding', 'ms-challi-walkway', 'scaffolding-accessories'],
+    relatedProducts: ['cuplock-vertical', 'walkway-plank-chali', 'scaffolding-accessories'],
     relatedArticles: ['cuplock-scaffolding-guide', 'scaffolding-safety-and-maintenance'],
   },
   {
@@ -500,46 +465,46 @@ const blogArticles = [
         'A single firm tap secures the top cup, creating a rigid four-way connection that keeps bays square and speeds up both erection and dismantling.',
       ]],
       ['Essential Components in Every Cuplock Grid', [
-        'A standard Cuplock assembly relies on vertical standards, horizontal ledgers, adjustable base jacks at ground level, adjustable U jacks at the top to cradle primary runners, and joint pins when vertical tiers are stacked.',
-        'For working platforms, perforated MS challi walkways rest across the ledgers so workers have a non-slip, durable steel deck rather than loose timber boards.',
+        'A standard Cuplock assembly relies on MS Cuplock Standard Verticals, Cuplock Horizontal Ledgers, Scaffolding Base Jacks at ground level, Scaffolding U Jacks at the top to cradle primary runners, and joint pins when vertical tiers are stacked.',
+        'For working platforms, steel Walkway Planks (Chali) rest across the ledgers so workers have a non-slip, durable steel deck rather than loose timber boards.',
       ]],
       ['Planning Bay Spacing Before Ordering', [
         'Before finalizing your Cuplock bill of materials, confirm slab thickness, clear ceiling height, and beam grid spacing with your site engineer. Where non-standard bays occur, custom ledger or standard lengths can be discussed with our manufacturing team.',
       ]],
     ],
-    relatedProducts: ['cuplock-scaffolding', 'scaffolding-standards', 'scaffolding-ledgers'],
+    relatedProducts: ['cuplock-vertical', 'cuplock-horizontal-ledger', 'scaffolding-base-jack'],
     relatedArticles: ['types-of-scaffolding-used-in-construction', 'shuttering-and-scaffolding-procurement-guide'],
   },
   {
     slug: 'adjustable-prop-jack-applications',
     title: 'Adjustable Prop Jack Applications for Slab and Beam Shoring',
     metaTitle: 'Adjustable Prop Jack Applications | Elegant Scaffoldings',
-    metaDescription: 'Explore where telescopic adjustable prop jacks are used in concrete slab casting, beam support, and temporary structural propping.',
+    metaDescription: 'Explore where telescopic adjustable steel props are used in concrete slab casting, beam support, and temporary structural propping.',
     category: 'Formwork Basics',
     publishedDate: 'April 10, 2026',
     publishedIso: '2026-04-10',
     readTime: '4 min read',
-    excerpt: 'Why telescopic prop jacks remain indispensable for quick height adjustment beneath slab shuttering and beam soffits.',
+    excerpt: 'Why telescopic steel props remain indispensable for quick height adjustment beneath slab shuttering and beam soffits.',
     image: 'assets/images/product_prop_jacks_1796264699681.jpg',
     imageAlt: 'Telescopic steel adjustable prop jacks and U-head jacks on studio floor',
     sections: [
       ['Telescopic Height Flexibility on Site', [
-        'Adjustable prop jacks bridge varying floor-to-floor heights without requiring custom-cut timber posts. By engaging the locking pin in the inner tube and turning the threaded collar nut, site crews can level shuttering plates and runners smoothly.',
+        'Adjustable Steel Props bridge varying floor-to-floor heights without requiring custom-cut timber posts. By engaging the locking pin in the inner tube and turning the threaded collar nut, site crews can level shuttering plates and runners smoothly.',
         'This fine-tuning capability is particularly valuable when stripping formwork gradually or leveling across uneven sub-slab floors.',
       ]],
       ['Common Site Applications', [
-        'Prop jacks are extensively used beneath MS shuttering plates for residential and commercial slabs, along beam soffits using U-head attachments, and as raking or temporary re-shoring supports after initial formwork removal.',
-        'Pairing prop jacks with properly sized sole plates and stable base footing helps ensure vertical alignment throughout concrete placement.',
+        'Props are extensively used beneath Shuttering Plates for residential and commercial slabs, along beam soffits using Shuttering Channels, and as raking or temporary re-shoring supports after initial formwork removal.',
+        'Pairing props with properly sized sole plates and stable base footing helps ensure vertical alignment throughout concrete placement.',
       ]],
     ],
-    relatedProducts: ['adjustable-prop-jacks', 'u-jacks', 'base-jacks'],
+    relatedProducts: ['adjustable-steel-prop', 'scaffolding-u-jack', 'scaffolding-base-jack'],
     relatedArticles: ['shuttering-materials-and-their-applications', 'scaffolding-safety-and-maintenance'],
   },
   {
     slug: 'how-to-choose-shuttering-plates',
     title: 'How to Choose Shuttering Plates for Your Construction Project',
     metaTitle: 'How to Choose Shuttering Plates | Procurement Checklist',
-    metaDescription: 'Practical checklist for contractors and builders selecting MS shuttering plates, frame rigidity, sizing, and compatible accessories.',
+    metaDescription: 'Practical checklist for contractors and builders selecting shuttering plates, column farma, frame rigidity, sizing, and compatible accessories.',
     category: 'Procurement Guide',
     publishedDate: 'April 19, 2026',
     publishedIso: '2026-04-19',
@@ -549,7 +514,7 @@ const blogArticles = [
     imageAlt: 'Infrastructure slab formwork deck supported by steel shoring props and scaffolding',
     sections: [
       ['Evaluate Panel Dimensions Against Structural Layout', [
-        'Standardized MS shuttering plate sizes speed up repetitive slab layouts, while custom sizes reduce awkward gaps near columns and shear walls. Reviewing your structural drawings prior to ordering allows a balanced mix of standard and filler plates.',
+        'Standardized Shuttering Plate sizes speed up repetitive slab layouts, while custom sizes reduce awkward gaps near columns and shear walls. Reviewing your structural drawings prior to ordering allows a balanced mix of standard plates, Shuttering Channels, and Column Shuttering (Column Farma).',
       ]],
       ['Inspect Frame Stiffening and Weld Consistency', [
         'During concrete pouring and vibration, panel flatness depends on the perimeter angle frame and internal stiffener ribs. Clean, continuous welds and properly punched tie/pin slots make plate alignment faster on site and extend service life across projects.',
@@ -558,7 +523,7 @@ const blogArticles = [
         'If you are expanding an existing rental fleet or matching plates already on site, verify edge thickness and hole spacing so new batches lock cleanly alongside existing panels. Our team supports custom manufacturing when matching specific site formats.',
       ]],
     ],
-    relatedProducts: ['ms-shuttering-plates', 'scaffolding-accessories', 'ms-channels'],
+    relatedProducts: ['shuttering-plates', 'column-shuttering-farma', 'shuttering-channel'],
     relatedArticles: ['shuttering-materials-and-their-applications', 'shuttering-and-scaffolding-procurement-guide'],
   },
   {
@@ -571,21 +536,21 @@ const blogArticles = [
     publishedIso: '2026-04-28',
     readTime: '5 min read',
     excerpt: 'Routine inspection, concrete residue cleaning, and proper stacking habits help extend equipment longevity and support safer work platforms.',
-    image: 'assets/images/product_steel_channels_walkway_1796264699844.jpg',
-    imageAlt: 'Perforated steel walkway planks, structural channels, and joint pins inspected for site readiness',
+    image: 'assets/images/facility_dispatch_yard_1796295272317.jpg',
+    imageAlt: 'Stacked steel shuttering plates, props, and scaffolding components inspected for site readiness',
     sections: [
       ['Pre-Erection Visual Inspection', [
         'Before assembling any scaffolding bay or shoring prop, site teams should visually inspect tubes, cup joints, welds, threads, and locking pins. Bent standards, seized collar nuts, or cracked welds should be set aside for qualified repair or replacement rather than put into service.',
         'Always follow the project structural engineer’s shoring layout and applicable local site safety protocols during erection and loading.',
       ]],
       ['Post-Stripping Cleaning & Thread Care', [
-        'Hardened concrete mortar on shuttering plate edges, Cuplock cups, and jack threads accelerates wear and slows down the next assembly cycle. Scraping residue promptly after stripping and applying light protective oil to threaded stems keeps prop jacks, base jacks, and U jacks turning smoothly.',
+        'Hardened concrete mortar on shuttering plate edges, Cuplock cups, and jack threads accelerates wear and slows down the next assembly cycle. Scraping residue promptly after stripping and applying light protective oil to threaded stems keeps prop collars, base jacks, and U jacks turning smoothly.',
       ]],
       ['Organized Stacking and Storage', [
         'Store shuttering plates flat on level sleepers off wet soil, bundle ledgers and standards neatly by length, and keep small accessories such as joint pins, couplers, and wing nuts in labeled bins to prevent site loss and corrosion.',
       ]],
     ],
-    relatedProducts: ['joint-pins', 'base-jacks', 'ms-challi-walkway'],
+    relatedProducts: ['scaffolding-accessories', 'scaffolding-base-jack', 'walkway-plank-chali'],
     relatedArticles: ['types-of-scaffolding-used-in-construction', 'adjustable-prop-jack-applications'],
   },
   {
@@ -598,8 +563,8 @@ const blogArticles = [
     publishedIso: '2026-05-06',
     readTime: '4 min read',
     excerpt: 'How controlled cutting, forming, welding, and protective finishing contribute to consistent steel scaffolding components.',
-    image: 'assets/images/product_cuplock_scaffolding_1796264699898.jpg',
-    imageAlt: 'Manufactured steel cuplock scaffolding components showing clean welded joints',
+    image: 'assets/images/facility_welding_line_1796295271615.jpg',
+    imageAlt: 'Welding and fabrication line for steel scaffolding components',
     sections: [
       ['Precision Cutting and Dimensional Preparation', [
         'Dependable site assembly begins on the shop floor. Steel sheets, angle sections, and structural tubes must be cut square and accurately to length so standards align plumb, ledgers lock cleanly into bays, and shuttering plates butt tightly together without wide mortar gaps.',
@@ -612,7 +577,7 @@ const blogArticles = [
         'Before dispatch from our Gurgaon facility, finished components undergo visual and dimensional checks and receive protective paint or surface treatments specified by the customer, helping resist transit and site moisture.',
       ]],
     ],
-    relatedProducts: ['ms-shuttering-plates', 'cuplock-scaffolding', 'u-jacks'],
+    relatedProducts: ['shuttering-plates', 'cuplock-vertical', 'scaffolding-u-jack'],
     relatedArticles: ['shuttering-and-scaffolding-procurement-guide', 'how-to-choose-shuttering-plates'],
   },
   {
@@ -625,8 +590,8 @@ const blogArticles = [
     publishedIso: '2026-05-14',
     readTime: '5 min read',
     excerpt: 'A structured approach to preparing requirements, evaluating custom manufacturing options, and coordinating all-India factory dispatch.',
-    image: 'assets/images/blog_construction_formwork_1796264701941.jpg',
-    imageAlt: 'Large civil formwork and scaffolding deployment on an infrastructure deck',
+    image: 'assets/images/facility_manufacturing_bay_1796295271909.jpg',
+    imageAlt: 'Manufacturing bay with stacked shuttering plates and tubular scaffolding bundles',
     sections: [
       ['Start With a Clear Bill of Materials', [
         'Whether procuring for an active residential tower or replenishing a rental yard, sharing a clear list of required products, bay dimensions, and target delivery dates helps manufacturers quote accurately and schedule production smoothly.',
@@ -639,7 +604,7 @@ const blogArticles = [
         'From our manufacturing base in Gurgaon, Haryana, we coordinate orders for construction firms, dealers, and contractors across India. Grouping complementary items—such as plates, prop jacks, channels, and accessories—in a single dispatch streamlines site unloading and inventory control.',
       ]],
     ],
-    relatedProducts: ['ms-shuttering-plates', 'adjustable-prop-jacks', 'cuplock-scaffolding'],
+    relatedProducts: ['shuttering-plates', 'adjustable-steel-prop', 'cuplock-vertical'],
     relatedArticles: ['how-to-choose-shuttering-plates', 'manufacturing-of-scaffolding-products'],
   },
 ];
@@ -671,6 +636,8 @@ function schematicSvg(type, label) {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="148" y="34" width="24" height="148" fill="#E2E8F0"/><rect x="132" y="116" width="56" height="16" fill="#0B1F3A"/><circle cx="126" cy="124" r="6" fill="#FFFFFF"/><circle cx="194" cy="124" r="6" fill="#FFFFFF"/><rect x="98" y="182" width="124" height="12" fill="#FFFFFF"/><circle cx="112" cy="188" r="2.5" fill="#0B1F3A"/><circle cx="208" cy="188" r="2.5" fill="#0B1F3A"/></g>`;
   } else if (type === 'ms-channel') {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><path d="M46 140 L108 60 H264 L202 140 Z" fill="#FFFFFF"/><path d="M46 140 V168 H74 V152 H184 V168 H202 V140" fill="#CBD5E1"/><path d="M202 140 L264 60 V88 L202 168 Z" fill="#94A3B8"/></g>`;
+  } else if (type === 'column-farma') {
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="108" y="24" width="60" height="172" fill="#FFFFFF"/><path d="M168 24 L212 40 V212 L168 196 Z" fill="#E2E8F0"/><line x1="108" y1="80" x2="168" y2="80" stroke="#475569" stroke-width="1.5"/><line x1="108" y1="140" x2="168" y2="140" stroke="#475569" stroke-width="1.5"/><line x1="168" y1="80" x2="212" y2="96" stroke="#475569" stroke-width="1.5"/><line x1="168" y1="140" x2="212" y2="156" stroke="#475569" stroke-width="1.5"/></g>`;
   } else if (type === 'ms-challi') {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="42" y="72" width="236" height="72" fill="#FFFFFF"/><rect x="42" y="144" width="236" height="14" fill="#CBD5E1"/>${[64, 92, 120, 148, 176, 204, 232, 256].map((x) => `<circle cx="${x}" cy="92" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="108" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="124" r="3" fill="#334155" stroke="none"/>`).join('')}</g>`;
   } else if (type === 'joint-pin') {
@@ -706,7 +673,7 @@ function productCardHtml(p, prefix, filterAttrs = false) {
     : '';
   const waCardUrl = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like details for ${p.name}.`)}`;
   return `<article class="card card-interactive"${attrs}>
-    <a href="${prefix}products/${p.slug}.html" class="card-media" aria-label="View details for ${p.name}">${visual}</a>
+    <a href="${prefix}products/${p.slug}.html" class="card-media card-media-product" aria-label="View details for ${p.name}">${visual}</a>
     <div class="card-body">
       <p class="card-meta">${p.category}</p>
       <h3 class="card-title"><a href="${prefix}products/${p.slug}.html">${p.name}</a></h3>
@@ -727,7 +694,7 @@ function catalogueSectionHtml(prefix, compact = false) {
         <div class="col-span-8">
           <p class="kicker kicker-light">Product Documentation · 2026 Corporate Product Overview</p>
           <h2 id="catalogue-heading" class="section-title section-title-white text-balance">Download the ${company.name} Product Catalogue</h2>
-          <p style="margin-top:0.75rem;color:#cbd5e1;max-width:42rem;">Access our complete 11-product overview covering MS Shuttering Plates, Cuplock Scaffolding, Adjustable Prop Jacks, structural channels, walkways, and accessories—structured for project engineers, rental fleets, and procurement teams.</p>
+          <p style="margin-top:0.75rem;color:#cbd5e1;max-width:42rem;">Access our complete ${products.length}-product overview covering Shuttering Plates, Shuttering Channel, Column Shuttering (Column Farma), Cuplock verticals &amp; ledgers, Adjustable Steel Props, jacks, walkway planks, and accessories.</p>
         </div>
         <div class="col-span-4" style="display:flex;flex-direction:column;gap:0.75rem;">
           <a href="${prefix}${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-white btn-lg">Download Catalogue (PDF)</a>
@@ -870,7 +837,7 @@ ${content}
             <h3 class="footer-heading">Key Products</h3>
             <ul class="footer-links">
               ${products.slice(0, 7).map((p) => `<li><a href="${prefix}products/${p.slug}.html">${p.name}</a></li>`).join('\n              ')}
-              <li><a href="${prefix}products.html" style="color:#ffffff;font-weight:600;text-decoration:underline;text-underline-offset:4px;">View All 11 Products</a></li>
+              <li><a href="${prefix}products.html" style="color:#ffffff;font-weight:600;text-decoration:underline;text-underline-offset:4px;">View All ${products.length} Products</a></li>
             </ul>
           </div>
           <div>
@@ -932,7 +899,7 @@ const homeContent = `
           </div>
           <div class="col-span-7" style="display:flex;flex-direction:column;gap:1rem;color:#475569;">
             <p>Established in ${company.establishedYear} in ${company.locationShort}, <strong style="color:#0f172a;">${company.name}</strong> is a dedicated manufacturer and supplier of steel shuttering and scaffolding products serving construction projects across ${company.market}.</p>
-            <p>Operating from our own manufacturing facility, we focus on dependable steel fabrication—supplying MS shuttering plates, Cuplock systems, telescopic prop jacks, channels, walkways, and accessories directly to contractors, builders, rental fleets, and trade partners.</p>
+            <p>Operating from our own manufacturing facility, we focus on dependable steel fabrication—supplying shuttering plates, shuttering channels, column farma, Cuplock verticals &amp; ledgers, adjustable steel props, jacks, walkway planks, and accessories directly to contractors, builders, rental fleets, and trade partners.</p>
             <div style="padding-top:0.75rem;display:flex;flex-wrap:wrap;gap:1.5rem;">
               <a href="./about-us.html" class="text-link">Read Our Company Profile &rarr;</a>
               <a href="${company.phoneHref}" class="text-link tabular-nums">Talk to Our Team: ${company.phoneDisplay}</a>
@@ -948,7 +915,7 @@ const homeContent = `
               <p class="kicker">Core Product Range</p>
               <h2 class="section-title">Featured Shuttering &amp; Scaffolding Products</h2>
             </div>
-            <a href="./products.html" class="text-link">Explore All 11 Products &rarr;</a>
+            <a href="./products.html" class="text-link">Explore All ${products.length} Products &rarr;</a>
           </div>
           <div class="grid-4">
             ${featuredProducts.map((p) => productCardHtml(p, './')).join('\n            ')}
@@ -1003,7 +970,7 @@ const homeContent = `
               ['Direct Manufacturer Supply', 'Procure directly from our own manufacturing facility in Gurgaon without intermediary markups.'],
               ['Flexible Order Quantities', company.minOrderPolicy],
               ['Custom Manufacturing Available', 'Non-standard plate sizes, bay lengths, or jack heights fabricated against confirmed project requirements.'],
-              ['Complete 11-Line System Range', 'Source shuttering plates, Cuplock standards/ledgers, prop jacks, channels, walkways, and pins together.'],
+              ['Complete 10-Line System Range', 'Source shuttering plates, channels, column farma, Cuplock verticals/ledgers, steel props, jacks, walkway planks, and accessories together.'],
               ['All-India Market Coverage', 'Structured dispatch coordination supporting contractors, EPC teams, and regional dealers nationwide.'],
               ['Responsive Team Support', 'Direct telephone and WhatsApp access to discuss sizing, scheduling, and quotation details quickly.'],
             ].map(([t, d]) => `<div style="border:1px solid #e2e8f0;background:#f8fafc;padding:1.25rem;">
@@ -1022,10 +989,10 @@ const homeContent = `
             <p class="section-lead" style="font-size:0.875rem;">Studio product visuals alongside views from our Gurgaon manufacturing facility, welding line, and dispatch bay.</p>
           </div>
           <div class="grid-3">
-            <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_shuttering_plates_1796264698249.jpg" alt="MS Shuttering Plates stacked neatly" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">MS Shuttering Plates</figcaption></figure>
-            <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_cuplock_scaffolding_1796264699898.jpg" alt="Cuplock Scaffolding standard and ledger assembly" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Cuplock Node Assembly</figcaption></figure>
-            <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_prop_jacks_1796264699681.jpg" alt="Adjustable Prop Jacks and U-head jacks" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Adjustable Prop Jacks &amp; U-Jacks</figcaption></figure>
-            <figure class="card" style="margin:0;"><div class="card-media"><img src="./assets/images/product_steel_channels_walkway_1796264699844.jpg" alt="MS Channels, MS Challi Walkway, and Joint Pins" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">MS Channels, Walkways &amp; Joint Pins</figcaption></figure>
+            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/shuttering-plates.jpg" alt="Shuttering Plates" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Shuttering Plates</figcaption></figure>
+            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/column-shuttering-farma.jpg" alt="Column Shuttering (Column Farma)" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Column Shuttering (Column Farma)</figcaption></figure>
+            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/adjustable-steel-prop.jpg" alt="Adjustable Steel Prop" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Adjustable Steel Prop</figcaption></figure>
+            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/scaffolding-accessories.jpg" alt="Scaffolding Accessories" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Scaffolding Accessories</figcaption></figure>
             ${facilityCard('./assets/images/facility_welding_line_1796295271615.jpg', 'Fabrication & Welding Line', '', false)}
             ${facilityCard('./assets/images/facility_dispatch_yard_1796295272317.jpg', 'Quality Check & Dispatch Bay', '', false)}
           </div>
@@ -1185,7 +1152,7 @@ fs.writeFileSync('about-us.html', pageShell({
 }));
 
 // 3. PRODUCTS PAGE (products.html)
-const productCategories = ['All', 'Formwork & Shuttering', 'Scaffolding Systems', 'Jacks & Supports', 'Structural & Accessories'];
+const productCategories = ['All', 'Shuttering', 'Cuplock', 'Props & Jacks', 'Access', 'Accessories'];
 const productsContent = `
       <section class="page-banner">
         <div class="container">
@@ -1210,7 +1177,7 @@ const productsContent = `
           </div>
           <div class="search-input-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="product-search" class="search-input" placeholder="Search 11 products..." aria-label="Search products" />
+            <input type="search" id="product-search" class="search-input" placeholder="Search ${products.length} products..." aria-label="Search products" />
           </div>
         </div>
       </section>
@@ -1238,7 +1205,7 @@ fs.writeFileSync('products.html', pageShell({
   activeNav: 'products',
   canonicalPath: 'products.html',
   title: `Products | Shuttering &amp; Scaffolding Catalogue — ${company.name}`,
-  description: 'Explore MS Shuttering Plates, Adjustable Prop Jacks, Cuplock Scaffolding, Standards, Ledgers, U Jacks, Base Jacks, MS Channels, MS Challi, Joint Pins, and Accessories.',
+  description: 'Explore Shuttering Plates, Shuttering Channel, Column Shuttering (Column Farma), MS Cuplock Standard Vertical, Cuplock Horizontal Ledger, Adjustable Steel Prop, Scaffolding Base Jack, Scaffolding U Jack, Walkway Plank (Chali), and Scaffolding Accessories.',
   content: productsContent,
 }));
 
@@ -1248,7 +1215,7 @@ products.forEach((p) => {
   const waProd = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like specifications and a quotation for ${p.name}.`)}`;
 
   const mediaBlock = p.image
-    ? `<div id="media-studio-panel" style="border:1px solid #e2e8f0;overflow:hidden;aspect-ratio:4/3;"><img src="../${p.image}" alt="${p.imageAlt}" style="width:100%;height:100%;object-fit:cover;" /></div>
+    ? `<div id="media-studio-panel" style="border:1px solid #e2e8f0;background:#ffffff;padding:1.25rem;overflow:hidden;aspect-ratio:4/3;"><img src="../${p.image}" alt="${p.imageAlt}" style="width:100%;height:100%;object-fit:contain;" /></div>
        <div id="media-schematic-panel" style="display:none;border:1px solid #e2e8f0;overflow:hidden;aspect-ratio:4/3;">${schematicSvg(p.schematic, p.name)}</div>
        <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
          <button type="button" id="view-studio-btn" class="btn btn-primary btn-sm">Studio View</button>
