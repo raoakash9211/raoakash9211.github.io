@@ -52,7 +52,7 @@ export default defineConfig(() => {
           }
 
           for (const fileName of [
-            'Vista-Scaffoldings-Product-Catalogue.pdf',
+            'Elegant-Scaffoldings-Product-Catalogue.pdf',
             'robots.txt',
             'sitemap.xml',
           ]) {

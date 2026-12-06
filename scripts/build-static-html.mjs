@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 const company = {
-  name: 'Vista Scaffoldings',
+  name: 'Elegant Scaffoldings',
   positioning: "India's Largest Shuttering & Scaffolding Manufacturer",
   establishedYear: 2026,
   businessType: 'Manufacturer and supplier of shuttering and scaffolding products',
@@ -11,10 +11,10 @@ const company = {
   phoneDisplay: '+91 7056400331',
   phoneHref: 'tel:+917056400331',
   whatsappHref: 'https://wa.me/917056400331',
-  email: 'vistascaffoldings@gmail.com',
-  emailHref: 'mailto:vistascaffoldings@gmail.com',
+  email: 'elegantscaffoldings@gmail.com',
+  emailHref: 'mailto:elegantscaffoldings@gmail.com',
   minOrderPolicy: 'No minimum order requirement, subject to product and order confirmation.',
-  catalogueFile: 'Vista-Scaffoldings-Product-Catalogue.pdf',
+  catalogueFile: 'Elegant-Scaffoldings-Product-Catalogue.pdf',
 };
 
 const industries = [
@@ -59,7 +59,7 @@ const products = [
     schematic: 'shuttering-plate',
     short: 'Mild steel formwork panels fabricated for slab, beam, and column concrete casting across building and civil projects.',
     overview: 'MS Shuttering Plates form the primary contact surface for poured concrete in slabs, beams, and vertical wall structures. Manufactured at our Gurgaon facility for repeated site cycles.',
-    details: 'Vista Scaffoldings manufactures mild steel shuttering plates designed to provide clean concrete surface alignment and structural stability during pouring and curing. Custom sizing and edge-angle reinforcement configurations can be fabricated based on project drawings and order confirmation.',
+    details: 'Elegant Scaffoldings manufactures mild steel shuttering plates designed to provide clean concrete surface alignment and structural stability during pouring and curing. Custom sizing and edge-angle reinforcement configurations can be fabricated based on project drawings and order confirmation.',
     specs: [
       ['Plate Dimensions', 'Specifications available on enquiry (custom sizes fabricated)'],
       ['Sheet Thickness & Frame Angle', 'Specifications available on enquiry'],
@@ -82,7 +82,7 @@ const products = [
     faqs: [
       ['Can MS Shuttering Plates be manufactured in custom sizes?', 'Yes. Custom manufacturing is available for plate dimensions, frame configurations, and stiffener layouts subject to order confirmation.'],
       ['Is there a minimum order quantity for shuttering plates?', 'There is no minimum order requirement, subject to product availability and final order confirmation.'],
-      ['How do I receive exact dimension and weight specifications?', 'Please contact our team on +91 7056400331 or email vistascaffoldings@gmail.com with your required sizes for current specifications and pricing.'],
+      ['How do I receive exact dimension and weight specifications?', 'Please contact our team on +91 7056400331 or email elegantscaffoldings@gmail.com with your required sizes for current specifications and pricing.'],
     ],
     related: ['adjustable-prop-jacks', 'ms-channels', 'u-jacks'],
   },
@@ -132,7 +132,7 @@ const products = [
     schematic: 'cuplock',
     short: 'Modular node-locking steel scaffolding system for fast erection of access towers and heavy slab shoring grids.',
     overview: 'Cuplock Scaffolding is a versatile modular steel system built around a quick-locking cup joint that secures up to four horizontal ledgers to a vertical standard in one action.',
-    details: 'Designed for multi-level building facades, circular structures, and high-clearance slab staging, Vista Scaffoldings supplies complete Cuplock scaffolding assemblies including standards, ledgers, jacks, and walkway planks.',
+    details: 'Designed for multi-level building facades, circular structures, and high-clearance slab staging, Elegant Scaffoldings supplies complete Cuplock scaffolding assemblies including standards, ledgers, jacks, and walkway planks.',
     specs: [
       ['System Configuration', 'Modular Standards, Ledgers, Base/U Jacks & Walkways'],
       ['Tube Outer Diameter & Wall Thickness', 'Specifications available on enquiry'],
@@ -298,7 +298,7 @@ const products = [
     schematic: 'ms-channel',
     short: 'Mild steel structural channels and formwork runner sections engineered for slab framing and beam support.',
     overview: 'MS Channels provide rigid horizontal framing and primary/secondary beam support beneath shuttering plates and concrete decks.',
-    details: 'Vista Scaffoldings supplies mild steel channels tailored for formwork runner networks, soldier framing, and structural bracing, offering straightness and dependable support alongside U Jacks and MS Shuttering Plates.',
+    details: 'Elegant Scaffoldings supplies mild steel channels tailored for formwork runner networks, soldier framing, and structural bracing, offering straightness and dependable support alongside U Jacks and MS Shuttering Plates.',
     specs: [
       ['Channel Section Sizes', 'Specifications available on enquiry'],
       ['Standard & Custom Lengths', 'Specifications available on enquiry'],
@@ -394,7 +394,7 @@ const products = [
     schematic: 'accessories',
     short: 'Couplers, clamps, tie rods, wing nuts, anchor nuts, and fastening hardware for complete formwork and scaffolding erection.',
     overview: 'A complete range of steel scaffolding couplers, formwork tie systems, and site hardware to keep shuttering panels and tubular grids tightly secured.',
-    details: 'Vista Scaffoldings supplies essential scaffolding and shuttering accessories—including swivel and fixed couplers, tie rods, wing nuts, water stoppers, and shuttering clamps—sourced and fabricated to pair reliably with our core product lines.',
+    details: 'Elegant Scaffoldings supplies essential scaffolding and shuttering accessories—including swivel and fixed couplers, tie rods, wing nuts, water stoppers, and shuttering clamps—sourced and fabricated to pair reliably with our core product lines.',
     specs: [
       ['Accessory Categories', 'Couplers, Tie Rods, Wing Nuts, Clamps, Pins & Fasteners'],
       ['Compatible Pipe / Rod Sizes', 'Specifications available on enquiry'],
@@ -423,7 +423,7 @@ const blogArticles = [
   {
     slug: 'shuttering-materials-and-their-applications',
     title: 'Shuttering Materials and Their Applications in Modern Construction',
-    metaTitle: 'Shuttering Materials & Applications | Vista Scaffoldings Blog',
+    metaTitle: 'Shuttering Materials & Applications | Elegant Scaffoldings Blog',
     metaDescription: 'Compare common shuttering materials used in Indian construction, including mild steel shuttering plates, timber, and structural framing supports.',
     category: 'Formwork Basics',
     publishedDate: 'March 18, 2026',
@@ -452,7 +452,7 @@ const blogArticles = [
   {
     slug: 'types-of-scaffolding-used-in-construction',
     title: 'Types of Scaffolding Used in Construction Across India',
-    metaTitle: 'Types of Scaffolding Used in Construction | Vista Scaffoldings',
+    metaTitle: 'Types of Scaffolding Used in Construction | Elegant Scaffoldings',
     metaDescription: 'An overview of common scaffolding systems used across building and infrastructure projects in India, from Cuplock staging to tubular access frames.',
     category: 'Scaffolding Systems',
     publishedDate: 'March 25, 2026',
@@ -508,7 +508,7 @@ const blogArticles = [
   {
     slug: 'adjustable-prop-jack-applications',
     title: 'Adjustable Prop Jack Applications for Slab and Beam Shoring',
-    metaTitle: 'Adjustable Prop Jack Applications | Vista Scaffoldings',
+    metaTitle: 'Adjustable Prop Jack Applications | Elegant Scaffoldings',
     metaDescription: 'Explore where telescopic adjustable prop jacks are used in concrete slab casting, beam support, and temporary structural propping.',
     category: 'Formwork Basics',
     publishedDate: 'April 10, 2026',
@@ -559,7 +559,7 @@ const blogArticles = [
   {
     slug: 'scaffolding-safety-and-maintenance',
     title: 'Scaffolding Safety and Routine Maintenance Practices on Site',
-    metaTitle: 'Scaffolding Safety & Maintenance Practices | Vista Scaffoldings',
+    metaTitle: 'Scaffolding Safety & Maintenance Practices | Elegant Scaffoldings',
     metaDescription: 'Practical site inspection, storage, cleaning, and hardware check habits that keep steel scaffolding and shuttering equipment dependable.',
     category: 'Site Operations',
     publishedDate: 'April 28, 2026',
@@ -586,7 +586,7 @@ const blogArticles = [
   {
     slug: 'manufacturing-of-scaffolding-products',
     title: 'Inside the Manufacturing of Steel Scaffolding and Formwork Products',
-    metaTitle: 'Manufacturing of Scaffolding Products | Vista Scaffoldings',
+    metaTitle: 'Manufacturing of Scaffolding Products | Elegant Scaffoldings',
     metaDescription: 'Overview of key fabrication stages in steel shuttering and scaffolding manufacturing, from raw steel forming to finishing and inspection.',
     category: 'Manufacturing',
     publishedDate: 'May 06, 2026',
@@ -625,7 +625,7 @@ const blogArticles = [
     sections: [
       ['Start With a Clear Bill of Materials', [
         'Whether procuring for an active residential tower or replenishing a rental yard, sharing a clear list of required products, bay dimensions, and target delivery dates helps manufacturers quote accurately and schedule production smoothly.',
-        'At Vista Scaffoldings, there is no minimum order requirement—subject to product availability and order confirmation—making it practical to place both trial orders and large project schedules.',
+        'At Elegant Scaffoldings, there is no minimum order requirement—subject to product availability and order confirmation—making it practical to place both trial orders and large project schedules.',
       ]],
       ['Factor in Custom Requirements Early', [
         'Non-standard slab spans, special beam widths, or unique plate dimensions should be flagged early during quotation. Custom manufacturing allows contractors to receive components ready for immediate site installation without expensive on-site modifications.',
@@ -642,14 +642,9 @@ const blogArticles = [
 function brandSvg(inverted = false) {
   const bg = inverted ? '#FFFFFF' : '#0B1F3A';
   const fg = inverted ? '#0B1F3A' : '#FFFFFF';
-  const steel = inverted ? '#334155' : '#94A3B8';
   return `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" aria-hidden="true">
     <rect width="40" height="40" rx="4" fill="${bg}"/>
-    <rect x="8.5" y="7" width="3.5" height="26" fill="${fg}"/>
-    <rect x="28" y="7" width="3.5" height="26" fill="${fg}"/>
-    <rect x="12" y="8" width="16" height="3" fill="${steel}"/>
-    <rect x="12" y="29" width="16" height="3" fill="${steel}"/>
-    <path d="M12.5 11L20 27.5L27.5 11" stroke="${fg}" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M13.5 12H26.5M13.5 20H24M13.5 28H26.5M13.5 12V28" stroke="${fg}" stroke-width="2.4" stroke-linecap="square"/>
   </svg>`;
 }
 
@@ -704,7 +699,7 @@ function productCardHtml(p, prefix, filterAttrs = false) {
   const attrs = filterAttrs
     ? ` data-product-card data-category="${p.category}" data-search="${p.name} ${p.category} ${p.short}"`
     : '';
-  const waCardUrl = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Vista Scaffoldings, I would like details for ${p.name}.`)}`;
+  const waCardUrl = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like details for ${p.name}.`)}`;
   return `<article class="card card-interactive"${attrs}>
     <a href="${prefix}products/${p.slug}.html" class="card-media" aria-label="View details for ${p.name}">${visual}</a>
     <div class="card-body">
@@ -720,7 +715,7 @@ function productCardHtml(p, prefix, filterAttrs = false) {
 }
 
 function catalogueSectionHtml(prefix, compact = false) {
-  const waCatalogueUrl = `${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, please share product details and pricing.')}`;
+  const waCatalogueUrl = `${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, please share product details and pricing.')}`;
   return `<section class="bg-navy ${compact ? 'section-sm' : 'section'}" aria-labelledby="catalogue-heading">
     <div class="container">
       <div class="grid-split-12" style="align-items:center;">
@@ -760,7 +755,7 @@ function pageShell({ prefix, activeNav, title, description, ogType = 'website', 
         .join('\n    ')
     : '';
 
-  const waDefault = `${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to enquire about your shuttering and scaffolding products.')}`;
+  const waDefault = `${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to enquire about your shuttering and scaffolding products.')}`;
 
   return `<!doctype html>
 <html lang="en">
@@ -795,7 +790,7 @@ function pageShell({ prefix, activeNav, title, description, ogType = 'website', 
         </nav>
         <div class="header-actions">
           <a href="${company.phoneHref}" class="header-call-btn" aria-label="Call ${company.name} on ${company.phoneDisplay}" title="Call ${company.phoneDisplay}">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </a>
           <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -886,7 +881,7 @@ const homeContent = `
             <p class="hero-subtitle">Manufacturing reliable shuttering and scaffolding solutions for India's growing construction and infrastructure industry.</p>
             <div class="hero-cta-row">
               <a href="./products.html" class="btn btn-white btn-lg">Explore Products &rarr;</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
               <a href="${company.phoneHref}" class="btn btn-outline-dark btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
             </div>
             <div class="hero-facts">
@@ -1020,7 +1015,7 @@ const homeContent = `
             </div>
             <div class="col-span-4" style="display:flex;flex-direction:column;gap:0.75rem;justify-content:center;">
               <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to discuss a custom manufacturing requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Us</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to discuss a custom manufacturing requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Us</a>
             </div>
           </div>
         </div>
@@ -1146,7 +1141,7 @@ const aboutContent = `
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
             <a href="${company.phoneHref}" class="btn btn-primary tabular-nums">Call ${company.phoneDisplay}</a>
-            <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to discuss a project or dealership requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Us</a>
+            <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to discuss a project or dealership requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Us</a>
           </div>
         </div>
       </section>`;
@@ -1172,7 +1167,7 @@ const productsContent = `
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
               <a href="${company.phoneHref}" class="btn btn-white btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to enquire about your products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to enquire about your products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
             </div>
           </div>
         </div>
@@ -1219,7 +1214,7 @@ fs.writeFileSync('products.html', pageShell({
 // 4. INDIVIDUAL PRODUCT DETAIL PAGES (/products/*.html)
 products.forEach((p) => {
   const relatedList = p.related.map((slug) => products.find((item) => item.slug === slug)).filter(Boolean);
-  const waProd = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Vista Scaffoldings, I would like specifications and a quotation for ${p.name}.`)}`;
+  const waProd = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like specifications and a quotation for ${p.name}.`)}`;
 
   const mediaBlock = p.image
     ? `<div id="media-studio-panel" style="border:1px solid #e2e8f0;overflow:hidden;aspect-ratio:4/3;"><img src="../${p.image}" alt="${p.imageAlt}" style="width:100%;height:100%;object-fit:cover;" /></div>
@@ -1426,7 +1421,7 @@ blogArticles.forEach((a) => {
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
               <a href="${company.phoneHref}" class="btn btn-white tabular-nums">Call ${company.phoneDisplay}</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to discuss pricing and sizing for my project.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">WhatsApp Us</a>
+              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to discuss pricing and sizing for my project.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">WhatsApp Us</a>
             </div>
           </div>
         </div>
@@ -1475,7 +1470,7 @@ const enquiryTopics = [
   'Project-Based Supply',
   'Export Enquiry',
 ];
-const directWa = `${company.whatsappHref}?text=${encodeURIComponent('Hello Vista Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}`;
+const directWa = `${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}`;
 
 const contactContent = `
       <section class="page-banner">
@@ -1529,7 +1524,7 @@ const contactContent = `
               <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
                 <p class="kicker" style="margin-bottom:0.75rem;">Quick WhatsApp Topics</p>
                 <div class="grid-2" style="gap:0.625rem;">
-                  ${enquiryTopics.map((topic) => `<a href="${company.whatsappHref}?text=${encodeURIComponent(`Hello Vista Scaffoldings, I would like to discuss a ${topic}.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="justify-content:flex-start;">${topic} &rarr;</a>`).join('\n                  ')}
+                  ${enquiryTopics.map((topic) => `<a href="${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like to discuss a ${topic}.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="justify-content:flex-start;">${topic} &rarr;</a>`).join('\n                  ')}
                 </div>
               </div>
             </div>
@@ -1541,7 +1536,7 @@ fs.writeFileSync('contact-us.html', pageShell({
   prefix: './',
   activeNav: 'contact',
   title: `Contact Us | ${company.name} — Gurgaon, Haryana`,
-  description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at +91 7056400331 or email vistascaffoldings@gmail.com for shuttering and scaffolding supply across India.`,
+  description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at +91 7056400331 or email elegantscaffoldings@gmail.com for shuttering and scaffolding supply across India.`,
   content: contactContent,
 }));
 

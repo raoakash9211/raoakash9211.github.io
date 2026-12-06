@@ -1,4 +1,4 @@
-/* Vista Scaffoldings — Lightweight Progressive Enhancement Script */
+/* Elegant Scaffoldings — Lightweight Progressive Enhancement Script */
 document.addEventListener('DOMContentLoaded', function () {
   // 1. Mobile Navigation Toggle
   var menuBtn = document.getElementById('mobile-menu-toggle');

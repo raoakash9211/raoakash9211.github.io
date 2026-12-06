@@ -110,7 +110,7 @@ function addPageFooter(pageNum) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(100, 116, 139);
-  doc.text('Vista Scaffoldings  |  Gurgaon, Haryana, India  |  Call / WhatsApp: +91 7056400331', 18, pageHeight - 10);
+  doc.text('Elegant Scaffoldings  |  Gurgaon, Haryana, India  |  Call / WhatsApp: +91 7056400331', 18, pageHeight - 10);
   doc.text(`Page ${pageNum} of ${totalPages}`, pageWidth - 18, pageHeight - 10, { align: 'right' });
 }
 
@@ -120,7 +120,7 @@ function addSubHeader(subtitle) {
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
-  doc.text('VISTA SCAFFOLDINGS', 18, 11.5);
+  doc.text('ELEGANT SCAFFOLDINGS', 18, 11.5);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.setTextColor(203, 213, 225);
@@ -174,14 +174,14 @@ doc.rect(0, 0, pageWidth, 46, 'F');
 doc.setTextColor(255, 255, 255);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(22);
-doc.text('VISTA SCAFFOLDINGS', 18, 19);
+doc.text('ELEGANT SCAFFOLDINGS', 18, 19);
 
 doc.setFont('helvetica', 'normal');
 doc.setFontSize(10);
 doc.setTextColor(226, 232, 240);
 doc.text("India's Largest Shuttering & Scaffolding Manufacturer", 18, 26.5);
 doc.text('Gurgaon, Haryana, India  |  All-India Supply  |  Est. 2026', 18, 33);
-doc.text('Call / WhatsApp: +91 7056400331  |  Email: vistascaffoldings@gmail.com', 18, 39.5);
+doc.text('Call / WhatsApp: +91 7056400331  |  Email: elegantscaffoldings@gmail.com', 18, 39.5);
 
 doc.setTextColor(11, 31, 58);
 doc.setFont('helvetica', 'bold');
@@ -192,7 +192,7 @@ doc.setFont('helvetica', 'normal');
 doc.setFontSize(9.5);
 doc.setTextColor(71, 85, 105);
 const introLines = doc.splitTextToSize(
-  'Vista Scaffoldings manufactures and supplies mild steel shuttering and modular scaffolding products from our Gurgaon manufacturing facility. Custom manufacturing is available for project-specific dimensions, and there is no minimum order requirement subject to product and order confirmation.',
+  'Elegant Scaffoldings manufactures and supplies mild steel shuttering and modular scaffolding products from our Gurgaon manufacturing facility. Custom manufacturing is available for project-specific dimensions, and there is no minimum order requirement subject to product and order confirmation.',
   pageWidth - 36
 );
 doc.text(introLines, 18, 64);
@@ -317,19 +317,19 @@ doc.rect(18, y + 4, pageWidth - 36, 32, 'F');
 doc.setTextColor(255, 255, 255);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(11);
-doc.text('Direct Sales & Custom Manufacturing Enquiries — Vista Scaffoldings', 24, y + 13);
+doc.text('Direct Sales & Custom Manufacturing Enquiries — Elegant Scaffoldings', 24, y + 13);
 
 doc.setFont('helvetica', 'normal');
 doc.setFontSize(9);
 doc.setTextColor(226, 232, 240);
-doc.text('Call / WhatsApp: +91 7056400331  |  Email: vistascaffoldings@gmail.com', 24, y + 21);
+doc.text('Call / WhatsApp: +91 7056400331  |  Email: elegantscaffoldings@gmail.com', 24, y + 21);
 doc.text('Gurgaon, Haryana, India  |  All-India Supply  |  Full Dimensions & Specifications on Enquiry', 24, y + 28);
 
 addPageFooter(3);
 
 const outDir = path.resolve('.');
 fs.mkdirSync(outDir, { recursive: true });
-const outFile = path.join(outDir, 'Vista-Scaffoldings-Product-Catalogue.pdf');
+const outFile = path.join(outDir, 'Elegant-Scaffoldings-Product-Catalogue.pdf');
 const pdfBytes = Buffer.from(doc.output('arraybuffer'));
 fs.writeFileSync(outFile, pdfBytes);
 console.log('Generated image-rich PDF catalogue at:', outFile);
