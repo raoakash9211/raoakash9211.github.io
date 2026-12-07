@@ -98,6 +98,22 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
+    function setActiveCategoryTab(catName) {
+      var matchedTab = null;
+      filterTabs.forEach(function (t) {
+        if ((t.getAttribute('data-filter-cat') || '').toLowerCase() === String(catName).toLowerCase()) {
+          matchedTab = t;
+        }
+      });
+      if (!matchedTab) return;
+      activeCategory = matchedTab.getAttribute('data-filter-cat') || 'All';
+      filterTabs.forEach(function (t) {
+        t.classList.toggle('active', t === matchedTab);
+        t.setAttribute('aria-selected', String(t === matchedTab));
+      });
+      applyProductFilters();
+    }
+
     filterTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         activeCategory = tab.getAttribute('data-filter-cat') || 'All';
@@ -108,6 +124,13 @@ document.addEventListener('DOMContentLoaded', function () {
         applyProductFilters();
       });
     });
+
+    try {
+      var urlCat = new URLSearchParams(window.location.search).get('category');
+      if (urlCat) setActiveCategoryTab(urlCat);
+    } catch (_err) {
+      // Ignore query parsing issues in older browsers
+    }
 
     if (searchInput) {
       searchInput.addEventListener('input', applyProductFilters);

@@ -677,6 +677,12 @@ textarea:focus-visible {
   gap: 1.5rem;
 }
 
+.grid-5 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
 .grid-split-12 {
   display: grid;
   grid-template-columns: 1fr;
@@ -687,17 +693,25 @@ textarea:focus-visible {
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-5 { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 1024px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
   .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .grid-5 { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .grid-split-12 { grid-template-columns: repeat(12, 1fr); gap: 2.5rem; }
   .col-span-4 { grid-column: span 4; }
   .col-span-5 { grid-column: span 5; }
   .col-span-6 { grid-column: span 6; }
   .col-span-7 { grid-column: span 7; }
   .col-span-8 { grid-column: span 8; }
+}
+
+@media (min-width: 1180px) {
+  .grid-5 { grid-template-columns: repeat(5, 1fr); gap: 1.125rem; }
+  .grid-5 .card-body { padding: 1.125rem; }
+  .grid-5 .card-title { font-size: 1rem; }
 }
 
 /* Cards */

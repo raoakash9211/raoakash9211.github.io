@@ -19,6 +19,7 @@ export function generateSeoExpansionPages({
   company,
   buildWhatsAppUrl,
   products,
+  allProducts = null,
   pictureHtml,
   productCardHtml,
   directContactCtaSection,
@@ -29,7 +30,7 @@ export function generateSeoExpansionPages({
   fs.mkdirSync('industries', { recursive: true });
   fs.mkdirSync('supply', { recursive: true });
 
-  const productBySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
+  const productBySlug = Object.fromEntries((allProducts || products).map((p) => [p.slug, p]));
   const locBySlug = Object.fromEntries(locationPages.map((l) => [l.slug, l]));
   const mfgBySlug = Object.fromEntries(manufacturerPages.map((m) => [m.slug, m]));
   const indBySlug = Object.fromEntries(industryPages.map((i) => [i.slug, i]));

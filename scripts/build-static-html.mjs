@@ -7,6 +7,7 @@ import {
   manufacturingSlots,
   testimonialSlots,
   products,
+  allProductPages,
   blogArticles,
 } from './site-data.mjs';
 import { locationPages } from './seo-locations.mjs';
@@ -314,7 +315,7 @@ ${content}
           <div>
             <h3 class="footer-heading">Product Links</h3>
             <ul class="footer-links">
-              ${products.slice(0, 7).map((p) => `<li><a href="${prefix}products/${p.slug}.html">${p.shortName}</a></li>`).join('\n              ')}
+              ${products.map((p) => `<li><a href="${prefix}products/${p.slug}.html">${p.shortName}</a></li>`).join('\n              ')}
               <li><a href="${prefix}products.html" style="color:#ffffff;font-weight:600;text-decoration:underline;text-underline-offset:4px;">View All ${products.length} Products</a></li>
             </ul>
           </div>
@@ -370,9 +371,25 @@ ${content}
 // =========================================================================
 // 1. HOME PAGE (index.html)
 // =========================================================================
-const featuredProducts = products.slice(0, 8);
 const latestArticles = blogArticles.slice(0, 3);
 const homeWaUrl = buildWhatsAppUrl();
+const homeCategoryGroups = [
+  {
+    name: 'Shuttering',
+    subtitle: 'Shuttering Plates, Adjustable Prop Jacks & C Channels',
+    gridClass: 'grid-3',
+  },
+  {
+    name: 'Scaffolding',
+    subtitle: 'MS Cuplock Standard Verticals & Cuplock Horizontal Ledgers',
+    gridClass: 'grid-2',
+  },
+  {
+    name: 'Accessories',
+    subtitle: 'U Jacks, Base Jacks, Challi, Joint Pins & Clamps / Couplers',
+    gridClass: 'grid-5',
+  },
+];
 
 const homeContent = `
       <section class="hero">
@@ -410,22 +427,38 @@ const homeContent = `
         </div>
       </section>
 
-      <!-- Product Categories -->
+      <!-- Product Categories (Strictly Shuttering, Scaffolding & Accessories) -->
       <section class="section bg-light border-b" aria-labelledby="home-products-heading">
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="kicker">Core Product Categories</p>
-              <h2 id="home-products-heading" class="section-title text-balance">Cuplock Scaffolding, Prop Jacks, Shuttering Plates &amp; Systems</h2>
-              <p class="section-lead">Complete range fabricated for contractors, infrastructure builders, rental yards, and building material dealers across India.</p>
+              <p class="kicker">3 Core Categories</p>
+              <h2 id="home-products-heading" class="section-title text-balance">Shuttering, Scaffolding &amp; Accessories Range</h2>
+              <p class="section-lead">Explore our complete product lineup organized across Shuttering, Cuplock Scaffolding, and Scaffolding Accessories for direct factory dispatch across India.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
               <a href="./products.html" class="btn btn-outline">View All ${products.length} Products &rarr;</a>
               <a href="./${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-primary">Download Catalogue</a>
             </div>
           </div>
-          <div class="grid-4">
-            ${featuredProducts.map((p) => productCardHtml(p, './')).join('\n            ')}
+
+          <div style="display:flex;flex-direction:column;gap:2.75rem;">
+            ${homeCategoryGroups.map((group, idx) => {
+              const items = products.filter((p) => p.category === group.name);
+              return `<div${idx > 0 ? ' style="padding-top:2.25rem;border-top:1px solid #cbd5e1;"' : ''}>
+                <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0.75rem;margin-bottom:1.25rem;">
+                  <div>
+                    <p class="kicker" style="margin-bottom:0.25rem;">Category ${String(idx + 1).padStart(2, '0')} &middot; ${items.length} Products</p>
+                    <h3 style="font-size:1.375rem;font-weight:700;color:#0b1f3a;">${group.name}</h3>
+                    <p style="margin-top:0.25rem;font-size:0.875rem;color:#475569;">${group.subtitle}</p>
+                  </div>
+                  <a href="./products.html?category=${encodeURIComponent(group.name)}" class="text-link">View ${group.name} &rarr;</a>
+                </div>
+                <div class="${group.gridClass}">
+                  ${items.map((p) => productCardHtml(p, './')).join('\n                  ')}
+                </div>
+              </div>`;
+            }).join('\n            ')}
           </div>
         </div>
       </section>
@@ -749,7 +782,7 @@ fs.writeFileSync('manufacturing.html', pageShell({
 // =========================================================================
 // 4. PRODUCTS INDEX PAGE (products.html)
 // =========================================================================
-const productCategories = ['All', 'Shuttering', 'Cuplock', 'Props & Jacks', 'Access', 'Accessories'];
+const productCategories = ['All', 'Shuttering', 'Scaffolding', 'Accessories'];
 const productsWa = buildWhatsAppUrl();
 const productsContent = `
       <section class="page-banner">
@@ -804,7 +837,7 @@ fs.writeFileSync('products.html', pageShell({
   activeNav: 'products',
   canonicalPath: 'products.html',
   title: `Products | Scaffolding &amp; Shuttering Manufacturer India — ${company.name}`,
-  description: `Browse ${company.name} products: MS Cuplock Standards, Cuplock Ledgers, Adjustable Prop Jacks, U Jacks, Base Jacks, C Channels, Challi, Shuttering Plates, Column Farma & Accessories.`,
+  description: `Browse ${company.name} products across 3 categories: Shuttering (Plates, Prop Jacks, C Channels), Scaffolding (Cuplock Standards, Ledgers), and Accessories (U Jacks, Base Jacks, Challi, Joint Pins, Clamps).`,
   jsonLd: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -819,8 +852,8 @@ fs.writeFileSync('products.html', pageShell({
 // =========================================================================
 // 5. INDIVIDUAL PRODUCT PAGES (/products/*.html — Product-Specific WhatsApp + Call + Email)
 // =========================================================================
-products.forEach((p) => {
-  const relatedList = p.related.map((slug) => products.find((item) => item.slug === slug)).filter(Boolean);
+allProductPages.forEach((p) => {
+  const relatedList = p.related.map((slug) => allProductPages.find((item) => item.slug === slug)).filter(Boolean);
   const waProd = buildWhatsAppUrl(p.name);
 
   const detailContent = `
@@ -918,6 +951,10 @@ products.forEach((p) => {
                   'scaffolding-base-jack': 'base-jack-manufacturer',
                   'shuttering-channel': 'c-channel-manufacturer',
                   'shuttering-plates': 'shuttering-plate-manufacturer',
+                  'column-shuttering-farma': 'shuttering-plate-manufacturer',
+                  'walkway-plank-chali': 'scaffolding-accessories-manufacturer',
+                  'scaffolding-joint-pin': 'scaffolding-accessories-manufacturer',
+                  'scaffolding-clamp': 'scaffolding-accessories-manufacturer',
                   'scaffolding-accessories': 'scaffolding-accessories-manufacturer',
                 }[p.slug] || 'cuplock-scaffolding-manufacturer-india')}.html" class="text-link">Manufacturing Overview &rarr;</a>
                 <a href="../supply/${({
@@ -1064,7 +1101,7 @@ fs.writeFileSync('blog.html', pageShell({
 }));
 
 blogArticles.forEach((a) => {
-  const relProds = a.relatedProducts.map((s) => products.find((p) => p.slug === s)).filter(Boolean);
+  const relProds = a.relatedProducts.map((s) => allProductPages.find((p) => p.slug === s)).filter(Boolean);
   const relPosts = a.relatedArticles.map((s) => blogArticles.find((b) => b.slug === s)).filter(Boolean);
   const articleWa = buildWhatsAppUrl(relProds[0] ? relProds[0].name : '');
 
@@ -1349,6 +1386,7 @@ generateSeoExpansionPages({
   company,
   buildWhatsAppUrl,
   products,
+  allProducts: allProductPages,
   pictureHtml,
   productCardHtml,
   directContactCtaSection,
@@ -1358,7 +1396,7 @@ generateSeoExpansionPages({
 // =========================================================================
 // 10. SITEMAP.XML (Complete Google Search Console URLs)
 // =========================================================================
-const lastModDate = '2026-12-06';
+const lastModDate = '2026-12-07';
 const sitemapEntries = [
   { loc: `${company.siteUrl}/index.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/about-us.html`, lastmod: lastModDate },
@@ -1368,7 +1406,7 @@ const sitemapEntries = [
   { loc: `${company.siteUrl}/contact-us.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/privacy-policy.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/terms-and-conditions.html`, lastmod: lastModDate },
-  ...products.map((p) => ({
+  ...allProductPages.map((p) => ({
     loc: `${company.siteUrl}/products/${p.slug}.html`,
     lastmod: lastModDate,
   })),

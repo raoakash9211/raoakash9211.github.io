@@ -65,7 +65,7 @@ const LEGACY_301_REDIRECTS: Record<string, string> = {
   '/products/base-jacks.html': '/products/scaffolding-base-jack.html',
   '/products/ms-channels.html': '/products/shuttering-channel.html',
   '/products/ms-challi-walkway.html': '/products/walkway-plank-chali.html',
-  '/products/joint-pins.html': '/products/scaffolding-accessories.html',
+  '/products/joint-pins.html': '/products/scaffolding-joint-pin.html',
 };
 
 // Simple sliding-window IP rate limiter for public enquiry endpoint

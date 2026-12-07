@@ -230,7 +230,7 @@ addSubHeader('Product Catalogue (Part 1 of 2)');
 doc.setTextColor(11, 31, 58);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(13);
-doc.text('Cuplock Scaffolding, Adjustable Steel Props & Jacks', 18, 30);
+doc.text('Shuttering Systems & Cuplock Scaffolding (Shuttering & Scaffolding)', 18, 30);
 
 let y = 37;
 products.slice(0, 5).forEach((item, idx) => {
@@ -247,7 +247,7 @@ addSubHeader('Product Catalogue (Part 2 of 2)');
 doc.setTextColor(11, 31, 58);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(13);
-doc.text('Shuttering Plates, C Channels, Walkway Planks & Accessories', 18, 30);
+doc.text('Scaffolding Accessories (U Jacks, Base Jacks, Challi, Joint Pins & Clamps)', 18, 30);
 
 y = 37;
 products.slice(5).forEach((item, idx) => {
