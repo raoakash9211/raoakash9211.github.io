@@ -8,13 +8,15 @@ function getHtmlInputs() {
     about: path.resolve(__dirname, 'about-us.html'),
     products: path.resolve(__dirname, 'products.html'),
     manufacturing: path.resolve(__dirname, 'manufacturing.html'),
+    locations: path.resolve(__dirname, 'locations.html'),
+    industries: path.resolve(__dirname, 'industries.html'),
     blog: path.resolve(__dirname, 'blog.html'),
     contact: path.resolve(__dirname, 'contact-us.html'),
     privacy: path.resolve(__dirname, 'privacy-policy.html'),
     terms: path.resolve(__dirname, 'terms-and-conditions.html'),
   };
 
-  for (const folder of ['products', 'blog']) {
+  for (const folder of ['products', 'blog', 'locations', 'manufacturers', 'industries', 'supply']) {
     const dir = path.resolve(__dirname, folder);
     if (fs.existsSync(dir)) {
       for (const file of fs.readdirSync(dir)) {

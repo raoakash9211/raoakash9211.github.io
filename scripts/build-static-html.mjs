@@ -5,11 +5,17 @@ import {
   trustHighlights,
   whyChoosePoints,
   manufacturingSlots,
-  industries,
   testimonialSlots,
   products,
   blogArticles,
 } from './site-data.mjs';
+import { locationPages } from './seo-locations.mjs';
+import { industryPages } from './seo-industries.mjs';
+import { buyerIntentPages } from './seo-buyer-intent.mjs';
+import { generateSeoExpansionPages, getAllSeoSitemapPaths } from './build-seo-pages.mjs';
+
+fs.mkdirSync('products', { recursive: true });
+fs.mkdirSync('blog', { recursive: true });
 
 function webpPath(relPath) {
   return relPath.replace(/\.(jpe?g|png)$/i, '.webp');
@@ -299,6 +305,8 @@ ${content}
               <li><a href="${prefix}about-us.html">About Us</a></li>
               <li><a href="${prefix}products.html">Products</a></li>
               <li><a href="${prefix}manufacturing.html">Manufacturing</a></li>
+              <li><a href="${prefix}locations.html">Supply Locations</a></li>
+              <li><a href="${prefix}industries.html">Industries &amp; Supply</a></li>
               <li><a href="${prefix}blog.html">Blog</a></li>
               <li><a href="${prefix}contact-us.html">Contact Us</a></li>
               <li><a href="${prefix}${company.catalogueFile}" download="${company.catalogueFile}">Download Catalogue</a></li>
@@ -325,7 +333,16 @@ ${content}
             </div>
           </div>
         </div>
-        <div class="footer-bottom">
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #1e293b;font-size:0.75rem;color:#94a3b8;">
+          <p style="color:#ffffff;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.5rem;">Pan-India Supply Locations &amp; Bulk Guides</p>
+          <p style="line-height:1.85;">
+            ${locationPages.map((l) => `<a href="${prefix}locations/${l.slug}.html" style="color:#cbd5e1;">${l.locationName}</a>`).join(' &middot; ')}
+          </p>
+          <p style="line-height:1.85;margin-top:0.375rem;">
+            ${buyerIntentPages.map((b) => `<a href="${prefix}supply/${b.slug}.html" style="color:#cbd5e1;">${b.shortLabel}</a>`).join(' &middot; ')}
+          </p>
+        </div>
+        <div class="footer-bottom" style="margin-top:1.5rem;">
           <p>&copy; ${company.establishedYear} ${company.name}. Gurgaon, Haryana, India.</p>
           <p>${company.minOrderPolicy}</p>
         </div>
@@ -366,8 +383,9 @@ const homeContent = `
             <h1 class="hero-headline text-balance">Leading Manufacturer of Scaffolding &amp; Shuttering Products in India</h1>
             <p class="hero-subtitle">Your Trusted Manufacturing Partner for Cuplock Scaffolding, Adjustable Prop Jacks, Shuttering Plates and Construction Support Systems. Direct Factory Supply from Gurgaon, Haryana.</p>
             <div class="hero-cta-row">
+              <a href="#contact-section" class="btn btn-white btn-lg">Get Best Price</a>
               <a href="${homeWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">WhatsApp Now</a>
-              <a href="${company.phoneHref}" class="btn btn-white btn-lg tabular-nums">Call Now: ${company.phoneDisplay}</a>
+              <a href="${company.phoneHref}" class="btn btn-outline-dark btn-lg tabular-nums">Call Now: ${company.phoneDisplay}</a>
               <a href="${company.emailHref}" class="btn btn-outline-dark btn-lg">Email Us</a>
             </div>
             <div class="hero-facts">
@@ -456,17 +474,41 @@ const homeContent = `
       <!-- Industries We Serve -->
       <section class="section bg-white border-b" aria-labelledby="industries-heading">
         <div class="container">
-          <div style="max-width:44rem;margin-bottom:2rem;">
-            <p class="kicker">Pan-India B2B Sectors</p>
-            <h2 id="industries-heading" class="section-title">Industries We Serve</h2>
-            <p class="section-lead">Supplying reliable steel shuttering and modular scaffolding to project teams, rental fleets, and hardware networks across India.</p>
+          <div class="section-header-row">
+            <div>
+              <p class="kicker">Pan-India B2B Sectors</p>
+              <h2 id="industries-heading" class="section-title">Industries We Serve</h2>
+              <p class="section-lead">Supplying reliable steel shuttering and modular scaffolding to project teams, rental fleets, and hardware networks across India.</p>
+            </div>
+            <a href="./industries.html" class="btn btn-outline">Industries &amp; Bulk Guides &rarr;</a>
           </div>
-          <div class="grid-3">
-            ${industries.map((ind, idx) => `<div class="card" style="padding:1.375rem;">
+          <div class="grid-4">
+            ${industryPages.map((ind, idx) => `<a href="./industries/${ind.slug}.html" class="card card-interactive" style="padding:1.375rem;">
               <span class="tabular-nums" style="font-family:var(--font-mono);font-size:0.75rem;color:#94a3b8;">${String(idx + 1).padStart(2, '0')}.</span>
-              <h3 style="margin-top:0.375rem;font-size:1.0625rem;font-weight:700;">${ind.title}</h3>
-              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">${ind.desc}</p>
-            </div>`).join('\n            ')}
+              <h3 style="margin-top:0.375rem;font-size:1.0625rem;font-weight:700;">${ind.industryName}</h3>
+              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;flex:1;">${ind.seoDescription}</p>
+              <span class="text-link" style="margin-top:0.875rem;font-size:0.8125rem;">View Solutions &rarr;</span>
+            </a>`).join('\n            ')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Pan-India Supply Network -->
+      <section class="section bg-light border-b" aria-labelledby="supply-locations-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="kicker">Direct Gurgaon Dispatch</p>
+              <h2 id="supply-locations-heading" class="section-title">Pan-India Scaffolding &amp; Shuttering Supply</h2>
+              <p class="section-lead">Manufactured at our Gurgaon, Haryana plant and dispatched across North &amp; West India construction corridors.</p>
+            </div>
+            <a href="./locations.html" class="btn btn-outline">View All Supply Locations &rarr;</a>
+          </div>
+          <div class="grid-4" style="gap:0.875rem;">
+            ${locationPages.map((loc) => `<a href="./locations/${loc.slug}.html" class="card card-interactive" style="padding:1rem 1.125rem;">
+              <span style="font-size:0.75rem;font-weight:600;color:#c84409;">${loc.regionTag}</span>
+              <span style="margin-top:0.2rem;font-size:0.9375rem;font-weight:700;color:#0b1f3a;">${loc.locationName} &rarr;</span>
+            </a>`).join('\n            ')}
           </div>
         </div>
       </section>
@@ -866,8 +908,27 @@ products.forEach((p) => {
             </div>
 
             <div class="card" style="padding:1.5rem;background:#ffffff;">
-              <h2 style="font-size:1.125rem;font-weight:700;">Manufacturing Information</h2>
+              <h2 style="font-size:1.125rem;font-weight:700;">Manufacturing Information &amp; Pricing Guides</h2>
               <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">Manufactured and batch-inspected by ${company.name} in ${company.locationShort} for contractors, EPC firms, and rental yards across India. <a href="../manufacturing.html" class="text-link">See our production process &rarr;</a></p>
+              <div style="margin-top:0.875rem;padding-top:0.875rem;border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.8125rem;">
+                <a href="../manufacturers/${({
+                  'cuplock-vertical': 'cuplock-standard-manufacturer',
+                  'cuplock-horizontal-ledger': 'cuplock-ledger-manufacturer',
+                  'adjustable-steel-prop': 'adjustable-prop-jack-manufacturer',
+                  'scaffolding-u-jack': 'u-jack-manufacturer',
+                  'scaffolding-base-jack': 'base-jack-manufacturer',
+                  'shuttering-channel': 'c-channel-manufacturer',
+                  'shuttering-plates': 'shuttering-plate-manufacturer',
+                  'scaffolding-accessories': 'scaffolding-accessories-manufacturer',
+                }[p.slug] || 'cuplock-scaffolding-manufacturer-india')}.html" class="text-link">Manufacturing Overview &rarr;</a>
+                <a href="../supply/${({
+                  'adjustable-steel-prop': 'adjustable-prop-jack-price',
+                  'shuttering-plates': 'shuttering-plate-price',
+                  'cuplock-vertical': 'bulk-cuplock-scaffolding-supplier',
+                  'cuplock-horizontal-ledger': 'bulk-cuplock-scaffolding-supplier',
+                }[p.slug] || 'scaffolding-material-price-india')}.html" class="text-link">Price &amp; Bulk Supply Guide &rarr;</a>
+                <a href="../locations.html" class="text-link">All-India Supply &rarr;</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1283,7 +1344,20 @@ fs.writeFileSync('terms-and-conditions.html', pageShell({
 }));
 
 // =========================================================================
-// 9. SITEMAP.XML (Complete Google Search Console URLs)
+// 9. SEO EXPANSION PAGES (Locations, Manufacturers, Industries & Supply)
+// =========================================================================
+generateSeoExpansionPages({
+  company,
+  buildWhatsAppUrl,
+  products,
+  pictureHtml,
+  productCardHtml,
+  directContactCtaSection,
+  pageShell,
+});
+
+// =========================================================================
+// 10. SITEMAP.XML (Complete Google Search Console URLs)
 // =========================================================================
 const lastModDate = '2026-12-06';
 const sitemapEntries = [
@@ -1301,6 +1375,10 @@ const sitemapEntries = [
   })),
   ...blogArticles.map((b) => ({
     loc: `${company.siteUrl}/blog/${b.slug}.html`,
+    lastmod: lastModDate,
+  })),
+  ...getAllSeoSitemapPaths().map((rel) => ({
+    loc: `${company.siteUrl}/${rel}`,
     lastmod: lastModDate,
   })),
   { loc: `${company.siteUrl}/${company.catalogueFile}`, lastmod: lastModDate },
