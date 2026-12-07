@@ -1,6 +1,18 @@
-/* Elegant Scaffoldings — Lightweight Progressive Enhancement Script */
+/* Elegant Scaffoldings — Client Interactions, Filtering & Conversion Tracking (100% Static Compatible) */
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Mobile Navigation Toggle
+  function trackEvent(eventName, payload) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: eventName }, payload || {}));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, payload || {});
+      }
+    } catch (_err) {
+      // Non-blocking analytics guard
+    }
+  }
+
+  // 1. Mobile Navigation Drawer
   var menuBtn = document.getElementById('mobile-menu-toggle');
   var mobileDrawer = document.getElementById('mobile-drawer');
   if (menuBtn && mobileDrawer) {
@@ -10,7 +22,46 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 2. Products Page Category & Search Filter
+  // 2. Contact & Conversion Click Tracking (WhatsApp, Phone, Email, Catalogue)
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    var waLink = target.closest('a[href*="wa.me/"]');
+    if (waLink) {
+      trackEvent('whatsapp_click', {
+        source_page: window.location.pathname,
+        label: (waLink.textContent || waLink.getAttribute('aria-label') || '').trim(),
+        product_name: waLink.getAttribute('data-product') || '',
+      });
+    }
+
+    var telLink = target.closest('a[href^="tel:"]');
+    if (telLink) {
+      trackEvent('phone_click', {
+        source_page: window.location.pathname,
+        label: (telLink.textContent || telLink.getAttribute('aria-label') || '').trim(),
+      });
+    }
+
+    var mailLink = target.closest('a[href^="mailto:"]');
+    if (mailLink) {
+      trackEvent('email_click', {
+        source_page: window.location.pathname,
+        label: (mailLink.textContent || mailLink.getAttribute('aria-label') || '').trim(),
+      });
+    }
+
+    var catLink = target.closest('a[download]');
+    if (catLink) {
+      trackEvent('catalogue_download', {
+        source_page: window.location.pathname,
+        file: catLink.getAttribute('download') || 'catalogue.pdf',
+      });
+    }
+  });
+
+  // 3. Products Page Category & Search Filter
   var filterTabs = document.querySelectorAll('[data-filter-cat]');
   var searchInput = document.getElementById('product-search');
   var productCards = document.querySelectorAll('[data-product-card]');
@@ -75,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 3. Blog Page Category Filter
+  // 4. Blog Page Category Filter
   var blogTabs = document.querySelectorAll('[data-blog-cat]');
   var blogCards = document.querySelectorAll('[data-blog-card]');
   if (blogTabs.length > 0 && blogCards.length > 0) {
@@ -93,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 4. Product Detail Studio / Engineering Elevation Toggle
+  // 5. Product Detail Photograph / Engineering Elevation Toggle
   var studioBtn = document.getElementById('view-studio-btn');
   var schematicBtn = document.getElementById('view-schematic-btn');
   var studioPanel = document.getElementById('media-studio-panel');
@@ -114,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 5. FAQ Accordion
+  // 6. FAQ Accordion
   var faqButtons = document.querySelectorAll('[data-faq-trigger]');
   faqButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -125,6 +176,4 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.setAttribute('aria-expanded', String(willOpen));
     });
   });
-
 });
-

@@ -7,8 +7,11 @@ function getHtmlInputs() {
     main: path.resolve(__dirname, 'index.html'),
     about: path.resolve(__dirname, 'about-us.html'),
     products: path.resolve(__dirname, 'products.html'),
+    manufacturing: path.resolve(__dirname, 'manufacturing.html'),
     blog: path.resolve(__dirname, 'blog.html'),
     contact: path.resolve(__dirname, 'contact-us.html'),
+    privacy: path.resolve(__dirname, 'privacy-policy.html'),
+    terms: path.resolve(__dirname, 'terms-and-conditions.html'),
   };
 
   for (const folder of ['products', 'blog']) {

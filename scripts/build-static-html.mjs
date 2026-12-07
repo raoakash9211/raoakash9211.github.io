@@ -1,706 +1,159 @@
 import fs from 'fs';
-import path from 'path';
+import {
+  company,
+  buildWhatsAppUrl,
+  trustHighlights,
+  whyChoosePoints,
+  manufacturingSlots,
+  industries,
+  testimonialSlots,
+  products,
+  blogArticles,
+} from './site-data.mjs';
 
-const siteDomain = fs.existsSync('CNAME')
-  ? fs.readFileSync('CNAME', 'utf8').trim() || 'elegantscaffoldings.com'
-  : 'elegantscaffoldings.com';
+function webpPath(relPath) {
+  return relPath.replace(/\.(jpe?g|png)$/i, '.webp');
+}
 
-const company = {
-  name: 'Elegant Scaffoldings',
-  siteUrl: `https://${siteDomain}`,
-  positioning: "India's Largest Shuttering & Scaffolding Manufacturer",
-  establishedYear: 2026,
-  businessType: 'Manufacturer and supplier of shuttering and scaffolding products',
-  locationShort: 'Gurgaon, Haryana, India',
-  market: 'All India',
-  phoneDisplay: '+91 7056400331',
-  phoneHref: 'tel:+917056400331',
-  whatsappHref: 'https://wa.me/917056400331',
-  email: 'elegantscaffoldings@gmail.com',
-  emailHref: 'mailto:elegantscaffoldings@gmail.com',
-  minOrderPolicy: 'No minimum order requirement, subject to product and order confirmation.',
-  catalogueFile: 'Elegant-Scaffoldings-Product-Catalogue.pdf',
-};
-
-const industries = [
-  {
-    title: 'Construction Companies',
-    desc: 'Dependable shuttering plates, prop jacks, and modular scaffolding systems built for residential and multi-storey structural works.',
-  },
-  {
-    title: 'Infrastructure & EPC Companies',
-    desc: 'Heavy-duty formwork supports, cuplock components, and structural MS channels suited for civil and public infrastructure contractors.',
-  },
-  {
-    title: 'Builders & Developers',
-    desc: 'Direct manufacturer supply with consistent component geometry and project-aligned dispatch scheduling across India.',
-  },
-  {
-    title: 'Scaffolding Rental Companies',
-    desc: 'Reusable steel scaffolding standards, ledgers, jacks, and walkways engineered for repeated site assembly and long fleet service.',
-  },
-  {
-    title: 'Industrial & Commercial Construction',
-    desc: 'Versatile shoring and access platforms tailored for factories, commercial complexes, warehouses, and institutional builds.',
-  },
-  {
-    title: 'Dealers & Distributors',
-    desc: 'Direct factory sourcing for regional stockists and hardware trade partners seeking dependable supply without rigid order barriers.',
-  },
-  {
-    title: 'Contractors',
-    desc: 'Accessible procurement for civil, slab, and finishing contractors with no minimum order requirement, subject to order confirmation.',
-  },
-];
-
-const products = [
-  {
-    slug: 'shuttering-plates',
-    name: 'Shuttering Plates',
-    category: 'Shuttering',
-    featured: true,
-    image: 'assets/images/shuttering-plates.jpg',
-    imageAlt: 'Mild steel Shuttering Plates stacked for concrete slab, wall, and column formwork',
-    schematic: 'shuttering-plate',
-    short: 'Heavy-duty steel plates fabricated for slab, wall, beam, and column concrete formwork across building and civil projects.',
-    overview: 'Shuttering Plates form the primary contact surface for poured concrete in slabs, walls, beams, and column boxes. Manufactured at our Gurgaon facility for repeated site casting cycles.',
-    details: 'Elegant Scaffoldings manufactures mild steel shuttering plates engineered to provide clean concrete alignment and structural rigidity during pouring and vibration. Standard and custom dimensions can be fabricated based on project drawings and order confirmation.',
-    specs: [
-      ['Plate Dimensions', 'Specifications available on enquiry (custom sizes fabricated)'],
-      ['Sheet Thickness & Frame Angle', 'Specifications available on enquiry'],
-      ['Material Grade', 'Specifications available on enquiry'],
-      ['Surface Finish', 'Protective industrial finish as per order'],
-      ['Custom Manufacturing', 'Available based on project specifications'],
-    ],
-    apps: [
-      'Concrete roof slab and floor decking formwork',
-      'Beam side and soffit shuttering assemblies',
-      'Retaining walls and structural column casting',
-      'Commercial, residential, and civil infrastructure works',
-    ],
-    features: [
-      'Rigid welded perimeter angle frame for dimensional accuracy',
-      'Designed for multi-cycle handling across construction sites',
-      'Compatible with Shuttering Channels and Adjustable Steel Props',
-      'Available in standard and custom project-specific dimensions',
-    ],
-    faqs: [
-      ['Can Shuttering Plates be manufactured in custom sizes?', 'Yes. Custom manufacturing is available for plate dimensions, frame configurations, and stiffener layouts subject to order confirmation.'],
-      ['Is there a minimum order quantity for Shuttering Plates?', 'There is no minimum order requirement, subject to product availability and final order confirmation.'],
-      ['How do I receive exact dimension and weight specifications?', 'Please contact our team on +91 7056400331 or email elegantscaffoldings@gmail.com with your required sizes for current specifications and pricing.'],
-    ],
-    related: ['shuttering-channel', 'column-shuttering-farma', 'adjustable-steel-prop'],
-  },
-  {
-    slug: 'shuttering-channel',
-    name: 'Shuttering Channel',
-    category: 'Shuttering',
-    featured: true,
-    image: 'assets/images/shuttering-channel.jpg',
-    imageAlt: 'Structural steel Shuttering Channel section for concrete slab and beam formwork',
-    schematic: 'ms-channel',
-    short: 'Steel channels that run beneath shuttering plates to support slab formwork and distribute loads onto props or Cuplock grids.',
-    overview: 'Shuttering Channels provide rigid horizontal framing and primary or secondary bearer support beneath Shuttering Plates during concrete slab and beam casting.',
-    details: 'Elegant Scaffoldings supplies mild steel shuttering channels tailored for slab runner networks, wall soldier framing, and structural bracing, offering dependable straightness alongside Scaffolding U Jacks and Shuttering Plates.',
-    specs: [
-      ['Channel Section Sizes', 'Specifications available on enquiry'],
-      ['Standard & Custom Lengths', 'Specifications available on enquiry'],
-      ['Web & Flange Thickness', 'Specifications available on enquiry'],
-      ['Material Grade', 'Specifications available on enquiry'],
-    ],
-    apps: [
-      'Primary and secondary runners under Shuttering Plates',
-      'Wall formwork soldier bracing and tie assemblies',
-      'Structural framing and heavy-duty site staging supports',
-    ],
-    features: [
-      'Consistent section straightness for flush shuttering alignment',
-      'Pairs cleanly with Scaffolding U Jacks and Adjustable Steel Props',
-      'Cut-to-length and custom fabrication available on order',
-    ],
-    faqs: [
-      ['Can Shuttering Channels be supplied in project-specific cut lengths?', 'Yes, custom lengths and hole configurations can be produced against confirmed project orders.'],
-    ],
-    related: ['shuttering-plates', 'scaffolding-u-jack', 'adjustable-steel-prop'],
-  },
-  {
-    slug: 'column-shuttering-farma',
-    name: 'Column Shuttering (Column Farma)',
-    category: 'Shuttering',
-    featured: false,
-    image: 'assets/images/column-shuttering-farma.jpg',
-    imageAlt: 'Modular steel Column Shuttering (Column Farma) formwork box for concrete column casting',
-    schematic: 'column-farma',
-    short: 'Modular steel formwork boxes engineered for clean, rigid casting of rectangular and square vertical concrete columns.',
-    overview: 'Column Shuttering (Column Farma) is a fabricated steel panel assembly that locks securely around vertical reinforcement cages to cast plumb, uniform concrete columns.',
-    details: 'Built with reinforced steel faces, corner angle stiffeners, and fast pin-and-wedge or bolt clamping points, our Column Farma boxes minimize grout leakage and speed up repetitive column casting cycles across residential, commercial, and industrial structures.',
-    specs: [
-      ['Column Cross-Section Sizes', 'Specifications available on enquiry (custom sizes fabricated)'],
-      ['Box Height Options', 'Specifications available on enquiry'],
-      ['Steel Frame & Locking Clamps', 'Pin/bolt interlocking configurations on enquiry'],
-      ['Surface Finish', 'Protective industrial coating as per order'],
-    ],
-    apps: [
-      'Vertical RCC column casting in residential and commercial towers',
-      'Industrial warehouse and factory shed columns',
-      'Boundary wall pillars and civil substructure pedestals',
-    ],
-    features: [
-      'Rigid angle-framed corners keep column edges sharp and plumb',
-      'Rapid assembly and stripping with reusable steel locking hardware',
-      'Custom column cross-sections fabricated to structural drawings',
-    ],
-    faqs: [
-      ['Can Column Farma be customized to our structural column dimensions?', 'Yes. We fabricate Column Shuttering boxes in project-specific widths and heights based on your structural schedule and order confirmation.'],
-      ['Do you supply clamping pins and wedges with Column Farma?', 'Yes, matching pins, clamps, and Scaffolding Accessories can be bundled directly with your order.'],
-    ],
-    related: ['shuttering-plates', 'shuttering-channel', 'scaffolding-accessories'],
-  },
-  {
-    slug: 'cuplock-vertical',
-    name: 'MS Cuplock Standard Vertical',
-    category: 'Cuplock',
-    featured: true,
-    image: 'assets/images/cuplock-vertical.jpg',
-    imageAlt: 'Mild steel MS Cuplock Standard Vertical post with fixed bottom cups and movable top cups',
-    schematic: 'standard',
-    short: 'Mild steel vertical load-bearing standards fitted with fixed bottom cups and captive top cups at regular intervals.',
-    overview: 'MS Cuplock Standard Verticals serve as the primary vertical load-bearing columns of a modular Cuplock scaffolding grid, transferring slab shoring and access loads down to Base Jacks.',
-    details: 'Each MS Cuplock Standard Vertical is fabricated from structural steel tubing fitted with welded bottom cups and sliding forged top cups, allowing up to four Cuplock Horizontal Ledgers to lock tightly at each node.',
-    specs: [
-      ['Available Vertical Lengths', 'Specifications available on enquiry'],
-      ['Tube Outer Diameter & Gauge', 'Specifications available on enquiry'],
-      ['Cup Spacing Pitch', 'Specifications available on enquiry'],
-      ['Top Connection / Spigot', 'Compatible with Joint Pins / Integral Spigots'],
-      ['Surface Finish', 'Painted or galvanized options on enquiry'],
-    ],
-    apps: [
-      'Vertical load columns in Cuplock slab falsework grids',
-      'Multi-tier facade access scaffolding towers',
-      'High-bay commercial, bridge, and infrastructure shoring staging',
-    ],
-    features: [
-      'Consistent cup node spacing for level horizontal ledger alignment',
-      'Captive top cups engineered for quick, secure locking',
-      'Compatible with Scaffolding Base Jacks, U Jacks, and Horizontal Ledgers',
-    ],
-    faqs: [
-      ['How are MS Cuplock Standard Verticals extended in height?', 'Verticals stack cleanly end-to-end using spigot connections or compatible joint pins depending on your selected system specification.'],
-      ['Are multiple standard lengths available?', 'Yes, varied vertical heights can be supplied or custom fabricated based on your staging requirements.'],
-    ],
-    related: ['cuplock-horizontal-ledger', 'scaffolding-base-jack', 'scaffolding-u-jack'],
-  },
-  {
-    slug: 'cuplock-horizontal-ledger',
-    name: 'Cuplock Horizontal Ledger',
-    category: 'Cuplock',
-    featured: false,
-    image: 'assets/images/cuplock-horizontal-ledger.jpg',
-    imageAlt: 'Steel Cuplock Horizontal Ledger tube with forged blade ends on both sides',
-    schematic: 'ledger',
-    short: 'Horizontal steel tie members with forged blade ends that lock securely into MS Cuplock Standard Vertical cups.',
-    overview: 'Cuplock Horizontal Ledgers provide rigid horizontal bracing and uniform bay spacing between vertical standards, locking firmly into the cup node assembly.',
-    details: 'Manufactured with precision-formed forged blade ends at both extremities, our Cuplock Horizontal Ledgers drop cleanly into the bottom cups of vertical standards and lock into position when the top cup is rotated and tapped tight.',
-    specs: [
-      ['Available Bay Lengths', 'Specifications available on enquiry'],
-      ['Tube Diameter & Thickness', 'Specifications available on enquiry'],
-      ['End Fitting Type', 'Forged Cup-Lock Blades'],
-      ['Surface Finish', 'Specifications available on enquiry'],
-    ],
-    apps: [
-      'Horizontal grid framing in Cuplock shoring towers',
-      'Support rails for Walkway Planks (Chali) and guardrails',
-      'Perimeter bracing for multi-level access scaffolding',
-    ],
-    features: [
-      'Symmetrical forged blade ends for fast assembly without loose bolts',
-      'Rigid horizontal bay spacing across multi-bay grids',
-      'Pairs seamlessly with MS Cuplock Standard Verticals',
-    ],
-    faqs: [
-      ['Can custom ledger lengths be ordered for non-standard bays?', 'Yes, custom horizontal ledger lengths can be manufactured against confirmed project quantities and specifications.'],
-    ],
-    related: ['cuplock-vertical', 'walkway-plank-chali', 'scaffolding-accessories'],
-  },
-  {
-    slug: 'adjustable-steel-prop',
-    name: 'Adjustable Steel Prop',
-    category: 'Props & Jacks',
-    featured: true,
-    image: 'assets/images/adjustable-steel-prop.jpg',
-    imageAlt: 'Stack of painted telescopic Adjustable Steel Props with square head and base plates',
-    schematic: 'prop-jack',
-    short: 'Telescopic steel vertical props engineered for height-adjustable slab shuttering, beam soffit, and shoring support.',
-    overview: 'Adjustable Steel Props provide dependable vertical shoring support beneath Shuttering Plates, Shuttering Channels, and concrete beams with smooth collar-nut height calibration.',
-    details: 'Our telescopic Adjustable Steel Props combine a heavy outer sleeve tube, a punched inner adjustment tube, a threaded collar nut with turning handle, and drilled square top and bottom plates for rapid erection on site.',
-    specs: [
-      ['Closed / Extended Height Range', 'Specifications available on enquiry'],
-      ['Inner & Outer Tube Diameter', 'Specifications available on enquiry'],
-      ['Wall Thickness & Load Rating', 'Specifications available on enquiry'],
-      ['Top & Base Plate Configuration', 'Drilled flat square plates or U-head options on enquiry'],
-      ['Surface Finish', 'Industrial painted or galvanized options as per order'],
-    ],
-    apps: [
-      'Vertical shoring for concrete slab formwork',
-      'Beam soffit and cantilever slab propping',
-      'Temporary structural support during maintenance or slab stripping',
-      'Residential, commercial, and industrial floor casting',
-    ],
-    features: [
-      'Telescopic inner-outer tube assembly covers varied floor heights',
-      'Heavy threaded collar sleeve for fine leveling under formwork',
-      'Indexed pin-lock holes for fast coarse height setting',
-      'Custom heights manufactured against project requirements',
-    ],
-    faqs: [
-      ['Do you supply Adjustable Steel Props in multiple height ranges?', 'Yes, props are supplied across standard and custom height ranges depending on your floor-to-slab clearance requirements.'],
-      ['Can we combine Adjustable Steel Props with Shuttering Plates in one order?', 'Yes. We support mixed project orders with no rigid minimum order requirement, subject to order confirmation.'],
-    ],
-    related: ['shuttering-plates', 'shuttering-channel', 'scaffolding-u-jack'],
-  },
-  {
-    slug: 'scaffolding-base-jack',
-    name: 'Scaffolding Base Jack',
-    category: 'Props & Jacks',
-    featured: false,
-    image: 'assets/images/scaffolding-base-jack.jpg',
-    imageAlt: 'Galvanized threaded Scaffolding Base Jack with square flat floor plate and wing nut',
-    schematic: 'base-jack',
-    short: 'Threaded steel foundation jacks with flat load-bearing plates for leveling scaffolding towers at the foot of verticals.',
-    overview: 'Scaffolding Base Jacks anchor the base of MS Cuplock Standard Verticals, distributing tower loads evenly onto concrete slabs, sole boards, or prepared ground.',
-    details: 'Constructed with a heavy flat base plate and an adjustable threaded stem fitted with a forged wing nut collar, Scaffolding Base Jacks compensate for floor slope variations and ensure every vertical starts plumb.',
-    specs: [
-      ['Thread Diameter & Stem Type', 'Specifications available on enquiry (Solid / Hollow)'],
-      ['Stem Length & Adjustment Range', 'Specifications available on enquiry'],
-      ['Base Plate Size & Thickness', 'Specifications available on enquiry'],
-      ['Surface Finish', 'Electro-galvanized or painted options on enquiry'],
-    ],
-    apps: [
-      'Leveling Cuplock scaffolding towers on sloped or uneven surfaces',
-      'Distributing leg loads onto timber or steel sole plates',
-      'Starter elevation adjustment for multi-tier access staging',
-    ],
-    features: [
-      'Square flat base plate with corner anchoring holes',
-      'Smooth-running wing nut collar for fast plumb calibration',
-      'Available in solid and hollow stem configurations',
-    ],
-    faqs: [
-      ['Are both solid and hollow shaft Scaffolding Base Jacks available?', 'Yes, shaft types, thread lengths, and plate thicknesses are supplied as per project requirement and confirmed upon enquiry.'],
-    ],
-    related: ['scaffolding-u-jack', 'cuplock-vertical', 'adjustable-steel-prop'],
-  },
-  {
-    slug: 'scaffolding-u-jack',
-    name: 'Scaffolding U Jack',
-    category: 'Props & Jacks',
-    featured: false,
-    image: 'assets/images/scaffolding-u-jack.jpg',
-    imageAlt: 'Galvanized threaded Scaffolding U Jack with U-head beam saddle and wing collar nut',
-    schematic: 'u-jack',
-    short: 'Top-mounted adjustable threaded U-head jacks placed atop verticals to cradle Shuttering Channels and timber beams.',
-    overview: 'Scaffolding U Jacks provide fine soffit height leveling and lateral cradling for primary Shuttering Channels and timber bearers atop a scaffolding grid.',
-    details: 'Featuring a heavy steel U-shaped saddle welded to a threaded stem with a wing collar nut, Scaffolding U Jacks keep primary beams centered over the vertical axis and allow precise formwork deck leveling.',
-    specs: [
-      ['Thread Diameter & Stem Type', 'Specifications available on enquiry (Solid / Hollow)'],
-      ['Total Stem Length & Adjustment Range', 'Specifications available on enquiry'],
-      ['U-Head Saddle Dimensions', 'Specifications available on enquiry'],
-      ['Surface Finish', 'Galvanized / Painted options on enquiry'],
-    ],
-    apps: [
-      'Cradling primary Shuttering Channels and timber bearers atop Cuplock grids',
-      'Leveling slab and beam soffit elevations during formwork setup',
-      'Bridge deck and heavy beam shoring assemblies',
-    ],
-    features: [
-      'Deep U-saddle profile prevents lateral rolling of primary bearers',
-      'Threaded collar nut enables accurate soffit elevation adjustment',
-      'Custom saddle widths available to match specific runner profiles',
-    ],
-    faqs: [
-      ['Can Scaffolding U Jack saddle widths be matched to our Shuttering Channels?', 'Yes, custom U-saddle dimensions can be manufactured to suit your exact channel or timber runner profile.'],
-    ],
-    related: ['scaffolding-base-jack', 'shuttering-channel', 'cuplock-vertical'],
-  },
-  {
-    slug: 'walkway-plank-chali',
-    name: 'Walkway Plank (Chali)',
-    category: 'Access',
-    featured: false,
-    image: 'assets/images/walkway-plank-chali.png',
-    imageAlt: 'Heavy-duty welded steel Walkway Plank (Chali) with end mounting hooks',
-    schematic: 'ms-challi',
-    short: 'Reusable welded steel scaffolding walkway planks providing secure, slip-resistant working platforms across bays.',
-    overview: 'Walkway Planks (Chali) create rigid, durable steel working decks for site personnel and tools across elevated scaffolding levels.',
-    details: 'Fabricated from heavy-duty steel sections with cross-brace bars and end hooks that drop cleanly over Cuplock Horizontal Ledgers, Walkway Planks offer long service life and safer footing than loose timber boards.',
-    specs: [
-      ['Plank Width & Span Length', 'Specifications available on enquiry'],
-      ['Frame Profile & Cross Bars', 'Specifications available on enquiry'],
-      ['Surface & Anti-Skid Design', 'Welded grid / perforated steel options'],
-      ['End Hook Mounting Style', 'Ledger-drop end hooks on enquiry'],
-    ],
-    apps: [
-      'Elevated access platforms on building facades',
-      'Working walkways inside industrial plants and warehouses',
-      'Bridge, shaft, and civil finishing access stages',
-    ],
-    features: [
-      'Open or perforated surface prevents water and mortar buildup',
-      'Stiffened longitudinal rails reduce deflection across bay spans',
-      'Long reusable service life compared to wooden scaffold boards',
-    ],
-    faqs: [
-      ['Do Walkway Planks (Chali) fit standard Cuplock bay widths?', 'Yes, plank lengths can be matched directly to your horizontal ledger bay spacing, with custom sizes available on enquiry.'],
-    ],
-    related: ['cuplock-horizontal-ledger', 'cuplock-vertical', 'scaffolding-accessories'],
-  },
-  {
-    slug: 'scaffolding-accessories',
-    name: 'Scaffolding Accessories',
-    category: 'Accessories',
-    featured: false,
-    image: 'assets/images/scaffolding-accessories.jpg',
-    imageAlt: 'Swivel couplers, double couplers, sleeve couplers, putlog clamps, tie rods, and joint pins',
-    schematic: 'accessories',
-    short: 'Couplers, clamps, tie rods, wing nuts, joint pins, and structural fittings for complete formwork and scaffolding erection.',
-    overview: 'A comprehensive range of steel scaffolding couplers, formwork tie systems, joint pins, and site hardware to keep shuttering and scaffolding assemblies tightly secured.',
-    details: 'Elegant Scaffoldings supplies essential scaffolding and shuttering accessories—including double couplers, swivel couplers, sleeve couplers, putlog clamps, beam clamps, tie rods, joint pins, and shuttering clamps—for contractors and rental fleets across India.',
-    specs: [
-      ['Accessory Categories', 'Double/Swivel/Sleeve Couplers, Clamps, Tie Rods, Pins & Nuts'],
-      ['Compatible Pipe / Rod Sizes', 'Specifications available on enquiry'],
-      ['Material & Finish', 'Specifications available on enquiry'],
-      ['Custom Hardware Fabrication', 'Available based on sample or drawing'],
-    ],
-    apps: [
-      'Tube-to-tube bracing connections using fixed and swivel couplers',
-      'Wall and column shuttering tie-rod clamping assemblies',
-      'Vertical standard coupling and fleet spare replenishment',
-    ],
-    features: [
-      'Single-source procurement alongside plates, props, and Cuplock',
-      'Consistent threading and clamp fitment across batches',
-      'Flexible order quantities for replacement spares or full kits',
-    ],
-    faqs: [
-      ['Which Scaffolding Accessories can be bundled with a main order?', 'You can bundle couplers, clamps, tie rods, wing nuts, joint pins, and fasteners directly with Shuttering Plates, Adjustable Steel Props, or Cuplock orders.'],
-      ['Can you fabricate custom clamping hardware from our drawing or sample?', 'Yes, custom manufacturing enquiries are welcomed. Share your drawing or sample details via Call or WhatsApp.'],
-    ],
-    related: ['column-shuttering-farma', 'shuttering-plates', 'cuplock-vertical'],
-  },
-];
-
-const blogArticles = [
-  {
-    slug: 'shuttering-materials-and-their-applications',
-    title: 'Shuttering Materials and Their Applications in Modern Construction',
-    metaTitle: 'Shuttering Materials & Applications | Elegant Scaffoldings Blog',
-    metaDescription: 'Compare common shuttering materials used in Indian construction, including mild steel shuttering plates, timber, and structural framing supports.',
-    category: 'Formwork Basics',
-    publishedDate: 'March 18, 2026',
-    publishedIso: '2026-03-18',
-    readTime: '5 min read',
-    excerpt: 'Understanding how mild steel shuttering plates and supporting framing components perform across slab, beam, and column concreting.',
-    image: 'assets/images/product_shuttering_plates_1796264698249.jpg',
-    imageAlt: 'Mild steel shuttering plates stacked neatly for concrete casting applications',
-    sections: [
-      ['Role of Shuttering in Concrete Construction', [
-        'Shuttering—also referred to as formwork—provides the temporary mould that holds freshly poured concrete in shape until it develops enough strength to support itself. Because concrete exerts substantial lateral and vertical pressure during placement and vibration, the choice of shuttering material directly affects surface finish, dimensional accuracy, and site turnaround.',
-        'Across residential buildings, commercial developments, and civil infrastructure projects in India, contractors evaluate shuttering options based on repetition cycles, ease of handling, repairability, and compatibility with standard shoring props.',
-      ]],
-      ['Why Mild Steel (MS) Shuttering Plates Remain Widely Used', [
-        'Mild steel shuttering plates are a preferred choice on Indian construction sites because they combine rigid edge framing with dependable reusability across multiple concrete pours. Unlike temporary timber planks that warp after limited exposure to moisture, steel panels retain flat geometry when cleaned, oiled, and stacked properly after stripping.',
-        'They also integrate directly with adjustable telescopic prop jacks and MS channels, allowing site teams to assemble slab decks quickly using familiar field practices.',
-      ]],
-      ['Selecting Supporting Framing & Accessories', [
-        'A shuttering system is only as reliable as the framework beneath it. Primary and secondary MS channels distribute slab loads evenly onto prop jacks or Cuplock U-jacks, while tie rods, wing nuts, and shuttering clamps keep wall and column boxes aligned under concrete pressure.',
-        'When planning procurement, contractors should match plate sizes to typical room or bay dimensions so cutting and infill work on site is kept to a minimum.',
-      ]],
-    ],
-    relatedProducts: ['shuttering-plates', 'shuttering-channel', 'adjustable-steel-prop'],
-    relatedArticles: ['how-to-choose-shuttering-plates', 'adjustable-prop-jack-applications'],
-  },
-  {
-    slug: 'types-of-scaffolding-used-in-construction',
-    title: 'Types of Scaffolding Used in Construction Across India',
-    metaTitle: 'Types of Scaffolding Used in Construction | Elegant Scaffoldings',
-    metaDescription: 'An overview of common scaffolding systems used across building and infrastructure projects in India, from Cuplock staging to tubular access frames.',
-    category: 'Scaffolding Systems',
-    publishedDate: 'March 25, 2026',
-    publishedIso: '2026-03-25',
-    readTime: '5 min read',
-    excerpt: 'A practical guide to how modular Cuplock grids, tube-and-coupler assemblies, and steel walkway systems serve distinct site requirements.',
-    image: 'assets/images/hero_scaffolding_structure_1796264699377.jpg',
-    imageAlt: 'Multi-level steel scaffolding and formwork structure on a commercial construction project',
-    sections: [
-      ['Matching the Scaffolding System to Site Geometry', [
-        'Construction projects rarely have uniform height or access requirements. A residential floor slab, an industrial warehouse facade, and an elevated highway pier each impose different loading, clearance, and access demands on scaffolding equipment.',
-        'Selecting the right scaffolding configuration early helps site engineers reduce erection time, maintain safe working platforms, and simplify inventory movement between stages.',
-      ]],
-      ['Cuplock Modular Scaffolding', [
-        'Cuplock scaffolding is one of the most widely adopted systems for both slab falsework and multi-level access staging. Its defining feature is the cup-node joint welded along vertical standards, allowing up to four horizontal ledgers to lock into place simultaneously without loose nuts or bolts.',
-        'Because ledgers and standards come in standardized bay lengths, Cuplock grids offer rapid assembly and predictable alignment across large floor plates.',
-      ]],
-      ['Tube-and-Coupler & Access Platforms', [
-        'For irregular facades, tight shafts, or specialized bracing angles, tube-and-coupler assemblies using fixed and swivel couplers provide geometric flexibility. Paired with Walkway Planks (Chali), base jacks, and joint pins, these components create adaptable access platforms for masonry, MEP installation, and finishing trades.',
-      ]],
-    ],
-    relatedProducts: ['cuplock-vertical', 'walkway-plank-chali', 'scaffolding-accessories'],
-    relatedArticles: ['cuplock-scaffolding-guide', 'scaffolding-safety-and-maintenance'],
-  },
-  {
-    slug: 'cuplock-scaffolding-guide',
-    title: 'Cuplock Scaffolding Guide: Core Components and Site Assembly',
-    metaTitle: 'Cuplock Scaffolding Guide | Components & Assembly Overview',
-    metaDescription: 'Learn how Cuplock standards, ledgers, U jacks, base jacks, and joint pins work together in modular scaffolding staging and shoring.',
-    category: 'Technical Guides',
-    publishedDate: 'April 02, 2026',
-    publishedIso: '2026-04-02',
-    readTime: '6 min read',
-    excerpt: 'Breaking down the five essential components of a Cuplock scaffolding bay and practical tips for site layout planning.',
-    image: 'assets/images/product_cuplock_scaffolding_1796264699898.jpg',
-    imageAlt: 'Cuplock scaffolding standard and ledger locked at the cup node joint',
-    sections: [
-      ['How the Cup-Node Mechanism Works', [
-        'The Cuplock system replaces multiple loose fasteners with a rugged two-part cup joint on vertical standards. A fixed bottom cup supports the forged blade ends of horizontal ledgers, while a sliding top cup drops over the blades and rotates into a locking recess.',
-        'A single firm tap secures the top cup, creating a rigid four-way connection that keeps bays square and speeds up both erection and dismantling.',
-      ]],
-      ['Essential Components in Every Cuplock Grid', [
-        'A standard Cuplock assembly relies on MS Cuplock Standard Verticals, Cuplock Horizontal Ledgers, Scaffolding Base Jacks at ground level, Scaffolding U Jacks at the top to cradle primary runners, and joint pins when vertical tiers are stacked.',
-        'For working platforms, steel Walkway Planks (Chali) rest across the ledgers so workers have a non-slip, durable steel deck rather than loose timber boards.',
-      ]],
-      ['Planning Bay Spacing Before Ordering', [
-        'Before finalizing your Cuplock bill of materials, confirm slab thickness, clear ceiling height, and beam grid spacing with your site engineer. Where non-standard bays occur, custom ledger or standard lengths can be discussed with our manufacturing team.',
-      ]],
-    ],
-    relatedProducts: ['cuplock-vertical', 'cuplock-horizontal-ledger', 'scaffolding-base-jack'],
-    relatedArticles: ['types-of-scaffolding-used-in-construction', 'shuttering-and-scaffolding-procurement-guide'],
-  },
-  {
-    slug: 'adjustable-prop-jack-applications',
-    title: 'Adjustable Prop Jack Applications for Slab and Beam Shoring',
-    metaTitle: 'Adjustable Prop Jack Applications | Elegant Scaffoldings',
-    metaDescription: 'Explore where telescopic adjustable steel props are used in concrete slab casting, beam support, and temporary structural propping.',
-    category: 'Formwork Basics',
-    publishedDate: 'April 10, 2026',
-    publishedIso: '2026-04-10',
-    readTime: '4 min read',
-    excerpt: 'Why telescopic steel props remain indispensable for quick height adjustment beneath slab shuttering and beam soffits.',
-    image: 'assets/images/product_prop_jacks_1796264699681.jpg',
-    imageAlt: 'Telescopic steel adjustable prop jacks and U-head jacks on studio floor',
-    sections: [
-      ['Telescopic Height Flexibility on Site', [
-        'Adjustable Steel Props bridge varying floor-to-floor heights without requiring custom-cut timber posts. By engaging the locking pin in the inner tube and turning the threaded collar nut, site crews can level shuttering plates and runners smoothly.',
-        'This fine-tuning capability is particularly valuable when stripping formwork gradually or leveling across uneven sub-slab floors.',
-      ]],
-      ['Common Site Applications', [
-        'Props are extensively used beneath Shuttering Plates for residential and commercial slabs, along beam soffits using Shuttering Channels, and as raking or temporary re-shoring supports after initial formwork removal.',
-        'Pairing props with properly sized sole plates and stable base footing helps ensure vertical alignment throughout concrete placement.',
-      ]],
-    ],
-    relatedProducts: ['adjustable-steel-prop', 'scaffolding-u-jack', 'scaffolding-base-jack'],
-    relatedArticles: ['shuttering-materials-and-their-applications', 'scaffolding-safety-and-maintenance'],
-  },
-  {
-    slug: 'how-to-choose-shuttering-plates',
-    title: 'How to Choose Shuttering Plates for Your Construction Project',
-    metaTitle: 'How to Choose Shuttering Plates | Procurement Checklist',
-    metaDescription: 'Practical checklist for contractors and builders selecting shuttering plates, column farma, frame rigidity, sizing, and compatible accessories.',
-    category: 'Procurement Guide',
-    publishedDate: 'April 19, 2026',
-    publishedIso: '2026-04-19',
-    readTime: '5 min read',
-    excerpt: 'Key factors builders, contractors, and rental yards check before placing an order for mild steel shuttering plates.',
-    image: 'assets/images/blog_construction_formwork_1796264701941.jpg',
-    imageAlt: 'Infrastructure slab formwork deck supported by steel shoring props and scaffolding',
-    sections: [
-      ['Evaluate Panel Dimensions Against Structural Layout', [
-        'Standardized Shuttering Plate sizes speed up repetitive slab layouts, while custom sizes reduce awkward gaps near columns and shear walls. Reviewing your structural drawings prior to ordering allows a balanced mix of standard plates, Shuttering Channels, and Column Shuttering (Column Farma).',
-      ]],
-      ['Inspect Frame Stiffening and Weld Consistency', [
-        'During concrete pouring and vibration, panel flatness depends on the perimeter angle frame and internal stiffener ribs. Clean, continuous welds and properly punched tie/pin slots make plate alignment faster on site and extend service life across projects.',
-      ]],
-      ['Check Compatibility With Existing Site Inventory', [
-        'If you are expanding an existing rental fleet or matching plates already on site, verify edge thickness and hole spacing so new batches lock cleanly alongside existing panels. Our team supports custom manufacturing when matching specific site formats.',
-      ]],
-    ],
-    relatedProducts: ['shuttering-plates', 'column-shuttering-farma', 'shuttering-channel'],
-    relatedArticles: ['shuttering-materials-and-their-applications', 'shuttering-and-scaffolding-procurement-guide'],
-  },
-  {
-    slug: 'scaffolding-safety-and-maintenance',
-    title: 'Scaffolding Safety and Routine Maintenance Practices on Site',
-    metaTitle: 'Scaffolding Safety & Maintenance Practices | Elegant Scaffoldings',
-    metaDescription: 'Practical site inspection, storage, cleaning, and hardware check habits that keep steel scaffolding and shuttering equipment dependable.',
-    category: 'Site Operations',
-    publishedDate: 'April 28, 2026',
-    publishedIso: '2026-04-28',
-    readTime: '5 min read',
-    excerpt: 'Routine inspection, concrete residue cleaning, and proper stacking habits help extend equipment longevity and support safer work platforms.',
-    image: 'assets/images/facility_dispatch_yard_1796295272317.jpg',
-    imageAlt: 'Stacked steel shuttering plates, props, and scaffolding components inspected for site readiness',
-    sections: [
-      ['Pre-Erection Visual Inspection', [
-        'Before assembling any scaffolding bay or shoring prop, site teams should visually inspect tubes, cup joints, welds, threads, and locking pins. Bent standards, seized collar nuts, or cracked welds should be set aside for qualified repair or replacement rather than put into service.',
-        'Always follow the project structural engineer’s shoring layout and applicable local site safety protocols during erection and loading.',
-      ]],
-      ['Post-Stripping Cleaning & Thread Care', [
-        'Hardened concrete mortar on shuttering plate edges, Cuplock cups, and jack threads accelerates wear and slows down the next assembly cycle. Scraping residue promptly after stripping and applying light protective oil to threaded stems keeps prop collars, base jacks, and U jacks turning smoothly.',
-      ]],
-      ['Organized Stacking and Storage', [
-        'Store shuttering plates flat on level sleepers off wet soil, bundle ledgers and standards neatly by length, and keep small accessories such as joint pins, couplers, and wing nuts in labeled bins to prevent site loss and corrosion.',
-      ]],
-    ],
-    relatedProducts: ['scaffolding-accessories', 'scaffolding-base-jack', 'walkway-plank-chali'],
-    relatedArticles: ['types-of-scaffolding-used-in-construction', 'adjustable-prop-jack-applications'],
-  },
-  {
-    slug: 'manufacturing-of-scaffolding-products',
-    title: 'Inside the Manufacturing of Steel Scaffolding and Formwork Products',
-    metaTitle: 'Manufacturing of Scaffolding Products | Elegant Scaffoldings',
-    metaDescription: 'Overview of key fabrication stages in steel shuttering and scaffolding manufacturing, from raw steel forming to finishing and inspection.',
-    category: 'Manufacturing',
-    publishedDate: 'May 06, 2026',
-    publishedIso: '2026-05-06',
-    readTime: '4 min read',
-    excerpt: 'How controlled cutting, forming, welding, and protective finishing contribute to consistent steel scaffolding components.',
-    image: 'assets/images/facility_welding_line_1796295271615.jpg',
-    imageAlt: 'Welding and fabrication line for steel scaffolding components',
-    sections: [
-      ['Precision Cutting and Dimensional Preparation', [
-        'Dependable site assembly begins on the shop floor. Steel sheets, angle sections, and structural tubes must be cut square and accurately to length so standards align plumb, ledgers lock cleanly into bays, and shuttering plates butt tightly together without wide mortar gaps.',
-      ]],
-      ['Welding Integrity and Thread Forming', [
-        'High-stress interfaces—such as cup attachments on vertical standards, blade ends on ledgers, stiffener ribs on shuttering plates, and saddle welds on U jacks—require consistent weld penetration and fixture alignment.',
-        'Similarly, threaded stems on prop jacks, base jacks, and U jacks are machined or rolled for smooth collar engagement under field conditions.',
-      ]],
-      ['Surface Finishing and Dispatch Readiness', [
-        'Before dispatch from our Gurgaon facility, finished components undergo visual and dimensional checks and receive protective paint or surface treatments specified by the customer, helping resist transit and site moisture.',
-      ]],
-    ],
-    relatedProducts: ['shuttering-plates', 'cuplock-vertical', 'scaffolding-u-jack'],
-    relatedArticles: ['shuttering-and-scaffolding-procurement-guide', 'how-to-choose-shuttering-plates'],
-  },
-  {
-    slug: 'shuttering-and-scaffolding-procurement-guide',
-    title: 'Shuttering and Scaffolding Procurement Guide for Builders and EPC Teams',
-    metaTitle: 'Shuttering & Scaffolding Procurement Guide | India B2B Buying',
-    metaDescription: 'How builders, contractors, and dealers in India can plan bill-of-quantities, custom sizing, and direct-from-manufacturer supply.',
-    category: 'Procurement Guide',
-    publishedDate: 'May 14, 2026',
-    publishedIso: '2026-05-14',
-    readTime: '5 min read',
-    excerpt: 'A structured approach to preparing requirements, evaluating custom manufacturing options, and coordinating all-India factory dispatch.',
-    image: 'assets/images/facility_manufacturing_bay_1796295271909.jpg',
-    imageAlt: 'Manufacturing bay with stacked shuttering plates and tubular scaffolding bundles',
-    sections: [
-      ['Start With a Clear Bill of Materials', [
-        'Whether procuring for an active residential tower or replenishing a rental yard, sharing a clear list of required products, bay dimensions, and target delivery dates helps manufacturers quote accurately and schedule production smoothly.',
-        'At Elegant Scaffoldings, there is no minimum order requirement—subject to product availability and order confirmation—making it practical to place both trial orders and large project schedules.',
-      ]],
-      ['Factor in Custom Requirements Early', [
-        'Non-standard slab spans, special beam widths, or unique plate dimensions should be flagged early during quotation. Custom manufacturing allows contractors to receive components ready for immediate site installation without expensive on-site modifications.',
-      ]],
-      ['Coordinating Dispatch Across India', [
-        'From our manufacturing base in Gurgaon, Haryana, we coordinate orders for construction firms, dealers, and contractors across India. Grouping complementary items—such as plates, prop jacks, channels, and accessories—in a single dispatch streamlines site unloading and inventory control.',
-      ]],
-    ],
-    relatedProducts: ['shuttering-plates', 'adjustable-steel-prop', 'cuplock-vertical'],
-    relatedArticles: ['how-to-choose-shuttering-plates', 'manufacturing-of-scaffolding-products'],
-  },
-];
+function pictureHtml(prefix, relPath, alt, { className = '', style = '', eager = false } = {}) {
+  const webp = `${prefix}${webpPath(relPath)}`;
+  const fallback = `${prefix}${relPath}`;
+  const loadingAttr = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  const classAttr = className ? ` class="${className}"` : '';
+  const styleAttr = style ? ` style="${style}"` : '';
+  return `<picture><source srcset="${webp}" type="image/webp" /><img src="${fallback}" alt="${alt}" referrerpolicy="no-referrer" decoding="async" ${loadingAttr}${classAttr}${styleAttr} /></picture>`;
+}
 
 function brandSvg(inverted = false) {
   const bg = inverted ? '#FFFFFF' : '#0B1F3A';
   const fg = inverted ? '#0B1F3A' : '#FFFFFF';
+  const accent = '#C84409';
   return `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" aria-hidden="true">
     <rect width="40" height="40" rx="4" fill="${bg}"/>
-    <path d="M13.5 12H26.5M13.5 20H24M13.5 28H26.5M13.5 12V28" stroke="${fg}" stroke-width="2.4" stroke-linecap="square"/>
+    <path d="M13 11.5H27M13 20H24.5M13 28.5H27M13 11.5V28.5" stroke="${fg}" stroke-width="2.5" stroke-linecap="square"/>
+    <rect x="26" y="18.75" width="3" height="2.5" fill="${accent}"/>
   </svg>`;
 }
 
 function schematicSvg(type, label) {
   let inner = '';
   if (type === 'shuttering-plate') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="48" y="34" width="224" height="148" fill="#FFFFFF"/><rect x="56" y="42" width="208" height="132" stroke="#475569" stroke-width="1.5"/><line x1="160" y1="42" x2="160" y2="174" stroke="#64748B" stroke-width="1.5"/><line x1="56" y1="108" x2="264" y2="108" stroke="#64748B" stroke-width="1.5"/><circle cx="64" cy="50" r="2.5" fill="#0B1F3A"/><circle cx="256" cy="50" r="2.5" fill="#0B1F3A"/><circle cx="64" cy="166" r="2.5" fill="#0B1F3A"/><circle cx="256" cy="166" r="2.5" fill="#0B1F3A"/></g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="48" y="34" width="224" height="148" fill="#FFFFFF"/><rect x="56" y="42" width="208" height="132" stroke="#475569" stroke-width="1.5"/><line x1="160" y1="42" x2="160" y2="174" stroke="#64748B" stroke-width="1.5"/><line x1="56" y1="108" x2="264" y2="108" stroke="#64748B" stroke-width="1.5"/><circle cx="64" cy="50" r="2.5" fill="#C84409"/><circle cx="256" cy="50" r="2.5" fill="#C84409"/><circle cx="64" cy="166" r="2.5" fill="#C84409"/><circle cx="256" cy="166" r="2.5" fill="#C84409"/></g>`;
   } else if (type === 'prop-jack') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="122" y="24" width="76" height="7" fill="#FFFFFF"/><rect x="150" y="31" width="20" height="78" fill="#E2E8F0"/><circle cx="160" cy="48" r="2" fill="#0B1F3A"/><circle cx="160" cy="64" r="2" fill="#0B1F3A"/><circle cx="160" cy="80" r="2" fill="#0B1F3A"/><rect x="138" y="102" width="44" height="16" fill="#0B1F3A"/><path d="M182 110 H202 V126" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round"/><line x1="136" y1="96" x2="184" y2="96" stroke="#334155" stroke-width="2"/><rect x="145" y="118" width="30" height="72" fill="#FFFFFF"/><rect x="122" y="190" width="76" height="8" fill="#FFFFFF"/></g>`;
-  } else if (type === 'cuplock') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="92" y="24" width="18" height="172" fill="#FFFFFF"/><path d="M84 72 H118 L113 84 H89 Z" fill="#0B1F3A"/><path d="M84 96 H118 L113 86 H89 Z" fill="#CBD5E1"/><path d="M84 146 H118 L113 158 H89 Z" fill="#0B1F3A"/><path d="M84 170 H118 L113 160 H89 Z" fill="#CBD5E1"/><rect x="115" y="79" width="150" height="14" fill="#FFFFFF"/><rect x="115" y="153" width="150" height="14" fill="#FFFFFF"/><rect x="115" y="76" width="14" height="20" fill="#334155"/><rect x="115" y="150" width="14" height="20" fill="#334155"/></g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="122" y="24" width="76" height="7" fill="#FFFFFF"/><rect x="150" y="31" width="20" height="78" fill="#E2E8F0"/><circle cx="160" cy="48" r="2" fill="#0B1F3A"/><circle cx="160" cy="64" r="2" fill="#0B1F3A"/><circle cx="160" cy="80" r="2" fill="#0B1F3A"/><rect x="138" y="102" width="44" height="16" fill="#C84409"/><path d="M182 110 H202 V126" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round"/><line x1="136" y1="96" x2="184" y2="96" stroke="#334155" stroke-width="2"/><rect x="145" y="118" width="30" height="72" fill="#FFFFFF"/><rect x="122" y="190" width="76" height="8" fill="#FFFFFF"/></g>`;
   } else if (type === 'standard') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="150" y="20" width="20" height="178" fill="#FFFFFF"/><rect x="153" y="10" width="14" height="10" fill="#CBD5E1"/>${[50, 95, 140, 180].map((y) => `<path d="M140 ${y} H180 L175 ${y + 10} H145 Z" fill="#0B1F3A"/><path d="M140 ${y + 20} H180 L175 ${y + 11} H145 Z" fill="#CBD5E1"/>`).join('')}</g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="150" y="20" width="20" height="178" fill="#FFFFFF"/><rect x="153" y="10" width="14" height="10" fill="#CBD5E1"/>${[50, 95, 140, 180].map((y) => `<path d="M140 ${y} H180 L175 ${y + 10} H145 Z" fill="#0B1F3A"/><path d="M140 ${y + 20} H180 L175 ${y + 11} H145 Z" fill="#C84409"/>`).join('')}</g>`;
   } else if (type === 'ledger') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="52" y="100" width="216" height="18" fill="#FFFFFF"/><path d="M32 95 H52 V123 H32 L26 116 V102 Z" fill="#0B1F3A"/><path d="M268 95 H288 L294 102 V116 L288 123 H268 Z" fill="#0B1F3A"/><line x1="32" y1="148" x2="288" y2="148" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4 3"/></g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="52" y="100" width="216" height="18" fill="#FFFFFF"/><path d="M32 95 H52 V123 H32 L26 116 V102 Z" fill="#C84409"/><path d="M268 95 H288 L294 102 V116 L288 123 H268 Z" fill="#C84409"/><line x1="32" y1="148" x2="288" y2="148" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4 3"/></g>`;
   } else if (type === 'u-jack') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><path d="M114 34 V82 H206 V34 H194 V70 H126 V34 Z" fill="#FFFFFF"/><rect x="148" y="82" width="24" height="114" fill="#E2E8F0"/><rect x="132" y="128" width="56" height="16" fill="#0B1F3A"/><circle cx="126" cy="136" r="6" fill="#FFFFFF"/><circle cx="194" cy="136" r="6" fill="#FFFFFF"/></g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><path d="M114 34 V82 H206 V34 H194 V70 H126 V34 Z" fill="#FFFFFF"/><rect x="148" y="82" width="24" height="114" fill="#E2E8F0"/><rect x="132" y="128" width="56" height="16" fill="#C84409"/><circle cx="126" cy="136" r="6" fill="#FFFFFF"/><circle cx="194" cy="136" r="6" fill="#FFFFFF"/></g>`;
   } else if (type === 'base-jack') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="148" y="34" width="24" height="148" fill="#E2E8F0"/><rect x="132" y="116" width="56" height="16" fill="#0B1F3A"/><circle cx="126" cy="124" r="6" fill="#FFFFFF"/><circle cx="194" cy="124" r="6" fill="#FFFFFF"/><rect x="98" y="182" width="124" height="12" fill="#FFFFFF"/><circle cx="112" cy="188" r="2.5" fill="#0B1F3A"/><circle cx="208" cy="188" r="2.5" fill="#0B1F3A"/></g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="148" y="34" width="24" height="148" fill="#E2E8F0"/><rect x="132" y="116" width="56" height="16" fill="#C84409"/><circle cx="126" cy="124" r="6" fill="#FFFFFF"/><circle cx="194" cy="124" r="6" fill="#FFFFFF"/><rect x="98" y="182" width="124" height="12" fill="#FFFFFF"/><circle cx="112" cy="188" r="2.5" fill="#0B1F3A"/><circle cx="208" cy="188" r="2.5" fill="#0B1F3A"/></g>`;
   } else if (type === 'ms-channel') {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><path d="M46 140 L108 60 H264 L202 140 Z" fill="#FFFFFF"/><path d="M46 140 V168 H74 V152 H184 V168 H202 V140" fill="#CBD5E1"/><path d="M202 140 L264 60 V88 L202 168 Z" fill="#94A3B8"/></g>`;
   } else if (type === 'column-farma') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="108" y="24" width="60" height="172" fill="#FFFFFF"/><path d="M168 24 L212 40 V212 L168 196 Z" fill="#E2E8F0"/><line x1="108" y1="80" x2="168" y2="80" stroke="#475569" stroke-width="1.5"/><line x1="108" y1="140" x2="168" y2="140" stroke="#475569" stroke-width="1.5"/><line x1="168" y1="80" x2="212" y2="96" stroke="#475569" stroke-width="1.5"/><line x1="168" y1="140" x2="212" y2="156" stroke="#475569" stroke-width="1.5"/></g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="108" y="24" width="60" height="172" fill="#FFFFFF"/><path d="M168 24 L212 40 V212 L168 196 Z" fill="#E2E8F0"/><line x1="108" y1="80" x2="168" y2="80" stroke="#475569" stroke-width="1.5"/><line x1="108" y1="140" x2="168" y2="140" stroke="#475569" stroke-width="1.5"/></g>`;
   } else if (type === 'ms-challi') {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="42" y="72" width="236" height="72" fill="#FFFFFF"/><rect x="42" y="144" width="236" height="14" fill="#CBD5E1"/>${[64, 92, 120, 148, 176, 204, 232, 256].map((x) => `<circle cx="${x}" cy="92" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="108" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="124" r="3" fill="#334155" stroke="none"/>`).join('')}</g>`;
-  } else if (type === 'joint-pin') {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="148" y="64" width="24" height="92" fill="#0B1F3A"/><rect x="86" y="78" width="62" height="64" fill="#FFFFFF"/><rect x="172" y="78" width="62" height="64" fill="#FFFFFF"/><circle cx="114" cy="110" r="6" fill="#CBD5E1"/><circle cx="206" cy="110" r="6" fill="#CBD5E1"/></g>`;
   } else {
-    inner = `<g stroke="#0B1F3A" stroke-width="2"><circle cx="102" cy="94" r="28" fill="#FFFFFF"/><circle cx="102" cy="94" r="14" fill="#E2E8F0"/><circle cx="102" cy="142" r="24" fill="#FFFFFF"/><circle cx="102" cy="142" r="11" fill="#E2E8F0"/><rect x="172" y="106" width="106" height="10" fill="#CBD5E1"/><path d="M210 86 L222 98 V124 L210 136 L198 124 V98 Z" fill="#0B1F3A"/><rect x="242" y="96" width="12" height="30" fill="#FFFFFF"/></g>`;
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><circle cx="102" cy="94" r="28" fill="#FFFFFF"/><circle cx="102" cy="94" r="14" fill="#E2E8F0"/><circle cx="102" cy="142" r="24" fill="#FFFFFF"/><circle cx="102" cy="142" r="11" fill="#E2E8F0"/><rect x="172" y="106" width="106" height="10" fill="#CBD5E1"/><path d="M210 86 L222 98 V124 L210 136 L198 124 V98 Z" fill="#C84409"/><rect x="242" y="96" width="12" height="30" fill="#FFFFFF"/></g>`;
   }
 
   return `<div class="blueprint-box" role="img" aria-label="${label} engineering elevation schematic">
     <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>
-    <div class="blueprint-caption">Engineering Elevation · Specs on Enquiry</div>
+    <div class="blueprint-caption">Engineering Elevation &middot; Custom Dimensions on Enquiry</div>
   </div>`;
 }
 
-function facilityCard(imagePath, title, desc, showDesc = true) {
-  return `<figure class="card" style="margin:0;">
-    <div class="card-media">
-      <img src="${imagePath}" alt="${title}" loading="lazy" />
+function manufacturingSlotHtml(slot, prefix = './') {
+  if (slot.photoSrc) {
+    return `<figure class="card" style="margin:0;">
+      <div class="card-media">${pictureHtml(prefix, slot.photoSrc, `${slot.title} — ${company.name}`)}</div>
+      <figcaption style="padding:1.125rem;">
+        <p class="card-meta">Production Stage ${slot.id}</p>
+        <h3 style="margin-top:0.25rem;font-size:1rem;font-weight:700;">${slot.title}</h3>
+        <p style="margin-top:0.375rem;font-size:0.8125rem;color:#475569;">${slot.processNote}</p>
+      </figcaption>
+    </figure>`;
+  }
+  return `<div class="card" style="margin:0;">
+    <div class="facility-slot">
+      <div class="facility-top">
+        <span>SLOT ${slot.id}</span>
+        <span>${slot.title.toUpperCase()}</span>
+      </div>
+      <div class="facility-center">
+        <div class="facility-icon-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
+        </div>
+        <p style="font-size:0.8125rem;font-weight:600;color:#0b1f3a;">Genuine Company Photo Slot</p>
+        <p style="margin-top:0.25rem;font-size:0.75rem;color:#475569;">${slot.caption}</p>
+      </div>
+      <div class="facility-bottom">
+        <span>Path: ${slot.slotPath}</span>
+        <span>Editable</span>
+      </div>
     </div>
-    <figcaption style="padding:1rem;">
-      <div style="font-size:${showDesc ? '0.9375rem' : '0.875rem'};font-weight:${showDesc ? '700' : '600'};color:#0b1f3a;">${title}</div>
-      ${showDesc ? `<p style="margin-top:0.25rem;font-size:0.8125rem;color:#475569;">${desc}</p>` : ''}
-    </figcaption>
-  </figure>`;
+    <div style="padding:1rem 1.25rem;">
+      <h3 style="font-size:1rem;font-weight:700;">${slot.title}</h3>
+      <p style="margin-top:0.375rem;font-size:0.8125rem;color:#475569;">${slot.processNote}</p>
+    </div>
+  </div>`;
 }
 
 function productCardHtml(p, prefix, filterAttrs = false) {
-  const visual = p.image
-    ? `<img src="${prefix}${p.image}" alt="${p.imageAlt}" loading="lazy" />`
-    : schematicSvg(p.schematic, p.name);
   const attrs = filterAttrs
-    ? ` data-product-card data-category="${p.category}" data-search="${p.name} ${p.category} ${p.short}"`
+    ? ` data-product-card data-category="${p.category}" data-search="${p.name} ${p.shortName} ${p.category} ${p.short}"`
     : '';
-  const waCardUrl = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like details for ${p.name}.`)}`;
+  const waUrl = buildWhatsAppUrl(p.name);
   return `<article class="card card-interactive"${attrs}>
-    <a href="${prefix}products/${p.slug}.html" class="card-media card-media-product" aria-label="View details for ${p.name}">${visual}</a>
+    <a href="${prefix}products/${p.slug}.html" class="card-media card-media-product" aria-label="View details for ${p.name}">
+      ${pictureHtml(prefix, p.image, p.imageAlt)}
+    </a>
     <div class="card-body">
       <p class="card-meta">${p.category}</p>
       <h3 class="card-title"><a href="${prefix}products/${p.slug}.html">${p.name}</a></h3>
       <p class="card-text">${p.short}</p>
       <div class="card-footer">
         <a href="${prefix}products/${p.slug}.html" class="text-link">View Details &rarr;</a>
-        <a href="${waCardUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" data-product="${p.name}" class="btn btn-accent btn-sm">WhatsApp</a>
       </div>
     </div>
   </article>`;
 }
 
-function catalogueSectionHtml(prefix, compact = false) {
-  const waCatalogueUrl = `${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, please share product details and pricing.')}`;
-  return `<section class="bg-navy ${compact ? 'section-sm' : 'section'}" aria-labelledby="catalogue-heading">
-    <div class="container">
-      <div class="grid-split-12" style="align-items:center;">
-        <div class="col-span-8">
-          <p class="kicker kicker-light">Product Documentation · 2026 Corporate Product Overview</p>
-          <h2 id="catalogue-heading" class="section-title section-title-white text-balance">Download the ${company.name} Product Catalogue</h2>
-          <p style="margin-top:0.75rem;color:#cbd5e1;max-width:42rem;">Access our complete ${products.length}-product overview covering Shuttering Plates, Shuttering Channel, Column Shuttering (Column Farma), Cuplock verticals &amp; ledgers, Adjustable Steel Props, jacks, walkway planks, and accessories.</p>
+function directContactCtaSection(prefix, productName = '') {
+  const waCta = buildWhatsAppUrl(productName);
+  const heading = productName
+    ? `Direct Orders &amp; Quotations for ${productName}`
+    : 'Looking for Reliable Scaffolding &amp; Shuttering Materials?';
+  const lead = productName
+    ? `Connect directly with our Gurgaon sales desk on WhatsApp, phone, or email for sizing details, stock availability, and bulk pricing on ${productName}.`
+    : 'Connect directly with our Gurgaon sales desk via WhatsApp, phone call, or email to discuss product specifications, bulk orders, and pan-India delivery.';
+
+  return `<section id="contact-section" class="section bg-light border-t border-b" aria-labelledby="direct-contact-heading">
+    <div class="container grid-split-12" style="align-items:center;">
+      <div class="col-span-6">
+        <p class="kicker">Direct Factory Contact &middot; ${company.locationShort}</p>
+        <h2 id="direct-contact-heading" class="section-title text-balance">${heading}</h2>
+        <p class="section-lead">${lead}</p>
+        <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9375rem;">
+          <p><strong style="color:#0b1f3a;">Phone / WhatsApp:</strong> <a href="${company.phoneHref}" class="tabular-nums text-link">${company.phoneDisplay}</a></p>
+          <p><strong style="color:#0b1f3a;">Email:</strong> <a href="${company.emailHref}" class="text-link">${company.email}</a></p>
+          <p><strong style="color:#0b1f3a;">Supply Market:</strong> ${company.market} from ${company.locationShort}</p>
         </div>
-        <div class="col-span-4" style="display:flex;flex-direction:column;gap:0.75rem;">
-          <a href="${prefix}${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-white btn-lg">Download Catalogue (PDF)</a>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
-            <a href="${company.phoneHref}" class="btn btn-outline-dark">Call Now</a>
-            <a href="${waCatalogueUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">WhatsApp</a>
+      </div>
+      <div class="col-span-6">
+        <div class="card" style="padding:2rem;background:#ffffff;">
+          <h3 style="font-size:1.25rem;font-weight:700;">Contact ${company.name} Directly</h3>
+          <p style="margin-top:0.375rem;font-size:0.875rem;color:#475569;">Instant access via WhatsApp, phone call, or email &mdash; bulk orders and custom dimensions welcome.</p>
+          <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <a href="${waCta}" target="_blank" rel="noopener noreferrer"${productName ? ` data-product="${productName}"` : ''} class="btn btn-accent btn-lg" style="width:100%;">WhatsApp Now</a>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums">Call Now</a>
+              <a href="${company.emailHref}" class="btn btn-outline btn-lg">Email Us</a>
+            </div>
+            <a href="${prefix}${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-outline" style="width:100%;">Download Product Catalogue (PDF)</a>
           </div>
         </div>
       </div>
@@ -717,6 +170,7 @@ function pageShell({
   description,
   ogType = 'website',
   jsonLd = null,
+  productContextName = '',
   content,
 }) {
   const canonicalUrl = canonicalPath ? `${company.siteUrl}/${canonicalPath}` : `${company.siteUrl}/`;
@@ -725,6 +179,7 @@ function pageShell({
     { key: 'home', label: 'Home', href: `${prefix}index.html` },
     { key: 'about', label: 'About Us', href: `${prefix}about-us.html` },
     { key: 'products', label: 'Products', href: `${prefix}products.html` },
+    { key: 'manufacturing', label: 'Manufacturing', href: `${prefix}manufacturing.html` },
     { key: 'blog', label: 'Blog', href: `${prefix}blog.html` },
     { key: 'contact', label: 'Contact Us', href: `${prefix}contact-us.html` },
   ];
@@ -739,17 +194,28 @@ function pageShell({
         .join('\n    ')
     : '';
 
-  const waDefault = `${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to enquire about your shuttering and scaffolding products.')}`;
+  const pageWaUrl = buildWhatsAppUrl(productContextName);
+
+  const ga4Snippet = company.ga4MeasurementId
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${company.ga4MeasurementId}"></script>
+    <script>gtag('config', '${company.ga4MeasurementId}');</script>`
+    : '';
+
+  const gscMeta = company.gscMetaContent
+    ? `<meta name="google-site-verification" content="${company.gscMetaContent}" />`
+    : '';
 
   return `<!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ7FXFB9"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=${company.gtmId}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
+    ${ga4Snippet}
+    ${gscMeta}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
@@ -783,9 +249,13 @@ function pageShell({
           ${navLinksHtml}
         </nav>
         <div class="header-actions">
-          <a href="${company.phoneHref}" class="header-call-btn" aria-label="Call ${company.name} on ${company.phoneDisplay}" title="Call ${company.phoneDisplay}">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="${company.phoneHref}" class="header-icon-btn" aria-label="Call Now ${company.phoneDisplay}" title="Call Now: ${company.phoneDisplay}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </a>
+          <a href="${company.emailHref}" class="header-icon-btn" aria-label="Email Us at ${company.email}" title="Email Us: ${company.email}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="${pageWaUrl}" target="_blank" rel="noopener noreferrer"${productContextName ? ` data-product="${productContextName}"` : ''} class="btn btn-accent btn-sm header-wa-btn">WhatsApp Enquiry</a>
           <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
@@ -797,9 +267,10 @@ function pageShell({
         </nav>
         <div class="mobile-drawer-actions">
           <div class="mobile-drawer-row">
-            <a href="${company.phoneHref}" class="btn btn-primary">Call Now</a>
-            <a href="${waDefault}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
+            <a href="${company.phoneHref}" class="btn btn-primary btn-sm tabular-nums">Call ${company.phoneRaw}</a>
+            <a href="${pageWaUrl}" target="_blank" rel="noopener noreferrer"${productContextName ? ` data-product="${productContextName}"` : ''} class="btn btn-accent btn-sm">WhatsApp</a>
           </div>
+          <a href="${company.emailHref}" class="btn btn-outline btn-sm" style="width:100%;">Email Us: ${company.email}</a>
         </div>
       </div>
     </header>
@@ -816,46 +287,63 @@ ${content}
               ${brandSvg(true)}
               <span class="brand-name" style="color:#ffffff;">${company.name}</span>
             </a>
-            <p style="margin-top:1rem;font-size:0.875rem;font-weight:600;color:#ffffff;">${company.positioning}</p>
-            <p style="margin-top:0.625rem;font-size:0.875rem;color:#94a3b8;max-width:22rem;">
-              Manufacturer and supplier of shuttering and scaffolding systems in ${company.locationShort}. Serving builders, EPC teams, rental companies, and dealers across ${company.market}.
+            <p style="margin-top:1rem;font-size:0.875rem;color:#cbd5e1;max-width:22rem;">
+              Manufacturer and bulk supplier of Cuplock scaffolding, adjustable prop jacks, shuttering plates, C channels, and scaffolding accessories in ${company.locationShort}. Serving builders, contractors, and EPC firms across ${company.market}.
             </p>
-            <p style="margin-top:1rem;font-size:0.75rem;color:#94a3b8;">Established ${company.establishedYear} · Own Manufacturing Facility</p>
+            <p style="margin-top:0.875rem;font-size:0.75rem;color:#94a3b8;">Location: ${company.factoryAddress}</p>
           </div>
           <div>
-            <h3 class="footer-heading">Navigation</h3>
+            <h3 class="footer-heading">Quick Links</h3>
             <ul class="footer-links">
               <li><a href="${prefix}index.html">Home</a></li>
               <li><a href="${prefix}about-us.html">About Us</a></li>
               <li><a href="${prefix}products.html">Products</a></li>
+              <li><a href="${prefix}manufacturing.html">Manufacturing</a></li>
               <li><a href="${prefix}blog.html">Blog</a></li>
               <li><a href="${prefix}contact-us.html">Contact Us</a></li>
               <li><a href="${prefix}${company.catalogueFile}" download="${company.catalogueFile}">Download Catalogue</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="footer-heading">Key Products</h3>
+            <h3 class="footer-heading">Product Links</h3>
             <ul class="footer-links">
-              ${products.slice(0, 7).map((p) => `<li><a href="${prefix}products/${p.slug}.html">${p.name}</a></li>`).join('\n              ')}
+              ${products.slice(0, 7).map((p) => `<li><a href="${prefix}products/${p.slug}.html">${p.shortName}</a></li>`).join('\n              ')}
               <li><a href="${prefix}products.html" style="color:#ffffff;font-weight:600;text-decoration:underline;text-underline-offset:4px;">View All ${products.length} Products</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="footer-heading">Enquiries &amp; Office</h3>
-            <div style="display:flex;flex-direction:column;gap:0.625rem;font-size:0.875rem;">
-              <p>${company.locationShort}</p>
-              <a href="${company.phoneHref}" class="tabular-nums" style="color:#ffffff;font-weight:600;">${company.phoneDisplay}</a>
-              <a href="${waDefault}" target="_blank" rel="noopener noreferrer" style="color:#e2e8f0;text-decoration:underline;text-underline-offset:4px;">WhatsApp Sales Team</a>
-              <a href="${company.emailHref}" style="font-size:0.75rem;color:#cbd5e1;word-break:break-all;">${company.email}</a>
+            <h3 class="footer-heading">Contact &amp; Legal</h3>
+            <div style="display:flex;flex-direction:column;gap:0.55rem;font-size:0.875rem;">
+              <a href="${company.phoneHref}" class="tabular-nums" style="color:#ffffff;font-weight:600;">Call Now: ${company.phoneDisplay}</a>
+              <a href="${pageWaUrl}" target="_blank" rel="noopener noreferrer"${productContextName ? ` data-product="${productContextName}"` : ''} style="color:#fb923c;font-weight:600;">WhatsApp: ${company.phoneDisplay}</a>
+              <a href="${company.emailHref}" style="font-size:0.8125rem;color:#cbd5e1;word-break:break-all;">Email Us: ${company.email}</a>
+              <p style="font-size:0.8125rem;color:#94a3b8;margin-top:0.25rem;">Location: ${company.locationShort}</p>
+              <div style="margin-top:0.5rem;padding-top:0.625rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.75rem;">
+                <a href="${prefix}privacy-policy.html">Privacy Policy</a>
+                <a href="${prefix}terms-and-conditions.html">Terms &amp; Conditions</a>
+              </div>
             </div>
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; ${company.establishedYear} ${company.name}. All rights reserved.</p>
+          <p>&copy; ${company.establishedYear} ${company.name}. Gurgaon, Haryana, India.</p>
           <p>${company.minOrderPolicy}</p>
         </div>
       </div>
     </footer>
+
+    <!-- Desktop Floating WhatsApp Enquiry Button -->
+    <a href="${pageWaUrl}" target="_blank" rel="noopener noreferrer"${productContextName ? ` data-product="${productContextName}"` : ''} class="desktop-float-wa" aria-label="WhatsApp Enquiry with ${company.name}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp Enquiry</span>
+    </a>
+
+    <!-- Mobile Sticky Bottom Direct Contact Bar -->
+    <div class="mobile-sticky-bar" role="region" aria-label="Quick contact actions">
+      <a href="${company.phoneHref}" class="mobile-sticky-btn">Call Now</a>
+      <a href="${pageWaUrl}" target="_blank" rel="noopener noreferrer"${productContextName ? ` data-product="${productContextName}"` : ''} class="mobile-sticky-btn mobile-sticky-btn-accent">WhatsApp</a>
+      <a href="${company.emailHref}" class="mobile-sticky-btn">Email Us</a>
+    </div>
 
     <script src="${prefix}js/main.js"></script>
   </body>
@@ -863,59 +351,61 @@ ${content}
 `;
 }
 
+// =========================================================================
 // 1. HOME PAGE (index.html)
-const featuredProducts = products.filter((p) => p.featured);
+// =========================================================================
+const featuredProducts = products.slice(0, 8);
 const latestArticles = blogArticles.slice(0, 3);
+const homeWaUrl = buildWhatsAppUrl();
+
 const homeContent = `
       <section class="hero">
         <div class="container hero-grid">
           <div style="display:flex;flex-direction:column;justify-content:center;">
-            <p class="kicker kicker-light">${company.locationShort} · All-India Supply</p>
-            <h1 class="hero-headline text-balance">ENGINEERING STRENGTH. BUILDING INDIA.</h1>
-            <p class="hero-subtitle">Manufacturing reliable shuttering and scaffolding solutions for India's growing construction and infrastructure industry.</p>
+            <p class="kicker kicker-light">Gurgaon, Haryana &middot; All-India Direct Supply</p>
+            <h1 class="hero-headline text-balance">Leading Manufacturer of Scaffolding &amp; Shuttering Products in India</h1>
+            <p class="hero-subtitle">Your Trusted Manufacturing Partner for Cuplock Scaffolding, Adjustable Prop Jacks, Shuttering Plates and Construction Support Systems. Direct Factory Supply from Gurgaon, Haryana.</p>
             <div class="hero-cta-row">
-              <a href="./products.html" class="btn btn-white btn-lg">Explore Products &rarr;</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
-              <a href="${company.phoneHref}" class="btn btn-outline-dark btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
+              <a href="${homeWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">WhatsApp Now</a>
+              <a href="${company.phoneHref}" class="btn btn-white btn-lg tabular-nums">Call Now: ${company.phoneDisplay}</a>
+              <a href="${company.emailHref}" class="btn btn-outline-dark btn-lg">Email Us</a>
             </div>
             <div class="hero-facts">
-              <div><p class="hero-fact-label">Manufacturing</p><p class="hero-fact-value">Own Facility, Gurgaon</p></div>
-              <div><p class="hero-fact-label">Custom Orders</p><p class="hero-fact-value">Fabricated to Spec</p></div>
-              <div><p class="hero-fact-label">Minimum Order</p><p class="hero-fact-value">No Fixed MOQ*</p></div>
+              <div><p class="hero-fact-label">Headquarters</p><p class="hero-fact-value">Gurgaon, Haryana</p></div>
+              <div><p class="hero-fact-label">Supply Coverage</p><p class="hero-fact-value">Pan-India Dispatch</p></div>
+              <div><p class="hero-fact-label">Fabrication</p><p class="hero-fact-value">Standard &amp; Custom</p></div>
             </div>
           </div>
           <div class="hero-media">
-            <img src="./assets/images/hero_scaffolding_structure_1796264699377.jpg" alt="Representative commercial concrete building construction site utilizing steel scaffolding and formwork systems" />
-            <div class="hero-media-caption">Representative construction application — structural formwork &amp; modular scaffolding.</div>
+            ${pictureHtml('./', 'assets/images/hero_scaffolding_structure_1796264699377.jpg', 'Industrial modular steel scaffolding and concrete slab formwork construction visual', { eager: true })}
+            <div class="hero-media-caption">Representative industrial scaffolding &amp; formwork construction application &mdash; Factory-direct supply across India.</div>
           </div>
         </div>
       </section>
 
-      <section class="section bg-white border-b">
-        <div class="container grid-split-12">
-          <div class="col-span-5">
-            <p class="kicker">About ${company.name}</p>
-            <h2 class="section-title text-balance">${company.positioning}</h2>
-          </div>
-          <div class="col-span-7" style="display:flex;flex-direction:column;gap:1rem;color:#475569;">
-            <p>Established in ${company.establishedYear} in ${company.locationShort}, <strong style="color:#0f172a;">${company.name}</strong> is a dedicated manufacturer and supplier of steel shuttering and scaffolding products serving construction projects across ${company.market}.</p>
-            <p>Operating from our own manufacturing facility, we focus on dependable steel fabrication—supplying shuttering plates, shuttering channels, column farma, Cuplock verticals &amp; ledgers, adjustable steel props, jacks, walkway planks, and accessories directly to contractors, builders, rental fleets, and trade partners.</p>
-            <div style="padding-top:0.75rem;display:flex;flex-wrap:wrap;gap:1.5rem;">
-              <a href="./about-us.html" class="text-link">Read Our Company Profile &rarr;</a>
-              <a href="${company.phoneHref}" class="text-link tabular-nums">Talk to Our Team: ${company.phoneDisplay}</a>
-            </div>
-          </div>
+      <!-- Trust Highlights -->
+      <section class="trust-strip" aria-label="Core manufacturing highlights">
+        <div class="container trust-grid">
+          ${trustHighlights.map((item) => `<div class="trust-item">
+            <h2 class="trust-item-title">${item.title}</h2>
+            <p class="trust-item-note">${item.desc}</p>
+          </div>`).join('\n          ')}
         </div>
       </section>
 
-      <section class="section bg-light border-b">
+      <!-- Product Categories -->
+      <section class="section bg-light border-b" aria-labelledby="home-products-heading">
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="kicker">Core Product Range</p>
-              <h2 class="section-title">Featured Shuttering &amp; Scaffolding Products</h2>
+              <p class="kicker">Core Product Categories</p>
+              <h2 id="home-products-heading" class="section-title text-balance">Cuplock Scaffolding, Prop Jacks, Shuttering Plates &amp; Systems</h2>
+              <p class="section-lead">Complete range fabricated for contractors, infrastructure builders, rental yards, and building material dealers across India.</p>
             </div>
-            <a href="./products.html" class="text-link">Explore All ${products.length} Products &rarr;</a>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a href="./products.html" class="btn btn-outline">View All ${products.length} Products &rarr;</a>
+              <a href="./${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-primary">Download Catalogue</a>
+            </div>
           </div>
           <div class="grid-4">
             ${featuredProducts.map((p) => productCardHtml(p, './')).join('\n            ')}
@@ -923,112 +413,107 @@ const homeContent = `
         </div>
       </section>
 
-      <section class="section bg-white border-b">
-        <div class="container grid-split-12" style="align-items:center;">
-          <div class="col-span-6">
-            <p class="kicker">Manufacturing Focus</p>
-            <h2 class="section-title text-balance">In-House Steel Fabrication Backed by Direct Supply Accountability</h2>
-            <p class="section-lead">With our own manufacturing facility in Gurgaon, Haryana, we control cutting, forming, welding, thread machining, and finishing workflows directly—helping ensure consistent product fitment across your site inventory.</p>
-            <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1.25rem;">
-              <div><h3 style="font-size:1rem;font-weight:700;">01. Dedicated Manufacturing Setup</h3><p style="margin-top:0.25rem;font-size:0.875rem;color:#475569;">Direct factory fabrication allows consistent geometry across shuttering plates, Cuplock nodes, prop threads, and structural sections.</p></div>
-              <div><h3 style="font-size:1rem;font-weight:700;">02. Standard &amp; Custom Sizing</h3><p style="margin-top:0.25rem;font-size:0.875rem;color:#475569;">Custom manufacturing is available for project-specific dimensions, channel profiles, and hardware specifications upon order confirmation.</p></div>
-              <div><h3 style="font-size:1rem;font-weight:700;">03. All-India Dispatch Readiness</h3><p style="margin-top:0.25rem;font-size:0.875rem;color:#475569;">Coordinated supply from Gurgaon to construction sites, EPC yards, and dealer networks across India, with no rigid minimum order barrier.</p></div>
+      <!-- Why Choose Elegant Scaffoldings? -->
+      <section class="section bg-white border-b" aria-labelledby="why-choose-heading">
+        <div class="container grid-split-12" style="align-items:start;">
+          <div class="col-span-4">
+            <p class="kicker">Why Partner With Us</p>
+            <h2 id="why-choose-heading" class="section-title text-balance">Why Choose ${company.name}?</h2>
+            <p style="margin-top:0.75rem;font-size:0.9375rem;color:#475569;">Structured around honest manufacturer communication, dependable batch fitment, and scalable dispatch schedules for Indian construction buyers.</p>
+            <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.625rem;">
+              <a href="${homeWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">WhatsApp for Bulk Rates</a>
+              <a href="${company.phoneHref}" class="btn btn-outline tabular-nums">Call Now: ${company.phoneDisplay}</a>
+              <a href="./about-us.html" class="text-link" style="margin-top:0.25rem;">About Our Company &rarr;</a>
             </div>
           </div>
-          <div class="col-span-6">
-            ${facilityCard('./assets/images/facility_manufacturing_bay_1796295271909.jpg', 'Gurgaon Manufacturing Facility', 'In-house fabrication bay for MS shuttering plates, Cuplock grids, and prop jacks')}
+          <div class="col-span-8 grid-2">
+            ${whyChoosePoints.map((pt, idx) => `<div style="border:1px solid #e2e8f0;background:#f8fafc;padding:1.25rem;">
+              <span class="tabular-nums" style="font-family:var(--font-mono);font-size:0.75rem;color:#64748b;">${String(idx + 1).padStart(2, '0')}.</span>
+              <h3 style="margin-top:0.25rem;font-size:1rem;font-weight:700;">${pt.title}</h3>
+              <p style="margin-top:0.375rem;font-size:0.875rem;color:#475569;">${pt.desc}</p>
+            </div>`).join('\n            ')}
           </div>
         </div>
       </section>
 
-      <section class="section bg-light border-b">
+      <!-- Manufacturing Section (Genuine Editable Slots) -->
+      <section class="section bg-light border-b" aria-labelledby="manufacturing-heading">
         <div class="container">
-          <div style="max-width:42rem;margin-bottom:2.5rem;">
-            <p class="kicker">Who We Supply</p>
-            <h2 class="section-title">Industries &amp; Trade Partners Served</h2>
-            <p class="section-lead">Supplying dependable formwork and scaffolding hardware tailored to diverse construction, rental, and distribution workflows across India.</p>
+          <div class="section-header-row">
+            <div>
+              <p class="kicker">Production &amp; Quality Control</p>
+              <h2 id="manufacturing-heading" class="section-title text-balance">Manufacturing Strength You Can Trust</h2>
+              <p class="section-lead">From sheet cutting and fixture-aligned welding to dimensional quality inspection and bulk loading for Gurgaon &amp; pan-India dispatches.</p>
+            </div>
+            <a href="./manufacturing.html" class="btn btn-outline">View Manufacturing Details &rarr;</a>
           </div>
           <div class="grid-3">
-            ${industries.map((ind, idx) => `<div class="card" style="padding:1.5rem;">
+            ${manufacturingSlots.map((slot) => manufacturingSlotHtml(slot, './')).join('\n            ')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Industries We Serve -->
+      <section class="section bg-white border-b" aria-labelledby="industries-heading">
+        <div class="container">
+          <div style="max-width:44rem;margin-bottom:2rem;">
+            <p class="kicker">Pan-India B2B Sectors</p>
+            <h2 id="industries-heading" class="section-title">Industries We Serve</h2>
+            <p class="section-lead">Supplying reliable steel shuttering and modular scaffolding to project teams, rental fleets, and hardware networks across India.</p>
+          </div>
+          <div class="grid-3">
+            ${industries.map((ind, idx) => `<div class="card" style="padding:1.375rem;">
               <span class="tabular-nums" style="font-family:var(--font-mono);font-size:0.75rem;color:#94a3b8;">${String(idx + 1).padStart(2, '0')}.</span>
-              <h3 style="margin-top:0.5rem;font-size:1.125rem;font-weight:700;">${ind.title}</h3>
+              <h3 style="margin-top:0.375rem;font-size:1.0625rem;font-weight:700;">${ind.title}</h3>
               <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">${ind.desc}</p>
             </div>`).join('\n            ')}
           </div>
         </div>
       </section>
 
-      <section class="section bg-white border-b">
-        <div class="container grid-split-12">
-          <div class="col-span-4">
-            <p class="kicker">Our Commitment</p>
-            <h2 class="section-title text-balance">Why Choose ${company.name}</h2>
-            <p style="margin-top:0.75rem;font-size:0.875rem;color:#475569;">Built around straightforward manufacturer communication, transparent order terms, and reliable field performance.</p>
-          </div>
-          <div class="col-span-8 grid-2">
-            ${[
-              ['Direct Manufacturer Supply', 'Procure directly from our own manufacturing facility in Gurgaon without intermediary markups.'],
-              ['Flexible Order Quantities', company.minOrderPolicy],
-              ['Custom Manufacturing Available', 'Non-standard plate sizes, bay lengths, or jack heights fabricated against confirmed project requirements.'],
-              ['Complete 10-Line System Range', 'Source shuttering plates, channels, column farma, Cuplock verticals/ledgers, steel props, jacks, walkway planks, and accessories together.'],
-              ['All-India Market Coverage', 'Structured dispatch coordination supporting contractors, EPC teams, and regional dealers nationwide.'],
-              ['Responsive Team Support', 'Direct telephone and WhatsApp access to discuss sizing, scheduling, and quotation details quickly.'],
-            ].map(([t, d]) => `<div style="border:1px solid #e2e8f0;background:#f8fafc;padding:1.25rem;">
-              <h3 style="font-size:1rem;font-weight:700;">${t}</h3>
-              <p style="margin-top:0.375rem;font-size:0.875rem;color:#475569;">${d}</p>
-            </div>`).join('\n            ')}
-          </div>
-        </div>
-      </section>
+      <!-- Homepage Direct Contact Section (No Enquiry Form) -->
+      ${directContactCtaSection('./')}
 
-      <section class="section bg-light border-b">
+      <!-- Customer Reviews Section -->
+      <section class="section bg-white border-b" aria-labelledby="testimonials-heading">
         <div class="container">
-          <div style="margin-bottom:2.5rem;">
-            <p class="kicker">Visual Showcase</p>
-            <h2 class="section-title">Product &amp; Manufacturing Gallery</h2>
-            <p class="section-lead" style="font-size:0.875rem;">Studio product visuals alongside views from our Gurgaon manufacturing facility, welding line, and dispatch bay.</p>
+          <div style="max-width:44rem;margin-bottom:2rem;">
+            <p class="kicker">Client Reviews</p>
+            <h2 id="testimonials-heading" class="section-title">Customer Feedback &amp; Site Testimonials</h2>
+            <p class="section-lead">Feedback from construction contractors, scaffolding rental buyers, and builders sourcing formwork and staging equipment across India.</p>
           </div>
           <div class="grid-3">
-            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/shuttering-plates.jpg" alt="Shuttering Plates" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Shuttering Plates</figcaption></figure>
-            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/column-shuttering-farma.jpg" alt="Column Shuttering (Column Farma)" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Column Shuttering (Column Farma)</figcaption></figure>
-            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/adjustable-steel-prop.jpg" alt="Adjustable Steel Prop" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Adjustable Steel Prop</figcaption></figure>
-            <figure class="card" style="margin:0;"><div class="card-media card-media-product"><img src="./assets/images/scaffolding-accessories.jpg" alt="Scaffolding Accessories" loading="lazy" /></div><figcaption style="padding:1rem;font-size:0.875rem;font-weight:600;color:#0b1f3a;">Scaffolding Accessories</figcaption></figure>
-            ${facilityCard('./assets/images/facility_welding_line_1796295271615.jpg', 'Fabrication & Welding Line', '', false)}
-            ${facilityCard('./assets/images/facility_dispatch_yard_1796295272317.jpg', 'Quality Check & Dispatch Bay', '', false)}
+            ${testimonialSlots.map((t) => `<article class="card" style="padding:1.5rem;background:#f8fafc;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <p style="font-size:0.75rem;font-weight:600;color:#c84409;">${t.clientType}</p>
+                <span style="display:inline-flex;align-items:center;gap:2px;color:#c84409;" aria-label="5 out of 5 rating">
+                  ${'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'.repeat(5)}
+                </span>
+              </div>
+              <p style="margin-top:0.875rem;font-size:0.9375rem;color:#334155;line-height:1.6;flex:1;">&ldquo;${t.quote}&rdquo;</p>
+              <div style="margin-top:1.25rem;padding-top:0.875rem;border-top:1px solid #e2e8f0;">
+                <p style="font-size:0.875rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
+                <p style="margin-top:0.125rem;font-size:0.75rem;color:#64748b;">${t.reviewerRole}</p>
+                <p style="margin-top:0.25rem;font-size:0.75rem;font-weight:600;color:#475569;">Supplied: ${t.productSupplied}</p>
+              </div>
+            </article>`).join('\n            ')}
           </div>
         </div>
       </section>
 
-      <section class="section bg-white border-b">
-        <div class="container">
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:2.5rem;" class="grid-split-12">
-            <div class="col-span-8">
-              <p class="kicker">Bespoke Fabrication</p>
-              <h2 class="section-title text-balance">Custom Manufacturing for Project-Specific Dimensions</h2>
-              <p class="section-lead">Need non-standard shuttering plate sizes, tailored Cuplock bay lengths, specific U-jack saddle widths, or cut-to-length MS channels? Share your project drawings or requirements with our team. ${company.minOrderPolicy}</p>
-            </div>
-            <div class="col-span-4" style="display:flex;flex-direction:column;gap:0.75rem;justify-content:center;">
-              <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to discuss a custom manufacturing requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Us</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      ${catalogueSectionHtml('./', false)}
-
-      <section class="section bg-white">
+      <!-- Blog Section -->
+      <section class="section bg-light" aria-labelledby="home-blog-heading">
         <div class="container">
           <div class="section-header-row">
             <div>
               <p class="kicker">Knowledge Centre</p>
-              <h2 class="section-title">Latest Guides &amp; Industry Articles</h2>
+              <h2 id="home-blog-heading" class="section-title">Latest Guides &amp; Technical Articles</h2>
             </div>
-            <a href="./blog.html" class="text-link">View All Articles &rarr;</a>
+            <a href="./blog.html" class="text-link">View All ${blogArticles.length} Articles &rarr;</a>
           </div>
           <div class="grid-3">
             ${latestArticles.map((a) => `<article class="card card-interactive">
-              <a href="./blog/${a.slug}.html" class="card-media card-media-16x10"><img src="./${a.image}" alt="${a.imageAlt}" loading="lazy" /></a>
+              <a href="./blog/${a.slug}.html" class="card-media card-media-16x10">${pictureHtml('./', a.image, a.imageAlt)}</a>
               <div class="card-body">
                 <div class="card-meta-inline"><span>${a.category}</span><span>&middot;</span><span>${a.publishedDate}</span><span>&middot;</span><span>${a.readTime}</span></div>
                 <h3 class="card-title"><a href="./blog/${a.slug}.html">${a.title}</a></h3>
@@ -1044,49 +529,73 @@ fs.writeFileSync('index.html', pageShell({
   prefix: './',
   activeNav: 'home',
   canonicalPath: 'index.html',
-  title: `${company.name} | Shuttering &amp; Scaffolding Manufacturer in India`,
-  description: `${company.name} manufactures and supplies MS shuttering plates, cuplock scaffolding, prop jacks, and formwork components across India from Gurgaon, Haryana.`,
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: company.name,
-    url: `${company.siteUrl}/index.html`,
-    foundingDate: '2026',
-    description: company.businessType,
-    telephone: company.phoneDisplay,
-    email: company.email,
-    address: { '@type': 'PostalAddress', addressLocality: 'Gurgaon', addressRegion: 'Haryana', addressCountry: 'IN' },
-    areaServed: 'IN',
-  },
+  title: `${company.name} | Scaffolding &amp; Shuttering Manufacturer in India (Gurgaon)`,
+  description: `Leading manufacturer of Cuplock scaffolding standards & ledgers, adjustable prop jacks, U jacks, base jacks, C channels, challi, and shuttering plates in Gurgaon, Haryana. Call or WhatsApp ${company.phoneDisplay}.`,
+  jsonLd: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: company.name,
+      url: `${company.siteUrl}/index.html`,
+      telephone: company.phoneE164,
+      email: company.email,
+      description: company.businessType,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Gurgaon',
+        addressRegion: 'Haryana',
+        addressCountry: 'IN',
+      },
+      areaServed: 'IN',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: company.name,
+      url: `${company.siteUrl}/index.html`,
+      image: `${company.siteUrl}/assets/images/hero_scaffolding_structure_1796264699377.jpg`,
+      telephone: company.phoneE164,
+      email: company.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Gurgaon',
+        addressRegion: 'Haryana',
+        addressCountry: 'IN',
+      },
+      areaServed: 'India',
+    },
+  ],
   content: homeContent,
 }));
 
+// =========================================================================
 // 2. ABOUT US PAGE (about-us.html)
+// =========================================================================
 const aboutContent = `
       <section class="page-banner">
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">About Us</li></ol></nav>
-          <h1>Manufacturing Dependable Shuttering &amp; Scaffolding for Modern India</h1>
-          <p class="page-banner-lead">Established in ${company.establishedYear} in ${company.locationShort}, ${company.name} combines own-facility fabrication with direct All-India supply.</p>
+          <h1>About ${company.name}</h1>
+          <p class="page-banner-lead">Manufacturer and bulk supplier of steel scaffolding and concrete shuttering systems based in Gurgaon, Haryana, serving construction buyers across India.</p>
         </div>
       </section>
 
       <section class="section bg-white border-b">
         <div class="container grid-split-12" style="align-items:start;">
-          <div class="col-span-6" style="display:flex;flex-direction:column;gap:1.25rem;">
-            <p class="kicker">Company Introduction &amp; Story</p>
-            <h2 class="section-title">${company.positioning}</h2>
-            <p style="color:#475569;">Founded in ${company.establishedYear} and headquartered in Gurgaon, Haryana, ${company.name} was established to deliver consistent, jobsite-ready shuttering and scaffolding products directly from our manufacturing floor to building and infrastructure sites across India.</p>
-            <p style="color:#475569;">Construction teams, EPC contractors, rental yards, and hardware distributors require equipment that arrives on schedule, fits cleanly on site, and holds up through repeated concrete casting cycles. Our operations are structured around clear communication, flexible order sizes, and reliable fabrication standards.</p>
+          <div class="col-span-6" style="display:flex;flex-direction:column;gap:1.125rem;">
+            <p class="kicker">Company Profile</p>
+            <h2 class="section-title text-balance">${company.positioning}</h2>
+            <p style="color:#475569;">Headquartered in ${company.locationShort}, <strong style="color:#0f172a;">${company.name}</strong> manufactures and supplies steel scaffolding and formwork equipment built for builders, civil contractors, infrastructure EPC firms, scaffolding rental yards, and building material dealers nationwide.</p>
+            <p style="color:#475569;">Our product line spans MS Cuplock Standard Verticals, Cuplock Horizontal Ledgers, Adjustable Steel Props, Scaffolding U Jacks, Scaffolding Base Jacks, Shuttering C Channels, Walkway Planks (Challi), Shuttering Plates, Column Shuttering (Column Farma), and Scaffolding Accessories.</p>
             <div class="grid-2" style="padding-top:1rem;border-top:1px solid #e2e8f0;">
-              <div><p class="kicker" style="margin-bottom:0.25rem;">Established</p><p class="tabular-nums" style="font-size:1.125rem;font-weight:700;color:#0b1f3a;">2026</p></div>
-              <div><p class="kicker" style="margin-bottom:0.25rem;">Headquarters</p><p style="font-size:1.125rem;font-weight:700;color:#0b1f3a;">Gurgaon, Haryana</p></div>
-              <div><p class="kicker" style="margin-bottom:0.25rem;">Market Reach</p><p style="font-size:1.125rem;font-weight:700;color:#0b1f3a;">All India</p></div>
-              <div><p class="kicker" style="margin-bottom:0.25rem;">Custom Orders</p><p style="font-size:1.125rem;font-weight:700;color:#0b1f3a;">Available</p></div>
+              <div><p class="kicker" style="margin-bottom:0.2rem;">Location</p><p style="font-weight:700;color:#0b1f3a;">Gurgaon, Haryana</p></div>
+              <div><p class="kicker" style="margin-bottom:0.2rem;">Supply Market</p><p style="font-weight:700;color:#0b1f3a;">All India</p></div>
+              <div><p class="kicker" style="margin-bottom:0.2rem;">Phone / WhatsApp</p><a href="${company.phoneHref}" class="tabular-nums text-link">${company.phoneDisplay}</a></div>
+              <div><p class="kicker" style="margin-bottom:0.2rem;">Email</p><a href="${company.emailHref}" class="text-link" style="font-size:0.8125rem;word-break:break-all;">${company.email}</a></div>
             </div>
           </div>
           <div class="col-span-6">
-            ${facilityCard('./assets/images/facility_manufacturing_bay_1796295271909.jpg', 'Gurgaon Manufacturing Facility', 'In-house steel fabrication floor for shuttering plates and scaffolding systems')}
+            ${manufacturingSlotHtml(manufacturingSlots[0], './')}
           </div>
         </div>
       </section>
@@ -1094,77 +603,126 @@ const aboutContent = `
       <section class="section bg-light border-b">
         <div class="container grid-2">
           <div class="card" style="padding:2rem;">
-            <p class="kicker">Our Vision</p>
-            <h2 style="font-size:1.5rem;font-weight:700;">Trusted Nationwide Partner for Structural Formwork</h2>
-            <p style="margin-top:0.75rem;color:#475569;">To stand as a benchmark Indian manufacturer of shuttering and scaffolding equipment, recognized by builders, EPC contractors, and distributors for dependable fabrication, honest business practices, and responsive service across every state.</p>
+            <p class="kicker">Quality &amp; Consistency</p>
+            <h2 style="font-size:1.375rem;font-weight:700;">Built for Repeated Site Deployment</h2>
+            <p style="margin-top:0.75rem;color:#475569;">Every shuttering plate, Cuplock vertical, horizontal ledger, prop jack, and accessory batch is checked visually and dimensionally before dispatch so field teams experience clean interchangeability on site.</p>
           </div>
           <div class="card" style="padding:2rem;">
-            <p class="kicker">Our Mission</p>
-            <h2 style="font-size:1.5rem;font-weight:700;">Consistent Manufacturing, Practical Order Terms</h2>
-            <p style="margin-top:0.75rem;color:#475569;">To manufacture accurate, site-ready shuttering plates, Cuplock scaffolding, prop jacks, and steel accessories at our Gurgaon facility while accommodating both custom engineering requirements and flexible order volumes without arbitrary minimum barriers.</p>
+            <p class="kicker">Direct B2B Support</p>
+            <h2 style="font-size:1.375rem;font-weight:700;">Flexible Orders &amp; Custom Fabrication</h2>
+            <p style="margin-top:0.75rem;color:#475569;">${company.minOrderPolicy} Contractors, rental companies, and dealers can connect directly via phone, WhatsApp, or email for tailored sizing and bulk dispatch across India.</p>
           </div>
         </div>
       </section>
 
-      <section class="section bg-white border-b">
-        <div class="container">
-          <div style="margin-bottom:2.5rem;">
-            <p class="kicker">Operations &amp; Standards</p>
-            <h2 class="section-title">Manufacturing Focus &amp; Quality Commitment</h2>
-          </div>
-          <div class="grid-3">
-            <div class="card" style="padding:1.5rem;"><h3 style="font-size:1.125rem;font-weight:700;">Own Manufacturing Facility</h3><p style="margin-top:0.625rem;font-size:0.875rem;color:#475569;">Operating our own manufacturing setup in Gurgaon gives us direct oversight over raw material preparation, welding alignment, thread forming, and protective finishing.</p></div>
-            <div class="card" style="padding:1.5rem;"><h3 style="font-size:1.125rem;font-weight:700;">Commitment to Product Quality</h3><p style="margin-top:0.625rem;font-size:0.875rem;color:#475569;">Every batch undergoes visual and dimensional checks before dispatch so standards, ledgers, jacks, and shuttering plates assemble cleanly on site without fitment delays.</p></div>
-            <div class="card" style="padding:1.5rem;"><h3 style="font-size:1.125rem;font-weight:700;">Custom Manufacturing Capability</h3><p style="margin-top:0.625rem;font-size:0.875rem;color:#475569;">When projects call for non-standard shuttering plate dimensions, special ledger bay lengths, or tailored jack saddles, we fabricate to confirmed customer specifications.</p></div>
-            <div class="card" style="padding:1.5rem;"><h3 style="font-size:1.125rem;font-weight:700;">Customer-Oriented Approach</h3><p style="margin-top:0.625rem;font-size:0.875rem;color:#475569;">We maintain no rigid minimum order requirement, subject to product and order confirmation—allowing contractors and dealers to order precisely what their project schedule demands.</p></div>
-            <div class="card" style="padding:1.5rem;"><h3 style="font-size:1.125rem;font-weight:700;">All-India Market Focus</h3><p style="margin-top:0.625rem;font-size:0.875rem;color:#475569;">From Haryana and the NCR region to major infrastructure corridors across India, we support direct project supply, bulk wholesale orders, and trade partnerships.</p></div>
-            <div class="card" style="padding:1.5rem;background:#f8fafc;"><h3 style="font-size:1.125rem;font-weight:700;">Direct Team Access</h3><p style="margin-top:0.625rem;font-size:0.875rem;color:#475569;">Speak directly with our Gurgaon sales desk regarding specifications, pricing, and dispatch timelines.</p><div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;"><a href="${company.phoneHref}" class="text-link tabular-nums">${company.phoneDisplay}</a><a href="${company.emailHref}" class="text-link" style="font-size:0.8125rem;">${company.email}</a></div></div>
-          </div>
-          <div class="grid-2" style="margin-top:2.5rem;">
-            ${facilityCard('./assets/images/facility_welding_line_1796295271615.jpg', 'Fabrication & Welding Line', 'Fixture-guided welding, forming & finishing workflow for consistent site fitment')}
-            ${facilityCard('./assets/images/facility_dispatch_yard_1796295272317.jpg', 'Quality Check & Dispatch Bay', 'Finished goods inspection and bundled All-India dispatch readiness')}
-          </div>
-        </div>
-      </section>
-
-      ${catalogueSectionHtml('./', true)}
-
-      <section class="section-sm bg-light">
-        <div class="container section-header-row" style="margin-bottom:0;align-items:center;">
-          <div>
-            <h2 style="font-size:1.5rem;font-weight:700;">Ready to Discuss Your Project or Dealership Enquiry?</h2>
-            <p style="margin-top:0.25rem;font-size:0.875rem;color:#475569;">${company.minOrderPolicy}</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-            <a href="${company.phoneHref}" class="btn btn-primary tabular-nums">Call ${company.phoneDisplay}</a>
-            <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to discuss a project or dealership requirement.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Us</a>
-          </div>
-        </div>
-      </section>`;
+      ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('about-us.html', pageShell({
   prefix: './',
   activeNav: 'about',
   canonicalPath: 'about-us.html',
   title: `About Us | ${company.name} — Gurgaon, Haryana`,
-  description: `Learn about ${company.name}, established in 2026 in Gurgaon, Haryana, manufacturing reliable shuttering and scaffolding products for India's construction sector.`,
+  description: `Learn about ${company.name}, manufacturer and pan-India supplier of Cuplock scaffolding, adjustable prop jacks, shuttering plates, C channels, and formwork hardware in Gurgaon.`,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+      { '@type': 'ListItem', position: 2, name: 'About Us', item: `${company.siteUrl}/about-us.html` },
+    ],
+  },
   content: aboutContent,
 }));
 
-// 3. PRODUCTS PAGE (products.html)
+// =========================================================================
+// 3. MANUFACTURING PAGE (manufacturing.html)
+// =========================================================================
+const manufacturingWa = buildWhatsAppUrl();
+const manufacturingContent = `
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Manufacturing</li></ol></nav>
+          <h1>Manufacturing Strength You Can Trust</h1>
+          <p class="page-banner-lead">In-house fabrication workflow in Gurgaon, Haryana covering cutting, forming, fixture welding, thread rolling, and pan-India bulk dispatch.</p>
+        </div>
+      </section>
+
+      <section class="section bg-white border-b">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="kicker">Production &amp; Quality Workflow</p>
+              <h2 class="section-title">Factory &amp; Production Stage Gallery</h2>
+              <p class="section-lead">Representative visuals illustrating Gurgaon plant operations, fabrication welding, dimensional inspection, finished stock, and dispatch loading across India.</p>
+            </div>
+            <a href="${manufacturingWa}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">WhatsApp for Custom Manufacturing</a>
+          </div>
+          <div class="grid-3">
+            ${manufacturingSlots.map((slot) => manufacturingSlotHtml(slot, './')).join('\n            ')}
+          </div>
+        </div>
+      </section>
+
+      <section class="section bg-light border-b">
+        <div class="container">
+          <div style="max-width:44rem;margin-bottom:2rem;">
+            <p class="kicker">Production Controls</p>
+            <h2 class="section-title">Core Fabrication Capabilities</h2>
+          </div>
+          <div class="grid-3">
+            <div class="card" style="padding:1.5rem;">
+              <h3 style="font-size:1.0625rem;font-weight:700;">Sheet Shearing &amp; Plate Framing</h3>
+              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">Accurate mild steel sheet cutting, perimeter angle framing, and stiffener rib welding for Shuttering Plates and Column Farma boxes.</p>
+            </div>
+            <div class="card" style="padding:1.5rem;">
+              <h3 style="font-size:1.0625rem;font-weight:700;">Cuplock Assembly &amp; Forged Blades</h3>
+              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">Jig-aligned cup positioning along MS standards and clean forged blade welding on horizontal ledgers for fast, square bay locking.</p>
+            </div>
+            <div class="card" style="padding:1.5rem;">
+              <h3 style="font-size:1.0625rem;font-weight:700;">Thread Rolling &amp; Finishing</h3>
+              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">Clean thread engagement on Adjustable Steel Props, Base Jacks, and U Jacks, plus industrial primer, paint, or galvanized surface options.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      ${directContactCtaSection('./')}`;
+
+fs.writeFileSync('manufacturing.html', pageShell({
+  prefix: './',
+  activeNav: 'manufacturing',
+  canonicalPath: 'manufacturing.html',
+  title: `Manufacturing Facility | ${company.name} — Gurgaon, Haryana`,
+  description: `Explore the Gurgaon manufacturing capabilities of ${company.name} for Cuplock scaffolding, adjustable prop jacks, shuttering plates, and custom steel formwork.`,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+      { '@type': 'ListItem', position: 2, name: 'Manufacturing', item: `${company.siteUrl}/manufacturing.html` },
+    ],
+  },
+  content: manufacturingContent,
+}));
+
+// =========================================================================
+// 4. PRODUCTS INDEX PAGE (products.html)
+// =========================================================================
 const productCategories = ['All', 'Shuttering', 'Cuplock', 'Props & Jacks', 'Access', 'Accessories'];
+const productsWa = buildWhatsAppUrl();
 const productsContent = `
       <section class="page-banner">
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Products</li></ol></nav>
           <div class="section-header-row" style="margin-bottom:0;">
             <div>
-              <h1>Shuttering &amp; Scaffolding Product Catalogue</h1>
-              <p class="page-banner-lead">Manufactured and supplied across India from our Gurgaon facility. Custom dimensions available upon order confirmation.</p>
+              <h1>Scaffolding &amp; Shuttering Product Range</h1>
+              <p class="page-banner-lead">Direct manufacturer supply from Gurgaon, Haryana across India. Select any product for specifications or contact us directly via WhatsApp, call, or email.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-              <a href="${company.phoneHref}" class="btn btn-white btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to enquire about your products.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg">WhatsApp Us</a>
+              <a href="${productsWa}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">WhatsApp Now</a>
+              <a href="${company.phoneHref}" class="btn btn-white btn-lg tabular-nums">Call Now</a>
+              <a href="./${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-outline-dark btn-lg">Download Catalogue</a>
             </div>
           </div>
         </div>
@@ -1182,9 +740,9 @@ const productsContent = `
         </div>
       </section>
 
-      <section class="section bg-white">
+      <section class="section bg-white border-b">
         <div class="container">
-          <div style="margin-bottom:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;font-size:0.75rem;color:#64748b;">
+          <div style="margin-bottom:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;font-size:0.8125rem;color:#475569;">
             <span id="product-count" class="tabular-nums">Showing ${products.length} of ${products.length} products</span>
             <span>${company.minOrderPolicy}</span>
           </div>
@@ -1198,93 +756,130 @@ const productsContent = `
         </div>
       </section>
 
-      ${catalogueSectionHtml('./', false)}`;
+      ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('products.html', pageShell({
   prefix: './',
   activeNav: 'products',
   canonicalPath: 'products.html',
-  title: `Products | Shuttering &amp; Scaffolding Catalogue — ${company.name}`,
-  description: 'Explore Shuttering Plates, Shuttering Channel, Column Shuttering (Column Farma), MS Cuplock Standard Vertical, Cuplock Horizontal Ledger, Adjustable Steel Prop, Scaffolding Base Jack, Scaffolding U Jack, Walkway Plank (Chali), and Scaffolding Accessories.',
+  title: `Products | Scaffolding &amp; Shuttering Manufacturer India — ${company.name}`,
+  description: `Browse ${company.name} products: MS Cuplock Standards, Cuplock Ledgers, Adjustable Prop Jacks, U Jacks, Base Jacks, C Channels, Challi, Shuttering Plates, Column Farma & Accessories.`,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${company.siteUrl}/products.html` },
+    ],
+  },
   content: productsContent,
 }));
 
-// 4. INDIVIDUAL PRODUCT DETAIL PAGES (/products/*.html)
+// =========================================================================
+// 5. INDIVIDUAL PRODUCT PAGES (/products/*.html — Product-Specific WhatsApp + Call + Email)
+// =========================================================================
 products.forEach((p) => {
   const relatedList = p.related.map((slug) => products.find((item) => item.slug === slug)).filter(Boolean);
-  const waProd = `${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like specifications and a quotation for ${p.name}.`)}`;
-
-  const mediaBlock = p.image
-    ? `<div id="media-studio-panel" style="border:1px solid #e2e8f0;background:#ffffff;padding:1.25rem;overflow:hidden;aspect-ratio:4/3;"><img src="../${p.image}" alt="${p.imageAlt}" style="width:100%;height:100%;object-fit:contain;" /></div>
-       <div id="media-schematic-panel" style="display:none;border:1px solid #e2e8f0;overflow:hidden;aspect-ratio:4/3;">${schematicSvg(p.schematic, p.name)}</div>
-       <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
-         <button type="button" id="view-studio-btn" class="btn btn-primary btn-sm">Studio View</button>
-         <button type="button" id="view-schematic-btn" class="btn btn-outline btn-sm">Engineering Elevation</button>
-       </div>`
-    : `<div style="border:1px solid #e2e8f0;overflow:hidden;aspect-ratio:4/3;">${schematicSvg(p.schematic, p.name)}</div>`;
+  const waProd = buildWhatsAppUrl(p.name);
 
   const detailContent = `
-      <div class="bg-light border-b" style="padding:1rem 0;">
+      <div class="bg-light border-b" style="padding:0.875rem 0;">
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-light" style="margin-bottom:0;" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../products.html">Products</a></li><li class="crumb-sep">/</li><li class="crumb-current">${p.name}</li></ol></nav>
         </div>
       </div>
 
+      <!-- Product Overview & Direct Contact Actions -->
       <section class="section bg-white border-b">
         <div class="container grid-split-12" style="align-items:start;">
-          <div class="col-span-6">${mediaBlock}</div>
           <div class="col-span-6">
-            <p class="kicker">${p.category}</p>
-            <h1 style="font-size:clamp(1.875rem,3vw,2.5rem);font-weight:700;">${p.name}</h1>
-            <p style="margin-top:1rem;font-size:1rem;color:#334155;">${p.overview}</p>
-            <p style="margin-top:0.875rem;font-size:0.875rem;color:#475569;">${p.details}</p>
-            <div style="margin-top:1.5rem;padding:1rem;background:#f8fafc;border:1px solid #e2e8f0;font-size:0.75rem;color:#334155;display:flex;flex-direction:column;gap:0.375rem;">
-              <p><strong style="color:#0b1f3a;">Manufacturing:</strong> Own facility in ${company.locationShort}</p>
-              <p><strong style="color:#0b1f3a;">Custom Sizing:</strong> Available based on project specifications</p>
-              <p><strong style="color:#0b1f3a;">Order Policy:</strong> ${company.minOrderPolicy}</p>
+            <div id="media-studio-panel" style="border:1px solid #e2e8f0;background:#ffffff;padding:1.25rem;overflow:hidden;aspect-ratio:4/3;">
+              ${pictureHtml('../', p.image, p.imageAlt, { style: 'width:100%;height:100%;object-fit:contain;', eager: true })}
             </div>
-            <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
-              <a href="${waProd}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">WhatsApp Us</a>
-              <a href="${company.phoneHref}" class="btn btn-outline btn-lg tabular-nums">Call ${company.phoneDisplay}</a>
+            <div id="media-schematic-panel" style="display:none;border:1px solid #e2e8f0;overflow:hidden;aspect-ratio:4/3;">
+              ${schematicSvg(p.schematic, p.name)}
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+              <button type="button" id="view-studio-btn" class="btn btn-primary btn-sm">Product Photograph</button>
+              <button type="button" id="view-schematic-btn" class="btn btn-outline btn-sm">Engineering Elevation</button>
+            </div>
+          </div>
+          <div class="col-span-6">
+            <p class="kicker">${p.category} &middot; ${company.locationShort}</p>
+            <h1 style="font-size:clamp(1.75rem,3vw,2.375rem);font-weight:700;">${p.name}</h1>
+            <p style="margin-top:1rem;font-size:1.0625rem;color:#0f172a;">${p.overview}</p>
+            <p style="margin-top:0.875rem;font-size:0.9375rem;color:#475569;">${p.details}</p>
+            <div style="margin-top:1.5rem;padding:1rem 1.25rem;background:#f8fafc;border:1px solid #e2e8f0;font-size:0.8125rem;color:#334155;display:flex;flex-direction:column;gap:0.375rem;">
+              <p><strong style="color:#0b1f3a;">Manufacturer:</strong> ${company.name} (${company.locationShort})</p>
+              <p><strong style="color:#0b1f3a;">Supply Coverage:</strong> Bulk &amp; Project Orders Across India</p>
+              <p><strong style="color:#0b1f3a;">Direct Support:</strong> <a href="${company.phoneHref}" class="tabular-nums" style="text-decoration:underline;">${company.phoneDisplay}</a> &middot; <a href="${company.emailHref}" style="text-decoration:underline;">${company.email}</a></p>
+            </div>
+            <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a href="${waProd}" target="_blank" rel="noopener noreferrer" data-product="${p.name}" class="btn btn-accent btn-lg">WhatsApp for ${p.shortName}</a>
+              <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums">Call Now: ${company.phoneDisplay}</a>
+              <a href="${company.emailHref}" class="btn btn-outline btn-lg">Email Us</a>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Technical Specifications, Sizes, Material, Finish & Manufacturing -->
       <section class="section bg-light border-b">
-        <div class="container grid-split-12">
-          <div class="col-span-7 card" style="padding:2rem;">
-            <h2 style="font-size:1.25rem;font-weight:700;">Available Specifications</h2>
-            <p style="margin-top:0.375rem;margin-bottom:1.25rem;font-size:0.75rem;color:#64748b;">Exact dimensions, material grades, and tolerances are shared upon project enquiry or custom order review.</p>
-            <div style="overflow-x:auto;">
-              <table class="spec-table">
-                <thead><tr><th>Parameter</th><th>Availability / Note</th></tr></thead>
-                <tbody>
-                  ${p.specs.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('\n                  ')}
-                </tbody>
-              </table>
+        <div class="container grid-split-12" style="align-items:start;">
+          <div class="col-span-7" style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="card" style="padding:1.75rem;">
+              <h2 style="font-size:1.25rem;font-weight:700;">Technical Specifications</h2>
+              <p style="margin-top:0.25rem;margin-bottom:1.25rem;font-size:0.75rem;color:#64748b;">Standard and custom specifications available on direct WhatsApp, phone, or email enquiry.</p>
+              <div style="overflow-x:auto;">
+                <table class="spec-table">
+                  <thead><tr><th>Parameter</th><th>Specification / Availability</th></tr></thead>
+                  <tbody>
+                    ${p.specs.map(([k, v]) => `<tr><td>${k}</td><td class="tabular-nums">${v}</td></tr>`).join('\n                    ')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" style="padding:1.75rem;">
+              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Sizes, Material &amp; Surface Finish</h2>
+              <div style="display:flex;flex-direction:column;gap:1rem;font-size:0.875rem;color:#475569;">
+                <div><h3 style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;">Available Sizes &amp; Dimensions</h3><p style="margin-top:0.25rem;">${p.sizesSummary}</p></div>
+                <div><h3 style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;">Material Specifications</h3><p style="margin-top:0.25rem;">${p.materialSpec}</p></div>
+                <div><h3 style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;">Surface Finish Options</h3><p style="margin-top:0.25rem;">${p.surfaceFinish}</p></div>
+              </div>
             </div>
           </div>
+
           <div class="col-span-5" style="display:flex;flex-direction:column;gap:1.5rem;">
             <div class="card" style="padding:1.5rem;">
-              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Applications</h2>
+              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Site Applications</h2>
               <ul class="check-list">
                 ${p.apps.map((a) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>${a}</span></li>`).join('\n                ')}
               </ul>
             </div>
+
             <div class="card" style="padding:1.5rem;">
-              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Key Features</h2>
+              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Key Product Features</h2>
               <ul class="check-list">
                 ${p.features.map((f) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>${f}</span></li>`).join('\n                ')}
               </ul>
+            </div>
+
+            <div class="card" style="padding:1.5rem;background:#ffffff;">
+              <h2 style="font-size:1.125rem;font-weight:700;">Manufacturing Information</h2>
+              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">Manufactured and batch-inspected by ${company.name} in ${company.locationShort} for contractors, EPC firms, and rental yards across India. <a href="../manufacturing.html" class="text-link">See our production process &rarr;</a></p>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Direct Order & Quotation CTA (No Enquiry Form) -->
+      ${directContactCtaSection('../', p.name)}
+
+      <!-- Frequently Asked Questions -->
       <section class="section bg-white border-b">
         <div class="container" style="max-width:56rem;">
-          <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;">Frequently Asked Questions — ${p.name}</h2>
+          <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;">Frequently Asked Questions &mdash; ${p.name}</h2>
           <div class="faq-list">
             ${p.faqs.map(([q, a], idx) => `<div class="faq-item${idx === 0 ? ' open' : ''}">
               <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="${idx === 0}">
@@ -1297,29 +892,21 @@ products.forEach((p) => {
         </div>
       </section>
 
+      <!-- Related Products -->
       <section class="section bg-light">
         <div class="container">
           <div class="section-header-row" style="margin-bottom:2rem;">
-            <h2 style="font-size:1.5rem;font-weight:700;">Related Products</h2>
-            <a href="../products.html" class="text-link">View All Products</a>
+            <h2 style="font-size:1.5rem;font-weight:700;">Related Scaffolding &amp; Shuttering Products</h2>
+            <a href="../products.html" class="text-link">View All Products &rarr;</a>
           </div>
           <div class="grid-3">
             ${relatedList.map((rel) => productCardHtml(rel, '../')).join('\n            ')}
           </div>
         </div>
-      </section>
+      </section>`;
 
-      ${catalogueSectionHtml('../', true)}`;
-
-  fs.writeFileSync(`products/${p.slug}.html`, pageShell({
-    prefix: '../',
-    activeNav: 'products',
-    canonicalPath: `products/${p.slug}.html`,
-    ogImage: p.image,
-    title: `${p.name} | ${company.name} Manufacturer India`,
-    description: p.short,
-    ogType: 'product',
-    jsonLd: {
+  const productSchemas = [
+    {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: p.name,
@@ -1330,18 +917,50 @@ products.forEach((p) => {
       brand: { '@type': 'Brand', name: company.name },
       manufacturer: { '@type': 'Organization', name: company.name },
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: `${company.siteUrl}/products.html` },
+        { '@type': 'ListItem', position: 3, name: p.name, item: `${company.siteUrl}/products/${p.slug}.html` },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: p.faqs.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ];
+
+  fs.writeFileSync(`products/${p.slug}.html`, pageShell({
+    prefix: '../',
+    activeNav: 'products',
+    canonicalPath: `products/${p.slug}.html`,
+    ogImage: p.image,
+    title: p.seoTitle,
+    description: p.seoDescription,
+    ogType: 'product',
+    jsonLd: productSchemas,
+    productContextName: p.name,
     content: detailContent,
   }));
 });
 
-// 5. BLOG INDEX PAGE (blog.html)
+// =========================================================================
+// 6. BLOG INDEX PAGE (blog.html) & INDIVIDUAL BLOG ARTICLES (/blog/*.html)
+// =========================================================================
 const blogCategories = ['All', ...Array.from(new Set(blogArticles.map((a) => a.category)))];
 const blogContent = `
       <section class="page-banner">
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Blog</li></ol></nav>
-          <h1>Shuttering &amp; Scaffolding Knowledge Centre</h1>
-          <p class="page-banner-lead">Practical guides on formwork selection, Cuplock scaffolding assembly, prop jack applications, and procurement planning for Indian construction projects.</p>
+          <h1>Scaffolding &amp; Formwork Knowledge Centre</h1>
+          <p class="page-banner-lead">Technical articles on Cuplock scaffolding, adjustable prop jack sizing, shuttering plates, site inspection, and bulk buying across India.</p>
         </div>
       </section>
 
@@ -1351,10 +970,10 @@ const blogContent = `
         </div>
       </section>
 
-      <section class="section bg-white">
+      <section class="section bg-white border-b">
         <div class="container grid-3">
           ${blogArticles.map((a) => `<article class="card card-interactive" data-blog-card data-category="${a.category}">
-            <a href="./blog/${a.slug}.html" class="card-media card-media-16x10"><img src="./${a.image}" alt="${a.imageAlt}" loading="lazy" /></a>
+            <a href="./blog/${a.slug}.html" class="card-media card-media-16x10">${pictureHtml('./', a.image, a.imageAlt)}</a>
             <div class="card-body">
               <div class="card-meta-inline"><span>${a.category}</span><span>&middot;</span><span>${a.publishedDate}</span><span>&middot;</span><span>${a.readTime}</span></div>
               <h2 class="card-title"><a href="./blog/${a.slug}.html">${a.title}</a></h2>
@@ -1365,21 +984,29 @@ const blogContent = `
         </div>
       </section>
 
-      ${catalogueSectionHtml('./', true)}`;
+      ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('blog.html', pageShell({
   prefix: './',
   activeNav: 'blog',
   canonicalPath: 'blog.html',
-  title: `Blog &amp; Knowledge Centre | ${company.name}`,
-  description: 'Practical construction guides on MS shuttering plates, Cuplock scaffolding, adjustable prop jacks, site maintenance, and procurement across India.',
+  title: `Scaffolding &amp; Shuttering Blog | ${company.name}`,
+  description: 'Technical guides on Cuplock scaffolding, prop jack sizing, shuttering plates, site safety inspection, and construction material procurement in India.',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
+    ],
+  },
   content: blogContent,
 }));
 
-// 6. INDIVIDUAL BLOG ARTICLE PAGES (/blog/*.html)
 blogArticles.forEach((a) => {
   const relProds = a.relatedProducts.map((s) => products.find((p) => p.slug === s)).filter(Boolean);
   const relPosts = a.relatedArticles.map((s) => blogArticles.find((b) => b.slug === s)).filter(Boolean);
+  const articleWa = buildWhatsAppUrl(relProds[0] ? relProds[0].name : '');
 
   const articleContent = `
       <article class="bg-white">
@@ -1388,13 +1015,13 @@ blogArticles.forEach((a) => {
             <nav class="breadcrumbs breadcrumbs-light" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../blog.html">Blog</a></li><li class="crumb-sep">/</li><li class="crumb-current">${a.category}</li></ol></nav>
             <div class="card-meta-inline" style="margin-bottom:0.75rem;"><span>${a.category}</span><span>&middot;</span><time datetime="${a.publishedIso}">${a.publishedDate}</time><span>&middot;</span><span>${a.readTime}</span></div>
             <h1 style="font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;">${a.title}</h1>
-            <p style="margin-top:1rem;font-size:1.125rem;color:#475569;">${a.excerpt}</p>
+            <p style="margin-top:1rem;font-size:1.0625rem;color:#475569;">${a.excerpt}</p>
           </div>
         </header>
 
         <div class="container" style="max-width:56rem;padding-top:2rem;">
           <div style="border:1px solid #e2e8f0;overflow:hidden;aspect-ratio:16/9;">
-            <img src="../${a.image}" alt="${a.imageAlt}" style="width:100%;height:100%;object-fit:cover;" />
+            ${pictureHtml('../', a.image, a.imageAlt, { style: 'width:100%;height:100%;object-fit:cover;', eager: true })}
           </div>
         </div>
 
@@ -1407,24 +1034,28 @@ blogArticles.forEach((a) => {
           </div>
 
           <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-            <h2 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem;">Related Products Mentioned</h2>
+            <h2 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem;">Related Products From ${company.name}</h2>
             <div class="grid-3">
-              ${relProds.map((rp) => `<a href="../products/${rp.slug}.html" class="card card-interactive" style="padding:1rem;background:#f8fafc;">
+              ${relProds.map((rp) => `<div class="card" style="padding:1rem;background:#f8fafc;">
                 <span class="card-meta">${rp.category}</span>
-                <strong style="margin-top:0.25rem;color:#0b1f3a;font-size:0.9375rem;">${rp.name}</strong>
-                <span style="margin-top:0.75rem;font-size:0.75rem;font-weight:600;color:#0b1f3a;">View Product &rarr;</span>
-              </a>`).join('\n              ')}
+                <a href="../products/${rp.slug}.html" style="margin-top:0.25rem;color:#0b1f3a;font-size:0.9375rem;font-weight:700;">${rp.name}</a>
+                <div style="margin-top:0.875rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                  <a href="../products/${rp.slug}.html" class="text-link" style="font-size:0.75rem;">View Details &rarr;</a>
+                  <a href="${buildWhatsAppUrl(rp.name)}" target="_blank" rel="noopener noreferrer" data-product="${rp.name}" class="btn btn-accent btn-sm">WhatsApp</a>
+                </div>
+              </div>`).join('\n              ')}
             </div>
           </div>
 
           <div class="bg-navy" style="margin-top:2.5rem;padding:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
             <div>
-              <h2 style="font-size:1.25rem;font-weight:700;color:#ffffff;">Need Pricing or Custom Sizing for Your Site?</h2>
-              <p style="margin-top:0.25rem;font-size:0.875rem;color:#cbd5e1;">Call or WhatsApp our Gurgaon team for direct manufacturer support across India.</p>
+              <h2 style="font-size:1.25rem;font-weight:700;color:#ffffff;">Need Bulk Pricing or Custom Sizing for Your Site?</h2>
+              <p style="margin-top:0.25rem;font-size:0.875rem;color:#cbd5e1;">Reach our Gurgaon sales team directly on WhatsApp, phone, or email.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a href="${articleWa}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">WhatsApp Now</a>
               <a href="${company.phoneHref}" class="btn btn-white tabular-nums">Call ${company.phoneDisplay}</a>
-              <a href="${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to discuss pricing and sizing for my project.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">WhatsApp Us</a>
+              <a href="${company.emailHref}" class="btn btn-outline-dark">Email Us</a>
             </div>
           </div>
         </div>
@@ -1432,7 +1063,7 @@ blogArticles.forEach((a) => {
 
       <section class="section-sm bg-light border-t">
         <div class="container">
-          <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;">Related Articles</h2>
+          <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;">Related Technical Articles</h2>
           <div class="grid-2">
             ${relPosts.map((rp) => `<a href="../blog/${rp.slug}.html" class="card card-interactive" style="padding:1.5rem;">
               <div class="card-meta-inline">${rp.category} &middot; ${rp.publishedDate}</div>
@@ -1452,87 +1083,107 @@ blogArticles.forEach((a) => {
     title: a.metaTitle,
     description: a.metaDescription,
     ogType: 'article',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: a.title,
-      description: a.metaDescription,
-      url: `${company.siteUrl}/blog/${a.slug}.html`,
-      image: `${company.siteUrl}/${a.image}`,
-      datePublished: a.publishedIso,
-      author: { '@type': 'Organization', name: company.name },
-      publisher: { '@type': 'Organization', name: company.name },
-    },
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: a.title,
+        description: a.metaDescription,
+        url: `${company.siteUrl}/blog/${a.slug}.html`,
+        image: `${company.siteUrl}/${a.image}`,
+        datePublished: a.publishedIso,
+        author: { '@type': 'Organization', name: company.name },
+        publisher: { '@type': 'Organization', name: company.name },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
+          { '@type': 'ListItem', position: 3, name: a.title, item: `${company.siteUrl}/blog/${a.slug}.html` },
+        ],
+      },
+    ],
     content: articleContent,
   }));
 });
 
-// 7. CONTACT US PAGE (contact-us.html)
-const enquiryTopics = [
-  'Product Enquiry',
-  'Bulk Manufacturing Order',
-  'Wholesale Supply',
-  'Dealer / Distributor Enquiry',
-  'Custom Manufacturing',
-  'Project-Based Supply',
-  'Export Enquiry',
+// =========================================================================
+// 7. CONTACT US PAGE (contact-us.html — Direct Call, WhatsApp & Email Only)
+// =========================================================================
+const directWa = buildWhatsAppUrl();
+const contactTopics = [
+  'Bulk Cuplock Scaffolding Order',
+  'Adjustable Prop Jacks & Formwork',
+  'MS Shuttering Plates & C Channels',
+  'Custom Manufacturing Sizing',
+  'Dealer / Rental Fleet Supply',
+  'Pan-India Dispatch Enquiry',
 ];
-const directWa = `${company.whatsappHref}?text=${encodeURIComponent('Hello Elegant Scaffoldings, I would like to connect regarding your shuttering and scaffolding products.')}`;
 
 const contactContent = `
       <section class="page-banner">
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Contact Us</li></ol></nav>
-          <h1>Contact Us</h1>
-          <p class="page-banner-lead">Call or WhatsApp our Gurgaon team directly for product details, bulk manufacturing, wholesale or dealer partnerships, custom fabrication, or project supply across India.</p>
+          <h1>Contact ${company.name}</h1>
+          <p class="page-banner-lead">Reach our Gurgaon, Haryana sales team directly by phone, WhatsApp, or email for product specifications, bulk pricing, and all-India dispatch.</p>
         </div>
       </section>
 
-      <section class="section bg-white">
+      <section class="section bg-white border-b">
         <div class="container grid-split-12" style="align-items:start;">
-          <div class="col-span-6" style="display:flex;flex-direction:column;gap:1.5rem;">
-            <div class="card" style="padding:2rem;background:#f8fafc;">
-              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1.25rem;">Direct Business Contact</h2>
-              <div style="display:flex;flex-direction:column;gap:1.25rem;font-size:0.875rem;">
+          <div class="col-span-5" style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="card" style="padding:1.75rem;background:#f8fafc;">
+              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1.25rem;">Business Contact Information</h2>
+              <div style="display:flex;flex-direction:column;gap:1.125rem;font-size:0.875rem;">
                 <div>
-                  <p class="kicker" style="margin-bottom:0.25rem;">Company</p>
+                  <p class="kicker" style="margin-bottom:0.2rem;">Business Name</p>
                   <p style="font-size:1rem;font-weight:700;color:#0b1f3a;">${company.name}</p>
-                  <p style="font-size:0.75rem;color:#475569;">Established ${company.establishedYear} · ${company.market} Supply</p>
+                  <p style="font-size:0.8125rem;color:#475569;">${company.market} Bulk Supply</p>
                 </div>
                 <div>
-                  <p class="kicker" style="margin-bottom:0.25rem;">Location</p>
-                  <p style="font-weight:600;color:#0f172a;">${company.locationShort}</p>
-                  <p style="margin-top:0.25rem;font-size:0.75rem;color:#64748b;">Own Manufacturing Facility · Gurgaon, Haryana</p>
+                  <p class="kicker" style="margin-bottom:0.2rem;">Location</p>
+                  <p style="font-weight:600;color:#0f172a;">${company.factoryAddress}</p>
                 </div>
                 <div>
-                  <p class="kicker" style="margin-bottom:0.25rem;">Email</p>
+                  <p class="kicker" style="margin-bottom:0.2rem;">Phone &amp; WhatsApp</p>
+                  <a href="${company.phoneHref}" class="tabular-nums" style="font-weight:700;color:#0b1f3a;display:block;">${company.phoneDisplay}</a>
+                  <a href="${directWa}" target="_blank" rel="noopener noreferrer" style="color:#c84409;font-weight:600;display:inline-block;margin-top:0.25rem;">Message on WhatsApp &rarr;</a>
+                </div>
+                <div>
+                  <p class="kicker" style="margin-bottom:0.2rem;">Email</p>
                   <a href="${company.emailHref}" style="font-weight:600;color:#0b1f3a;word-break:break-all;">${company.email}</a>
                 </div>
               </div>
+              <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
+                <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums" style="width:100%;">Call Now: ${company.phoneDisplay}</a>
+                <a href="${directWa}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg" style="width:100%;">WhatsApp Us</a>
+                <a href="${company.emailHref}" class="btn btn-outline btn-lg" style="width:100%;">Email Us</a>
+              </div>
             </div>
 
-            <div class="card" style="padding:1.5rem;font-size:0.875rem;color:#475569;display:flex;flex-direction:column;gap:0.75rem;">
-              <h3 style="font-size:1rem;font-weight:700;">Order &amp; Supply Notes</h3>
-              <p><strong style="color:#0f172a;">Minimum Order:</strong> ${company.minOrderPolicy}</p>
-              <p><strong style="color:#0f172a;">Export Enquiries:</strong> Visitors seeking international shipments may contact us via Call or WhatsApp for feasibility review.</p>
+            <div class="card" style="padding:1.5rem;font-size:0.875rem;color:#475569;">
+              <h3 style="font-size:1rem;font-weight:700;">Catalogue &amp; Order Policy</h3>
+              <p style="margin-top:0.5rem;">${company.minOrderPolicy}</p>
+              <a href="./${company.catalogueFile}" download="${company.catalogueFile}" class="btn btn-outline btn-sm" style="margin-top:1rem;">Download Product Catalogue (PDF)</a>
             </div>
           </div>
 
-          <div class="col-span-6" style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div class="col-span-7">
             <div class="card" style="padding:2rem;">
-              <h2 style="font-size:1.5rem;font-weight:700;">Speak With Our Sales Team</h2>
-              <p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">Connect directly via phone call or WhatsApp for immediate assistance with product specifications, custom dimensions, and All-India dispatch.</p>
+              <p class="kicker">Direct Sales Desk</p>
+              <h2 style="font-size:1.5rem;font-weight:700;">Connect Directly With Our Team</h2>
+              <p style="margin-top:0.5rem;font-size:0.9375rem;color:#475569;">Select your requirement below to start an immediate pre-filled WhatsApp conversation, or call and email our sales desk directly.</p>
 
-              <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
-                <a href="${company.phoneHref}" class="btn btn-primary btn-lg tabular-nums" style="width:100%;">Call ${company.phoneDisplay}</a>
-                <a href="${directWa}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" style="width:100%;">WhatsApp ${company.phoneDisplay}</a>
+              <div class="grid-2" style="margin-top:1.5rem;gap:0.75rem;">
+                ${contactTopics.map((topic) => `<a href="${buildWhatsAppUrl(topic)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="justify-content:space-between;white-space:normal;text-align:left;padding:0.875rem 1rem;"><span>${topic}</span><span aria-hidden="true">&rarr;</span></a>`).join('\n                ')}
               </div>
 
-              <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
-                <p class="kicker" style="margin-bottom:0.75rem;">Quick WhatsApp Topics</p>
-                <div class="grid-2" style="gap:0.625rem;">
-                  ${enquiryTopics.map((topic) => `<a href="${company.whatsappHref}?text=${encodeURIComponent(`Hello Elegant Scaffoldings, I would like to discuss a ${topic}.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="justify-content:flex-start;">${topic} &rarr;</a>`).join('\n                  ')}
-                </div>
+              <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;gap:0.75rem;">
+                <a href="${company.phoneHref}" class="btn btn-primary tabular-nums">Call Now: ${company.phoneDisplay}</a>
+                <a href="${directWa}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Open WhatsApp Chat</a>
+                <a href="${company.emailHref}" class="btn btn-outline">Email Us: ${company.email}</a>
               </div>
             </div>
           </div>
@@ -1544,18 +1195,106 @@ fs.writeFileSync('contact-us.html', pageShell({
   activeNav: 'contact',
   canonicalPath: 'contact-us.html',
   title: `Contact Us | ${company.name} — Gurgaon, Haryana`,
-  description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at +91 7056400331 or email elegantscaffoldings@gmail.com for shuttering and scaffolding supply across India.`,
+  description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at ${company.phoneDisplay} or email ${company.email} for scaffolding and shuttering supply across India.`,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+      { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${company.siteUrl}/contact-us.html` },
+    ],
+  },
   content: contactContent,
 }));
 
-// 8. SITEMAP.XML (Google Search Console compliant absolute HTTPS URLs)
+// =========================================================================
+// 8. PRIVACY POLICY & TERMS AND CONDITIONS PAGES
+// =========================================================================
+const privacyContent = `
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Privacy Policy</li></ol></nav>
+          <h1>Privacy Policy</h1>
+          <p class="page-banner-lead">How ${company.name} handles business contact enquiries made via phone, WhatsApp, and email.</p>
+        </div>
+      </section>
+      <section class="section bg-white">
+        <div class="container prose">
+          <section>
+            <h2>1. Direct Business Enquiries</h2>
+            <p>When you contact ${company.name} directly via phone (<a href="${company.phoneHref}" style="text-decoration:underline;">${company.phoneDisplay}</a>), WhatsApp, or email (<a href="${company.emailHref}" style="text-decoration:underline;">${company.email}</a>), we use your shared contact details strictly to respond with product pricing, availability, and dispatch coordination.</p>
+          </section>
+          <section>
+            <h2>2. Confidentiality of Commercial Details</h2>
+            <p>Your business phone number, project location, and requirement details are never sold or shared with third-party marketers.</p>
+          </section>
+          <section>
+            <h2>3. Analytics &amp; Measurement</h2>
+            <p>This website uses Google Tag Manager to measure visits and direct contact link interactions (such as phone clicks, WhatsApp clicks, email clicks, and catalogue downloads) to improve B2B service.</p>
+          </section>
+        </div>
+      </section>`;
+
+fs.writeFileSync('privacy-policy.html', pageShell({
+  prefix: './',
+  activeNav: '',
+  canonicalPath: 'privacy-policy.html',
+  title: `Privacy Policy | ${company.name}`,
+  description: `Privacy Policy for ${company.name}, Gurgaon, Haryana, India.`,
+  content: privacyContent,
+}));
+
+const termsContent = `
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Terms &amp; Conditions</li></ol></nav>
+          <h1>Terms &amp; Conditions</h1>
+          <p class="page-banner-lead">Standard website usage and commercial quotation terms for ${company.name}.</p>
+        </div>
+      </section>
+      <section class="section bg-white">
+        <div class="container prose">
+          <section>
+            <h2>1. Website Information &amp; Specifications</h2>
+            <p>Product descriptions, photographs, and nominal dimensions shown on ${company.siteUrl} are provided for general B2B reference. Final steel gauges, tolerances, finishes, and technical specifications are confirmed in writing on formal proforma invoices or purchase orders.</p>
+          </section>
+          <section>
+            <h2>2. Quotations, Custom Manufacturing &amp; Dispatch</h2>
+            <p>All B2B pricing quotations depend on raw steel rates, order volume, custom dimensions, and transport destination at the time of confirmation. Custom fabricated orders proceed strictly upon written specification confirmation.</p>
+          </section>
+          <section>
+            <h2>3. Site Safety &amp; Engineering Compliance</h2>
+            <p>Shuttering and scaffolding equipment must be erected, braced, inspected, and loaded strictly under qualified civil/structural engineering supervision on site and in compliance with project safety norms.</p>
+          </section>
+          <section>
+            <h2>4. Commercial Queries</h2>
+            <p>For commercial terms or bulk supply queries, contact ${company.name} at <a href="${company.emailHref}" style="text-decoration:underline;">${company.email}</a> or <a href="${company.phoneHref}" style="text-decoration:underline;">${company.phoneDisplay}</a>.</p>
+          </section>
+        </div>
+      </section>`;
+
+fs.writeFileSync('terms-and-conditions.html', pageShell({
+  prefix: './',
+  activeNav: '',
+  canonicalPath: 'terms-and-conditions.html',
+  title: `Terms &amp; Conditions | ${company.name}`,
+  description: `Commercial quotation and website terms and conditions for ${company.name}, Gurgaon, Haryana, India.`,
+  content: termsContent,
+}));
+
+// =========================================================================
+// 9. SITEMAP.XML (Complete Google Search Console URLs)
+// =========================================================================
 const lastModDate = '2026-12-06';
 const sitemapEntries = [
   { loc: `${company.siteUrl}/index.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/about-us.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/products.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/manufacturing.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/blog.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/contact-us.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/privacy-policy.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/terms-and-conditions.html`, lastmod: lastModDate },
   ...products.map((p) => ({
     loc: `${company.siteUrl}/products/${p.slug}.html`,
     lastmod: lastModDate,
@@ -1566,6 +1305,7 @@ const sitemapEntries = [
   })),
   { loc: `${company.siteUrl}/${company.catalogueFile}`, lastmod: lastModDate },
 ];
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries
@@ -1580,4 +1320,4 @@ ${sitemapEntries
 `;
 fs.writeFileSync('sitemap.xml', sitemapXml);
 
-console.log(`Generated ${sitemapEntries.length} pure static HTML pages and sitemap.xml for ${company.siteUrl}`);
+console.log(`Generated ${sitemapEntries.length - 1} static HTML pages + PDF sitemap entry for ${company.siteUrl}`);
