@@ -23,6 +23,9 @@ export function generateSeoExpansionPages({
   pictureHtml,
   productCardHtml,
   directContactCtaSection,
+  ratingBadgeHtml,
+  productSchemaJsonLd,
+  compactTestimonialsSection,
   pageShell,
 }) {
   fs.mkdirSync('locations', { recursive: true });
@@ -220,6 +223,7 @@ export function generateSeoExpansionPages({
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../locations.html">Supply Locations</a></li><li class="crumb-sep">/</li><li class="crumb-current">${loc.locationName}</li></ol></nav>
           <p class="kicker kicker-light">${loc.primaryKeyword} &middot; ${loc.regionTag}</p>
           <h1>${loc.heroHeadline}</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">${loc.heroLead}</p>
           ${heroActionRow(waUrl, `Scaffolding Supply for ${loc.locationName}`)}
         </div>
@@ -300,16 +304,27 @@ export function generateSeoExpansionPages({
         </div>
       </section>
 
+      ${compactTestimonialsSection(loc.locationName)}
       ${faqHtmlBlock(loc.faqs, `Frequently Asked Questions &mdash; Supply to ${loc.locationName}`)}
       ${directContactCtaSection('../', `Scaffolding Supply for ${loc.locationName}`)}`;
+
+    const locThumb = prodList[0] ? prodList[0].image : 'assets/images/cuplock-vertical.jpg';
 
     fs.writeFileSync(`locations/${loc.slug}.html`, pageShell({
       prefix: '../',
       activeNav: '',
       canonicalPath: `locations/${loc.slug}.html`,
+      ogImage: locThumb,
       title: loc.seoTitle,
       description: loc.seoDescription,
+      ogType: 'product',
       jsonLd: [
+        productSchemaJsonLd({
+          name: `${loc.primaryKeyword} — Scaffolding & Shuttering Supply`,
+          description: loc.seoDescription,
+          url: `${company.siteUrl}/locations/${loc.slug}.html`,
+          image: locThumb,
+        }),
         {
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -364,6 +379,7 @@ export function generateSeoExpansionPages({
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../products.html">Products</a></li><li class="crumb-sep">/</li><li class="crumb-current">${mfg.pageTitleShort}</li></ol></nav>
           <p class="kicker kicker-light">${mfg.primaryKeyword} &middot; Gurgaon Facility</p>
           <h1>${mfg.heroHeadline}</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">${mfg.heroLead}</p>
           ${heroActionRow(waUrl, mfg.pageTitleShort)}
         </div>
@@ -432,6 +448,7 @@ export function generateSeoExpansionPages({
         </div>
       </section>
 
+      ${compactTestimonialsSection(mfg.pageTitleShort)}
       ${faqHtmlBlock(mfg.faqs, `Frequently Asked Questions &mdash; ${mfg.pageTitleShort}`)}
       ${directContactCtaSection('../', mfg.pageTitleShort)}`;
 
@@ -442,17 +459,14 @@ export function generateSeoExpansionPages({
       ogImage: mfg.image,
       title: mfg.seoTitle,
       description: mfg.seoDescription,
+      ogType: 'product',
       jsonLd: [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'Product',
+        productSchemaJsonLd({
           name: mfg.pageTitleShort,
           description: mfg.seoDescription,
-          image: `${company.siteUrl}/${mfg.image}`,
+          image: mfg.image,
           url: `${company.siteUrl}/manufacturers/${mfg.slug}.html`,
-          brand: { '@type': 'Brand', name: company.name },
-          manufacturer: { '@type': 'Organization', name: company.name },
-        },
+        }),
         {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -487,6 +501,7 @@ export function generateSeoExpansionPages({
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../industries.html">Industries</a></li><li class="crumb-sep">/</li><li class="crumb-current">${ind.industryName}</li></ol></nav>
           <p class="kicker kicker-light">${ind.primaryKeyword} &middot; Pan-India</p>
           <h1>${ind.heroHeadline}</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">${ind.heroLead}</p>
           ${heroActionRow(waUrl, `${ind.industryName} Scaffolding Supply`)}
         </div>
@@ -543,16 +558,27 @@ export function generateSeoExpansionPages({
         </div>
       </section>
 
+      ${compactTestimonialsSection(ind.industryName)}
       ${faqHtmlBlock(ind.faqs, `Frequently Asked Questions &mdash; ${ind.industryName}`)}
       ${directContactCtaSection('../', `${ind.industryName} Scaffolding Supply`)}`;
+
+    const indThumb = indProds[0] ? indProds[0].image : 'assets/images/cuplock-vertical.jpg';
 
     fs.writeFileSync(`industries/${ind.slug}.html`, pageShell({
       prefix: '../',
       activeNav: '',
       canonicalPath: `industries/${ind.slug}.html`,
+      ogImage: indThumb,
       title: ind.seoTitle,
       description: ind.seoDescription,
+      ogType: 'product',
       jsonLd: [
+        productSchemaJsonLd({
+          name: `${ind.primaryKeyword} — Scaffolding & Shuttering Equipment`,
+          description: ind.seoDescription,
+          url: `${company.siteUrl}/industries/${ind.slug}.html`,
+          image: indThumb,
+        }),
         {
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -595,6 +621,7 @@ export function generateSeoExpansionPages({
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../industries.html">Supply &amp; Pricing</a></li><li class="crumb-sep">/</li><li class="crumb-current">${buy.shortLabel}</li></ol></nav>
           <p class="kicker kicker-light">${buy.primaryKeyword} &middot; Direct Factory</p>
           <h1>${buy.heroHeadline}</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">${buy.heroLead}</p>
           ${heroActionRow(waUrl, buy.primaryKeyword)}
         </div>
@@ -657,16 +684,27 @@ export function generateSeoExpansionPages({
         </div>
       </section>
 
+      ${compactTestimonialsSection(buy.shortLabel)}
       ${faqHtmlBlock(buy.faqs, `Frequently Asked Questions &mdash; ${buy.shortLabel}`)}
       ${directContactCtaSection('../', buy.primaryKeyword)}`;
+
+    const buyThumb = buyProds[0] ? buyProds[0].image : 'assets/images/shuttering-plates.jpg';
 
     fs.writeFileSync(`supply/${buy.slug}.html`, pageShell({
       prefix: '../',
       activeNav: '',
       canonicalPath: `supply/${buy.slug}.html`,
+      ogImage: buyThumb,
       title: buy.seoTitle,
       description: buy.seoDescription,
+      ogType: 'product',
       jsonLd: [
+        productSchemaJsonLd({
+          name: buy.primaryKeyword,
+          description: buy.seoDescription,
+          url: `${company.siteUrl}/supply/${buy.slug}.html`,
+          image: buyThumb,
+        }),
         {
           '@context': 'https://schema.org',
           '@type': 'Service',

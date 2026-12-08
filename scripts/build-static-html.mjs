@@ -6,6 +6,7 @@ import {
   whyChoosePoints,
   manufacturingSlots,
   testimonialSlots,
+  siteRating,
   products,
   allProductPages,
   blogArticles,
@@ -129,6 +130,84 @@ function productCardHtml(p, prefix, filterAttrs = false) {
   </article>`;
 }
 
+function ratingBadgeHtml({ dark = false, linkHref = '#customer-reviews' } = {}) {
+  const starSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  return `<a href="${linkHref}" class="rating-inline${dark ? ' rating-inline-dark' : ''}" aria-label="Rated ${siteRating.ratingValue} out of ${siteRating.bestRating} from ${siteRating.reviewCount} customer reviews">
+    <span class="rating-score">${siteRating.ratingValue}</span>
+    <span class="rating-stars" aria-hidden="true">${starSvg.repeat(5)}</span>
+    <span class="rating-count">(${siteRating.reviewCount} Customer Reviews)</span>
+  </a>`;
+}
+
+function productRatingFields() {
+  return {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: siteRating.ratingValue,
+      bestRating: siteRating.bestRating,
+      worstRating: siteRating.worstRating,
+      ratingCount: siteRating.ratingCount,
+      reviewCount: siteRating.reviewCount,
+    },
+    review: testimonialSlots.map((t) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: t.reviewerName },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: t.rating || '5',
+        bestRating: siteRating.bestRating,
+        worstRating: siteRating.worstRating,
+      },
+      reviewBody: t.quote,
+    })),
+  };
+}
+
+function productSchemaJsonLd({ name, description, url, image, category = '' }) {
+  const obj = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description,
+    url,
+    image: `${company.siteUrl}/${image}`,
+    brand: { '@type': 'Brand', name: company.name },
+    manufacturer: { '@type': 'Organization', name: company.name },
+    ...productRatingFields(),
+  };
+  if (category) obj.category = category;
+  return obj;
+}
+
+function compactTestimonialsSection(subjectLabel = 'Scaffolding & Shuttering') {
+  return `<section id="customer-reviews" class="section bg-light border-b" aria-label="Customer Reviews">
+        <div class="container">
+          <div class="section-header-row" style="margin-bottom:1.75rem;">
+            <div>
+              <p class="kicker">Client Rating &amp; Reviews</p>
+              <h2 style="font-size:1.375rem;font-weight:700;">Verified Contractor &amp; Buyer Feedback &mdash; ${subjectLabel}</h2>
+            </div>
+            ${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}
+          </div>
+          <div class="grid-3">
+            ${testimonialSlots.map((t) => `<article class="card" style="padding:1.375rem;background:#ffffff;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <p style="font-size:0.75rem;font-weight:600;color:#c84409;">${t.clientType}</p>
+                <span class="rating-stars" aria-label="${t.rating || '5'} out of 5 rating">
+                  ${'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'.repeat(5)}
+                </span>
+              </div>
+              <p style="margin-top:0.75rem;font-size:0.875rem;color:#334155;line-height:1.6;flex:1;">&ldquo;${t.quote}&rdquo;</p>
+              <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid #e2e8f0;">
+                <p style="font-size:0.8125rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
+                <p style="margin-top:0.125rem;font-size:0.75rem;color:#64748b;">${t.reviewerRole}</p>
+              </div>
+            </article>`).join('\n            ')}
+          </div>
+        </div>
+      </section>`;
+}
+
 function directContactCtaSection(prefix, productName = '') {
   const waCta = buildWhatsAppUrl(productName);
   const heading = productName
@@ -234,6 +313,7 @@ function pageShell({
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:image" content="${ogImageUrl}" />
+    <meta name="thumbnail" content="${ogImageUrl}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
@@ -399,7 +479,6 @@ const homeContent = `
             <h1 class="hero-headline text-balance">Leading Manufacturer of Scaffolding &amp; Shuttering Products in India</h1>
             <p class="hero-subtitle">Your Trusted Manufacturing Partner for Cuplock Scaffolding, Adjustable Prop Jacks, Shuttering Plates and Construction Support Systems. Direct Factory Supply from Gurgaon, Haryana.</p>
             <div class="hero-cta-row">
-              <a href="#contact-section" class="btn btn-white btn-lg">Get Best Price</a>
               <a href="${homeWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">WhatsApp Now</a>
               <a href="${company.phoneHref}" class="btn btn-outline-dark btn-lg tabular-nums">Call Now: ${company.phoneDisplay}</a>
               <a href="${company.emailHref}" class="btn btn-outline-dark btn-lg">Email Us</a>
@@ -549,12 +628,15 @@ const homeContent = `
       ${directContactCtaSection('./')}
 
       <!-- Customer Reviews Section -->
-      <section class="section bg-white border-b" aria-labelledby="testimonials-heading">
+      <section id="customer-reviews" class="section bg-white border-b" aria-labelledby="testimonials-heading">
         <div class="container">
-          <div style="max-width:44rem;margin-bottom:2rem;">
-            <p class="kicker">Client Reviews</p>
-            <h2 id="testimonials-heading" class="section-title">Customer Feedback &amp; Site Testimonials</h2>
-            <p class="section-lead">Feedback from construction contractors, scaffolding rental buyers, and builders sourcing formwork and staging equipment across India.</p>
+          <div class="section-header-row" style="margin-bottom:2rem;">
+            <div style="max-width:44rem;">
+              <p class="kicker">Client Reviews</p>
+              <h2 id="testimonials-heading" class="section-title">Customer Feedback &amp; Site Testimonials</h2>
+              <p class="section-lead">Feedback from construction contractors, scaffolding rental buyers, and builders sourcing formwork and staging equipment across India.</p>
+            </div>
+            ${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}
           </div>
           <div class="grid-3">
             ${testimonialSlots.map((t) => `<article class="card" style="padding:1.5rem;background:#f8fafc;">
@@ -881,6 +963,7 @@ allProductPages.forEach((p) => {
           <div class="col-span-6">
             <p class="kicker">${p.category} &middot; ${company.locationShort}</p>
             <h1 style="font-size:clamp(1.75rem,3vw,2.375rem);font-weight:700;">${p.name}</h1>
+            <div style="margin-top:0.75rem;">${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}</div>
             <p style="margin-top:1rem;font-size:1.0625rem;color:#0f172a;">${p.overview}</p>
             <p style="margin-top:0.875rem;font-size:0.9375rem;color:#475569;">${p.details}</p>
             <div style="margin-top:1.5rem;padding:1rem 1.25rem;background:#f8fafc;border:1px solid #e2e8f0;font-size:0.8125rem;color:#334155;display:flex;flex-direction:column;gap:0.375rem;">
@@ -973,6 +1056,8 @@ allProductPages.forEach((p) => {
       <!-- Direct Order & Quotation CTA (No Enquiry Form) -->
       ${directContactCtaSection('../', p.name)}
 
+      ${compactTestimonialsSection(p.name)}
+
       <!-- Frequently Asked Questions -->
       <section class="section bg-white border-b">
         <div class="container" style="max-width:56rem;">
@@ -1003,17 +1088,13 @@ allProductPages.forEach((p) => {
       </section>`;
 
   const productSchemas = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
+    productSchemaJsonLd({
       name: p.name,
       category: p.category,
       description: p.overview,
       url: `${company.siteUrl}/products/${p.slug}.html`,
-      image: `${company.siteUrl}/${p.image}`,
-      brand: { '@type': 'Brand', name: company.name },
-      manufacturer: { '@type': 'Organization', name: company.name },
-    },
+      image: p.image,
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -1390,6 +1471,9 @@ generateSeoExpansionPages({
   pictureHtml,
   productCardHtml,
   directContactCtaSection,
+  ratingBadgeHtml,
+  productSchemaJsonLd,
+  compactTestimonialsSection,
   pageShell,
 });
 

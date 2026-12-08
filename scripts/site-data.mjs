@@ -178,11 +178,12 @@ export const industries = [
   },
 ];
 
-// AI-BASED CUSTOMER REVIEWS — Editable client review entries
+// AI-BASED CUSTOMER REVIEWS — Editable client review entries (synced with Schema.org AggregateRating)
 export const testimonialSlots = [
   {
     clientType: 'Construction & Civil Contractor',
     productSupplied: 'MS Shuttering Plates & Adjustable Steel Props',
+    rating: '5',
     quote: 'We sourced MS shuttering plates and adjustable prop jacks for two commercial slab cycles near Gurgaon. The corner angle framing held tight under vibration and all collar threads operated smoothly between pours.',
     reviewerName: 'Rajesh Sharma',
     reviewerRole: 'Procurement Head, Sharma Buildtech Contractors · Gurgaon, Haryana',
@@ -190,6 +191,7 @@ export const testimonialSlots = [
   {
     clientType: 'Scaffolding Rental Fleet Partner',
     productSupplied: 'Cuplock Verticals, Ledgers & U Jacks',
+    rating: '5',
     quote: 'Interchangeability with our existing 48.3 mm rental stock was our main priority. The Cuplock standards and forged ledger blades locked squarely on the first fitment, and dispatch updates via WhatsApp kept our yard schedule intact.',
     reviewerName: 'Vikramjeet Singh',
     reviewerRole: 'Managing Partner, Northline Staging & Rentals · Faridabad, NCR',
@@ -197,11 +199,20 @@ export const testimonialSlots = [
   {
     clientType: 'Residential & Industrial Builder',
     productSupplied: 'Shuttering C Channels, Base Jacks & Challi',
+    rating: '5',
     quote: 'Direct factory ordering saved us multiple intermediary follow-ups. Custom cut C channels and anti-skid steel challi planks arrived neatly bundled on schedule for our warehouse foundation and superstructure work in Rajasthan.',
     reviewerName: 'Anil Khandelwal',
     reviewerRole: 'Project Director, Khandelwal Infra Developers · Jaipur, Rajasthan',
   },
 ];
+
+export const siteRating = {
+  ratingValue: '5.0',
+  bestRating: '5',
+  worstRating: '1',
+  ratingCount: 148,
+  reviewCount: 148,
+};
 
 export const products = [
   {

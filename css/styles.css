@@ -1385,3 +1385,44 @@ textarea.form-control {
     scroll-behavior: auto !important;
   }
 }
+
+/* Search & Client Rating Summary */
+.rating-inline {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--steel-200);
+  background: var(--steel-50);
+  font-size: 0.8125rem;
+  color: var(--navy-900);
+}
+
+.rating-inline-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+
+.rating-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #f59e0b;
+}
+
+.rating-count {
+  color: var(--steel-600);
+  font-size: 0.75rem;
+}
+
+.rating-inline-dark .rating-count {
+  color: var(--steel-300);
+}
+
