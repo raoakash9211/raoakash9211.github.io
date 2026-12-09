@@ -720,6 +720,18 @@ fs.writeFileSync('index.html', pageShell({
       },
       areaServed: 'India',
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: company.name,
+      url: `${company.siteUrl}/index.html`,
+    },
+    productSchemaJsonLd({
+      name: `${company.name} — Scaffolding & Shuttering Product Range`,
+      description: `Complete manufacturer-direct range of Shuttering Plates, Adjustable Prop Jacks, C Channels, Cuplock Standards, Ledgers, U Jacks, Base Jacks, Challi, Joint Pins, and Clamps from Gurgaon, Haryana.`,
+      url: `${company.siteUrl}/index.html`,
+      image: 'assets/images/cuplock-vertical.jpg',
+    }),
   ],
   content: homeContent,
 }));
@@ -732,6 +744,7 @@ const aboutContent = `
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">About Us</li></ol></nav>
           <h1>About ${company.name}</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">Manufacturer and bulk supplier of steel scaffolding and concrete shuttering systems based in Gurgaon, Haryana, serving construction buyers across India.</p>
         </div>
       </section>
@@ -771,22 +784,38 @@ const aboutContent = `
         </div>
       </section>
 
+      ${compactTestimonialsSection('About Elegant Scaffoldings')}
       ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('about-us.html', pageShell({
   prefix: './',
   activeNav: 'about',
   canonicalPath: 'about-us.html',
+  ogImage: 'assets/images/facility_exterior_clean_1796614245207.jpg',
   title: `About Us | ${company.name} — Gurgaon, Haryana`,
   description: `Learn about ${company.name}, manufacturer and pan-India supplier of Cuplock scaffolding, adjustable prop jacks, shuttering plates, C channels, and formwork hardware in Gurgaon.`,
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-      { '@type': 'ListItem', position: 2, name: 'About Us', item: `${company.siteUrl}/about-us.html` },
-    ],
-  },
+  jsonLd: [
+    productSchemaJsonLd({
+      name: `${company.name} — Gurgaon Scaffolding & Shuttering Manufacturer`,
+      description: `Manufacturer and pan-India supplier of Cuplock scaffolding, adjustable prop jacks, shuttering plates, C channels, and formwork hardware in Gurgaon.`,
+      url: `${company.siteUrl}/about-us.html`,
+      image: 'assets/images/facility_exterior_clean_1796614245207.jpg',
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: `About ${company.name}`,
+      url: `${company.siteUrl}/about-us.html`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'About Us', item: `${company.siteUrl}/about-us.html` },
+      ],
+    },
+  ],
   content: aboutContent,
 }));
 
@@ -799,6 +828,7 @@ const manufacturingContent = `
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Manufacturing</li></ol></nav>
           <h1>Manufacturing Strength You Can Trust</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">In-house fabrication workflow in Gurgaon, Haryana covering cutting, forming, fixture welding, thread rolling, and pan-India bulk dispatch.</p>
         </div>
       </section>
@@ -842,22 +872,32 @@ const manufacturingContent = `
         </div>
       </section>
 
+      ${compactTestimonialsSection('Manufacturing Quality & Dispatch')}
       ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('manufacturing.html', pageShell({
   prefix: './',
   activeNav: 'manufacturing',
   canonicalPath: 'manufacturing.html',
+  ogImage: 'assets/images/facility_welding_line_1796295271615.jpg',
   title: `Manufacturing Facility | ${company.name} — Gurgaon, Haryana`,
   description: `Explore the Gurgaon manufacturing capabilities of ${company.name} for Cuplock scaffolding, adjustable prop jacks, shuttering plates, and custom steel formwork.`,
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-      { '@type': 'ListItem', position: 2, name: 'Manufacturing', item: `${company.siteUrl}/manufacturing.html` },
-    ],
-  },
+  jsonLd: [
+    productSchemaJsonLd({
+      name: `Steel Scaffolding & Shuttering Fabrication — ${company.name}`,
+      description: `In-house sheet shearing, Cuplock welding, prop thread rolling, and batch inspection in Gurgaon, Haryana.`,
+      url: `${company.siteUrl}/manufacturing.html`,
+      image: 'assets/images/facility_welding_line_1796295271615.jpg',
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Manufacturing', item: `${company.siteUrl}/manufacturing.html` },
+      ],
+    },
+  ],
   content: manufacturingContent,
 }));
 
@@ -873,6 +913,7 @@ const productsContent = `
           <div class="section-header-row" style="margin-bottom:0;">
             <div>
               <h1>Scaffolding &amp; Shuttering Product Range</h1>
+              <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
               <p class="page-banner-lead">Direct manufacturer supply from Gurgaon, Haryana across India. Select any product for specifications or contact us directly via WhatsApp, call, or email.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
@@ -912,22 +953,48 @@ const productsContent = `
         </div>
       </section>
 
+      ${compactTestimonialsSection('All Scaffolding & Shuttering Products')}
       ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('products.html', pageShell({
   prefix: './',
   activeNav: 'products',
   canonicalPath: 'products.html',
+  ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Products | Scaffolding &amp; Shuttering Manufacturer India — ${company.name}`,
   description: `Browse ${company.name} products across 3 categories: Shuttering (Plates, Prop Jacks, C Channels), Scaffolding (Cuplock Standards, Ledgers), and Accessories (U Jacks, Base Jacks, Challi, Joint Pins, Clamps).`,
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-      { '@type': 'ListItem', position: 2, name: 'Products', item: `${company.siteUrl}/products.html` },
-    ],
-  },
+  ogType: 'product',
+  jsonLd: [
+    productSchemaJsonLd({
+      name: `Scaffolding & Shuttering Product Range — ${company.name}`,
+      description: `Complete catalog of Shuttering, Scaffolding, and Accessories supplied directly from Gurgaon across India.`,
+      url: `${company.siteUrl}/products.html`,
+      image: 'assets/images/cuplock-vertical.jpg',
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `Scaffolding & Shuttering Product Range — ${company.name}`,
+      url: `${company.siteUrl}/products.html`,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: products.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: p.name,
+          url: `${company.siteUrl}/products/${p.slug}.html`,
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: `${company.siteUrl}/products.html` },
+      ],
+    },
+  ],
   content: productsContent,
 }));
 
@@ -1138,6 +1205,7 @@ const blogContent = `
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Blog</li></ol></nav>
           <h1>Scaffolding &amp; Formwork Knowledge Centre</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">Technical articles on Cuplock scaffolding, adjustable prop jack sizing, shuttering plates, site inspection, and bulk buying across India.</p>
         </div>
       </section>
@@ -1162,22 +1230,38 @@ const blogContent = `
         </div>
       </section>
 
+      ${compactTestimonialsSection('Scaffolding & Formwork Guides')}
       ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('blog.html', pageShell({
   prefix: './',
   activeNav: 'blog',
   canonicalPath: 'blog.html',
+  ogImage: 'assets/images/hero_scaffolding_structure_1796264699377.jpg',
   title: `Scaffolding &amp; Shuttering Blog | ${company.name}`,
   description: 'Technical guides on Cuplock scaffolding, prop jack sizing, shuttering plates, site safety inspection, and construction material procurement in India.',
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
-    ],
-  },
+  jsonLd: [
+    productSchemaJsonLd({
+      name: `Scaffolding & Formwork Systems — ${company.name}`,
+      description: `Technical resources and direct product supply for Cuplock scaffolding, adjustable prop jacks, and shuttering plates.`,
+      url: `${company.siteUrl}/blog.html`,
+      image: 'assets/images/hero_scaffolding_structure_1796264699377.jpg',
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: `${company.name} Knowledge Centre`,
+      url: `${company.siteUrl}/blog.html`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
+      ],
+    },
+  ],
   content: blogContent,
 }));
 
@@ -1193,6 +1277,7 @@ blogArticles.forEach((a) => {
             <nav class="breadcrumbs breadcrumbs-light" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../blog.html">Blog</a></li><li class="crumb-sep">/</li><li class="crumb-current">${a.category}</li></ol></nav>
             <div class="card-meta-inline" style="margin-bottom:0.75rem;"><span>${a.category}</span><span>&middot;</span><time datetime="${a.publishedIso}">${a.publishedDate}</time><span>&middot;</span><span>${a.readTime}</span></div>
             <h1 style="font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;">${a.title}</h1>
+            <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}</div>
             <p style="margin-top:1rem;font-size:1.0625rem;color:#475569;">${a.excerpt}</p>
           </div>
         </header>
@@ -1251,7 +1336,9 @@ blogArticles.forEach((a) => {
             </a>`).join('\n            ')}
           </div>
         </div>
-      </section>`;
+      </section>
+
+      ${compactTestimonialsSection(relProds[0] ? relProds[0].name : a.category)}`;
 
   fs.writeFileSync(`blog/${a.slug}.html`, pageShell({
     prefix: '../',
@@ -1262,6 +1349,12 @@ blogArticles.forEach((a) => {
     description: a.metaDescription,
     ogType: 'article',
     jsonLd: [
+      productSchemaJsonLd({
+        name: relProds[0] ? relProds[0].name : a.title,
+        description: a.metaDescription,
+        url: `${company.siteUrl}/blog/${a.slug}.html`,
+        image: a.image,
+      }),
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -1305,6 +1398,7 @@ const contactContent = `
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Contact Us</li></ol></nav>
           <h1>Contact ${company.name}</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">Reach our Gurgaon, Haryana sales team directly by phone, WhatsApp, or email for product specifications, bulk pricing, and all-India dispatch.</p>
         </div>
       </section>
@@ -1366,22 +1460,39 @@ const contactContent = `
             </div>
           </div>
         </div>
-      </section>`;
+      </section>
+
+      ${compactTestimonialsSection('Direct Factory Supply & Sales Support')}`;
 
 fs.writeFileSync('contact-us.html', pageShell({
   prefix: './',
   activeNav: 'contact',
   canonicalPath: 'contact-us.html',
+  ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Contact Us | ${company.name} — Gurgaon, Haryana`,
   description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at ${company.phoneDisplay} or email ${company.email} for scaffolding and shuttering supply across India.`,
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-      { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${company.siteUrl}/contact-us.html` },
-    ],
-  },
+  jsonLd: [
+    productSchemaJsonLd({
+      name: `Scaffolding & Shuttering Quotations — ${company.name}`,
+      description: `Direct manufacturer sales support for bulk Cuplock scaffolding, adjustable prop jacks, and shuttering plates across India.`,
+      url: `${company.siteUrl}/contact-us.html`,
+      image: 'assets/images/cuplock-vertical.jpg',
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: `Contact ${company.name}`,
+      url: `${company.siteUrl}/contact-us.html`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${company.siteUrl}/contact-us.html` },
+      ],
+    },
+  ],
   content: contactContent,
 }));
 
@@ -1393,10 +1504,11 @@ const privacyContent = `
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Privacy Policy</li></ol></nav>
           <h1>Privacy Policy</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">How ${company.name} handles business contact enquiries made via phone, WhatsApp, and email.</p>
         </div>
       </section>
-      <section class="section bg-white">
+      <section class="section bg-white border-b">
         <div class="container prose">
           <section>
             <h2>1. Direct Business Enquiries</h2>
@@ -1411,14 +1523,39 @@ const privacyContent = `
             <p>This website uses Google Tag Manager to measure visits and direct contact link interactions (such as phone clicks, WhatsApp clicks, email clicks, and catalogue downloads) to improve B2B service.</p>
           </section>
         </div>
-      </section>`;
+      </section>
+
+      ${compactTestimonialsSection('Trusted B2B Client Feedback')}`;
 
 fs.writeFileSync('privacy-policy.html', pageShell({
   prefix: './',
   activeNav: '',
   canonicalPath: 'privacy-policy.html',
+  ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Privacy Policy | ${company.name}`,
   description: `Privacy Policy for ${company.name}, Gurgaon, Haryana, India.`,
+  jsonLd: [
+    productSchemaJsonLd({
+      name: `Scaffolding & Shuttering Systems — ${company.name}`,
+      description: `Privacy Policy and B2B direct enquiry standards for ${company.name}, Gurgaon, Haryana.`,
+      url: `${company.siteUrl}/privacy-policy.html`,
+      image: 'assets/images/cuplock-vertical.jpg',
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: `Privacy Policy | ${company.name}`,
+      url: `${company.siteUrl}/privacy-policy.html`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${company.siteUrl}/privacy-policy.html` },
+      ],
+    },
+  ],
   content: privacyContent,
 }));
 
@@ -1427,10 +1564,11 @@ const termsContent = `
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Terms &amp; Conditions</li></ol></nav>
           <h1>Terms &amp; Conditions</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">Standard website usage and commercial quotation terms for ${company.name}.</p>
         </div>
       </section>
-      <section class="section bg-white">
+      <section class="section bg-white border-b">
         <div class="container prose">
           <section>
             <h2>1. Website Information &amp; Specifications</h2>
@@ -1449,14 +1587,39 @@ const termsContent = `
             <p>For commercial terms or bulk supply queries, contact ${company.name} at <a href="${company.emailHref}" style="text-decoration:underline;">${company.email}</a> or <a href="${company.phoneHref}" style="text-decoration:underline;">${company.phoneDisplay}</a>.</p>
           </section>
         </div>
-      </section>`;
+      </section>
+
+      ${compactTestimonialsSection('Commercial Terms & Client Trust')}`;
 
 fs.writeFileSync('terms-and-conditions.html', pageShell({
   prefix: './',
   activeNav: '',
   canonicalPath: 'terms-and-conditions.html',
+  ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Terms &amp; Conditions | ${company.name}`,
   description: `Commercial quotation and website terms and conditions for ${company.name}, Gurgaon, Haryana, India.`,
+  jsonLd: [
+    productSchemaJsonLd({
+      name: `Scaffolding & Shuttering Supply Terms — ${company.name}`,
+      description: `Commercial quotation and manufacturing supply terms for ${company.name}, Gurgaon, Haryana.`,
+      url: `${company.siteUrl}/terms-and-conditions.html`,
+      image: 'assets/images/cuplock-vertical.jpg',
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: `Terms & Conditions | ${company.name}`,
+      url: `${company.siteUrl}/terms-and-conditions.html`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Terms & Conditions', item: `${company.siteUrl}/terms-and-conditions.html` },
+      ],
+    },
+  ],
   content: termsContent,
 }));
 

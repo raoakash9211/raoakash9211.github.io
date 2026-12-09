@@ -74,6 +74,7 @@ export function generateSeoExpansionPages({
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Supply Locations</li></ol></nav>
           <h1>Pan-India Scaffolding &amp; Shuttering Supply Network</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">Every order is manufactured, inspected, and dispatched directly from our Gurgaon, Haryana facility to construction contractors, EPC teams, builders, and dealers across India.</p>
           ${heroActionRow(buildWhatsAppUrl(), 'Pan-India Supply Enquiry')}
         </div>
@@ -110,22 +111,39 @@ export function generateSeoExpansionPages({
         </div>
       </section>
 
+      ${compactTestimonialsSection('Pan-India Scaffolding Supply')}
       ${directContactCtaSection('./')}`;
 
   fs.writeFileSync('locations.html', pageShell({
     prefix: './',
     activeNav: '',
     canonicalPath: 'locations.html',
+    ogImage: 'assets/images/cuplock-vertical.jpg',
     title: `Pan-India Supply Locations | Scaffolding Manufacturer — ${company.name}`,
     description: 'Explore pan-India scaffolding & shuttering supply from Gurgaon across Delhi NCR, Haryana, Punjab, Chandigarh, Rajasthan, UP, Maharashtra, Gujarat, HP & Uttarakhand.',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-        { '@type': 'ListItem', position: 2, name: 'Supply Locations', item: `${company.siteUrl}/locations.html` },
-      ],
-    },
+    ogType: 'product',
+    jsonLd: [
+      productSchemaJsonLd({
+        name: `Pan-India Scaffolding & Shuttering Supply — ${company.name}`,
+        description: 'Explore pan-India scaffolding & shuttering supply from Gurgaon across Delhi NCR, Haryana, Punjab, Chandigarh, Rajasthan, UP, Maharashtra, Gujarat, HP & Uttarakhand.',
+        url: `${company.siteUrl}/locations.html`,
+        image: 'assets/images/cuplock-vertical.jpg',
+      }),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Pan-India Scaffolding & Shuttering Supply Network',
+        url: `${company.siteUrl}/locations.html`,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+          { '@type': 'ListItem', position: 2, name: 'Supply Locations', item: `${company.siteUrl}/locations.html` },
+        ],
+      },
+    ],
     content: locationsHubContent,
   }));
 
@@ -137,6 +155,7 @@ export function generateSeoExpansionPages({
         <div class="container">
           <nav class="breadcrumbs breadcrumbs-dark" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li class="crumb-sep">/</li><li class="crumb-current">Industries &amp; Bulk Supply</li></ol></nav>
           <h1>Industries Served, Product Manufacturing &amp; Pricing Guides</h1>
+          <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
           <p class="page-banner-lead">Sector-specific equipment guidance, specialized manufacturer pages, and transparent B2B price breakdowns from our Gurgaon, Haryana manufacturing unit.</p>
           ${heroActionRow(buildWhatsAppUrl(), 'Bulk Industry Supply Enquiry')}
         </div>
@@ -190,22 +209,39 @@ export function generateSeoExpansionPages({
         </div>
       </section>
 
+      ${compactTestimonialsSection('Industries & Bulk Supply Solutions')}
       ${directContactCtaSection('./')}`;
 
   fs.writeFileSync('industries.html', pageShell({
     prefix: './',
     activeNav: '',
     canonicalPath: 'industries.html',
+    ogImage: 'assets/images/shuttering-plates.jpg',
     title: `Industries Served & Bulk Supply Guides | ${company.name}`,
     description: 'Explore scaffolding solutions by construction industry, specialized manufacturing lines, and wholesale material pricing guides from Gurgaon, India.',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-        { '@type': 'ListItem', position: 2, name: 'Industries & Bulk Supply', item: `${company.siteUrl}/industries.html` },
-      ],
-    },
+    ogType: 'product',
+    jsonLd: [
+      productSchemaJsonLd({
+        name: `Industrial Scaffolding & Formwork Solutions — ${company.name}`,
+        description: 'Explore scaffolding solutions by construction industry, specialized manufacturing lines, and wholesale material pricing guides from Gurgaon, India.',
+        url: `${company.siteUrl}/industries.html`,
+        image: 'assets/images/shuttering-plates.jpg',
+      }),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: `Industries Served & Bulk Supply Guides | ${company.name}`,
+        url: `${company.siteUrl}/industries.html`,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+          { '@type': 'ListItem', position: 2, name: 'Industries & Bulk Supply', item: `${company.siteUrl}/industries.html` },
+        ],
+      },
+    ],
     content: industriesHubContent,
   }));
 
