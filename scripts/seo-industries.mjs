@@ -7,7 +7,7 @@ export const industryPages = [
     primaryKeyword: 'Scaffolding & Shuttering Supplier for Building Contractors',
     secondaryKeywords: 'MS Shuttering Plates for Contractors, Adjustable Prop Jacks Building Construction',
     seoTitle: 'Scaffolding & Shuttering for Building Contractors | Elegant Scaffoldings',
-    seoDescription: 'Manufacturer-direct shuttering plates, adjustable prop jacks, Cuplock scaffolding & C channels for Indian building contractors. Gurgaon factory supply pan-India.',
+    seoDescription: 'Dependable MS shuttering plates, telescopic prop jacks, column farma, and Cuplock frames helping building contractors pour slabs faster.',
     heroHeadline: 'Scaffolding & Shuttering Materials for Building Contractors',
     heroLead: 'Reliable mild steel shuttering plates, adjustable telescopic props, column farma boxes, and Cuplock framing manufactured in Gurgaon for multi-storey residential and commercial contractors across India.',
     sections: [
@@ -45,7 +45,7 @@ export const industryPages = [
     primaryKeyword: 'Scaffolding Manufacturer for Infrastructure Companies',
     secondaryKeywords: 'Heavy Duty Cuplock Shoring EPC India, Infrastructure Formwork Supplier Gurgaon',
     seoTitle: 'Scaffolding & Formwork for Infrastructure Companies | Elegant Scaffoldings',
-    seoDescription: 'Direct manufacturer of heavy-duty Cuplock verticals, ledgers, U jacks, base jacks, C channels & shuttering hardware for Indian infrastructure EPC firms.',
+    seoDescription: 'Heavy Cuplock staging towers, solid U jacks, base jacks, and C channels fabricated in Gurgaon for metro, bridge, and industrial EPC sites.',
     heroHeadline: 'Heavy-Duty Scaffolding & Shuttering for Infrastructure Companies',
     heroLead: 'Modular Cuplock shoring towers, solid-stem U jacks & base jacks, structural C channels, and mild steel formwork supplied directly from Gurgaon to EPC infrastructure sites across India.',
     sections: [
@@ -83,7 +83,7 @@ export const industryPages = [
     primaryKeyword: 'Shuttering & Scaffolding for Road Construction Contractors',
     secondaryKeywords: 'Box Culvert Shuttering Plates India, Highway Drain Formwork Manufacturer',
     seoTitle: 'Shuttering & Scaffolding for Road Construction Contractors | Elegant Scaffoldings',
-    seoDescription: 'Manufacturer of MS shuttering plates, C channels, tie rods, wing nuts & Cuplock staging for highway box culverts, retaining walls & drains across India.',
+    seoDescription: 'Reusable MS shuttering plates, C-channel soldiers, tie rods, and Cuplock shoring tailored for highway box culverts, drains, and retaining walls.',
     heroHeadline: 'Shuttering & Formwork Supply for Road Construction Contractors',
     heroLead: 'Heavy-duty MS shuttering plates, C-channel soldiers, tie-rod clamping hardware, and Cuplock shoring supplied from Gurgaon for highway box culverts, drains, VUPs, and retaining walls.',
     sections: [
@@ -121,7 +121,7 @@ export const industryPages = [
     primaryKeyword: 'Scaffolding & Shuttering for Bridge Construction Contractors',
     secondaryKeywords: 'Bridge Pier Shuttering Cuplock India, Flyover Staging Manufacturer Gurgaon',
     seoTitle: 'Scaffolding & Shuttering for Bridge Construction Contractors | Elegant Scaffoldings',
-    seoDescription: 'Heavy-duty Cuplock standards, ledgers, solid U jacks, base jacks, C channels & steel plates for bridge abutments, pier caps & flyover staging across India.',
+    seoDescription: 'High-clearance Cuplock falsework, solid screw jacks, steel challi decks, and swivel couplers built for flyovers and bridge pier caps.',
     heroHeadline: 'Scaffolding & Shuttering Systems for Bridge Construction Contractors',
     heroLead: 'Modular Cuplock staging towers, solid threaded base & U jacks, primary C-channel runners, and mild steel formwork supplied from Gurgaon for bridge abutments, pier caps, and spans.',
     sections: [
@@ -159,7 +159,7 @@ export const industryPages = [
     primaryKeyword: 'Scaffolding Manufacturer for Rental Companies',
     secondaryKeywords: 'Scaffolding Rental Fleet Supplier India, Cuplock Stockist Gurgaon',
     seoTitle: 'Scaffolding Manufacturer for Rental Companies | Fleet Supply — Elegant Scaffoldings',
-    seoDescription: 'Manufacturer supplying durable Cuplock standards, ledgers, adjustable prop jacks, base jacks, U jacks & shuttering plates built for Indian scaffolding rental fleets.',
+    seoDescription: 'Interchangeable 48.3 mm Cuplock sets, durable prop jacks, spare couplers, and shuttering plates built for heavy rental yard turnover.',
     heroHeadline: 'Scaffolding & Shuttering Supply for Rental Fleet Companies',
     heroLead: 'Built for yard durability and fleet interchangeability: Cuplock verticals & ledgers, telescopic prop jacks, base & U jacks, Challi planks, and shuttering plates supplied directly from Gurgaon.',
     sections: [
@@ -197,7 +197,7 @@ export const industryPages = [
     primaryKeyword: 'Scaffolding & Shuttering Supplier for Real Estate Developers',
     secondaryKeywords: 'Bulk Formwork Supplier Builders India, High Rise Shuttering Plates Gurgaon',
     seoTitle: 'Scaffolding & Shuttering for Real Estate Developers | Elegant Scaffoldings',
-    seoDescription: 'Direct factory supply of Cuplock scaffolding, adjustable steel props, shuttering plates & column farma for residential & commercial developers across India.',
+    seoDescription: 'Direct factory supply of shuttering plates, column farma, prop jacks, and Cuplock staging keeping multi-tower real estate schedules moving.',
     heroHeadline: 'Scaffolding & Shuttering Supply for Real Estate Developers',
     heroLead: 'Direct manufacturer partnerships for builders and real estate developers across India—scheduled bulk supply of MS shuttering plates, Cuplock grids, Column Farma, and prop jacks.',
     sections: [
@@ -235,7 +235,7 @@ export const industryPages = [
     primaryKeyword: 'Scaffolding & Shuttering for Civil Engineering Companies',
     secondaryKeywords: 'RCC Formwork Manufacturer India, Civil Foundation Shuttering Supplier Gurgaon',
     seoTitle: 'Scaffolding & Shuttering for Civil Engineering Companies | Elegant Scaffoldings',
-    seoDescription: 'Manufacturer of custom MS shuttering plates, C channels, Column Farma, Cuplock scaffolding & threaded jacks for Indian civil engineering firms.',
+    seoDescription: 'Custom-sized steel shuttering plates, C channels, column farma, and Cuplock towers fabricated for water tanks, STPs, and heavy civil works.',
     heroHeadline: 'Scaffolding & Formwork Solutions for Civil Engineering Firms',
     heroLead: 'Tailored mild steel formwork and modular Cuplock support hardware manufactured in Gurgaon for industrial foundations, retaining structures, water tanks, and heavy civil works.',
     sections: [
@@ -273,7 +273,7 @@ export const industryPages = [
     primaryKeyword: 'Scaffolding Manufacturer for Construction Material Dealers',
     secondaryKeywords: 'Wholesale Shuttering Supplier India, Dealer Scaffolding Trade Gurgaon',
     seoTitle: 'Wholesale Scaffolding Supply for Construction Material Dealers | Elegant Scaffoldings',
-    seoDescription: 'Partner with a direct Gurgaon manufacturer for wholesale Cuplock scaffolding, adjustable prop jacks, shuttering plates, jacks & couplers across India.',
+    seoDescription: 'Wholesale factory pricing and mixed-load dispatch of fast-moving props, shuttering plates, jacks, and clamps for building material dealers.',
     heroHeadline: 'Direct Manufacturer Supply for Construction Material Dealers',
     heroLead: 'Wholesale factory supply from Gurgaon enabling regional hardware stockists, shuttering dealers, and construction supply distributors across India to source fast-moving scaffolding inventory directly.',
     sections: [

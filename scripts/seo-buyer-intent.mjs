@@ -8,7 +8,7 @@ export const buyerIntentPages = [
     primaryKeyword: 'Wholesale Scaffolding Material Supplier',
     secondaryKeywords: 'Bulk Shuttering Material Supplier India, Wholesale Scaffolding Factory Gurgaon',
     seoTitle: 'Wholesale Scaffolding Material Supplier in India | Factory Direct — Elegant Scaffoldings',
-    seoDescription: 'Wholesale scaffolding material supplier in Gurgaon, Haryana. Bulk factory pricing on Cuplock standards, ledgers, prop jacks, C channels & shuttering plates across India.',
+    seoDescription: 'Source bulk Cuplock scaffolding, shuttering plates, adjustable props, and couplers straight from our Gurgaon plant at wholesale rates.',
     heroHeadline: 'Wholesale Scaffolding Material Supplier in India',
     heroLead: 'Source high-volume Cuplock scaffolding, adjustable steel props, shuttering plates, C channels, and clamping hardware directly from our Gurgaon manufacturing line at wholesale B2B terms.',
     sections: [
@@ -47,7 +47,7 @@ export const buyerIntentPages = [
     primaryKeyword: 'Bulk Cuplock Scaffolding Supplier',
     secondaryKeywords: 'Bulk Cuplock Standards Ledgers India, High Rise Cuplock Supplier Gurgaon',
     seoTitle: 'Bulk Cuplock Scaffolding Supplier in India | Factory Supply — Elegant Scaffoldings',
-    seoDescription: 'Bulk Cuplock scaffolding supplier in Gurgaon, India. High-volume MS Cuplock verticals, ledgers, U jacks, base jacks & joint pins for towers & bridges nationwide.',
+    seoDescription: 'Order high-volume matching batches of Cuplock verticals, horizontal ledgers, U jacks, and base jacks built for large projects and fleets.',
     heroHeadline: 'Bulk Cuplock Scaffolding Supplier in India',
     heroLead: 'High-volume production and synchronized batch delivery of MS Cuplock Standard Verticals, Horizontal Ledgers, U Jacks, Base Jacks, and Joint Pins directly from Gurgaon for major sites and rental yards.',
     sections: [
@@ -86,7 +86,7 @@ export const buyerIntentPages = [
     primaryKeyword: 'Scaffolding Material Price in India',
     secondaryKeywords: 'Cuplock Scaffolding Rate India, Shuttering Material Cost Factors Gurgaon',
     seoTitle: 'Scaffolding Material Price in India | Direct Factory Rate Guide — Elegant Scaffoldings',
-    seoDescription: 'Understand how scaffolding material prices in India are calculated—steel thickness, unit weight, finish, order volume & direct Gurgaon factory rates. Call 7056400331.',
+    seoDescription: 'Learn how pipe thickness, steel weight, surface finish, and truckload volume shape scaffolding prices in India before you request a quote.',
     heroHeadline: 'Scaffolding Material Price in India — Buyer Cost Guide',
     heroLead: 'Transparent breakdown of how per-piece and per-kilogram scaffolding and shuttering rates work in India, and how direct Gurgaon factory procurement reduces overall project material costs.',
     sections: [
@@ -125,7 +125,7 @@ export const buyerIntentPages = [
     primaryKeyword: 'Adjustable Prop Jack Price',
     secondaryKeywords: 'Telescopic Steel Prop Rate India, Slab Support Jack Cost Gurgaon',
     seoTitle: 'Adjustable Prop Jack Price in India | Direct Manufacturer Guide — Elegant Scaffoldings',
-    seoDescription: 'Factors influencing Adjustable Prop Jack prices in India: height range, outer/inner tube OD, thickness, collar nut & finish. Direct Gurgaon factory rates.',
+    seoDescription: 'Explore what drives adjustable prop jack prices in India, including telescopic height range, pipe gauge, collar thread, and plate thickness.',
     heroHeadline: 'Adjustable Prop Jack Price Guide — Direct Factory Supply',
     heroLead: 'Understand what drives telescopic Adjustable Steel Prop prices in India—height extension range, outer/inner pipe gauge, collar thread quality, plate thickness, and bulk factory pricing from Gurgaon.',
     sections: [
@@ -164,7 +164,7 @@ export const buyerIntentPages = [
     primaryKeyword: 'Shuttering Plate Price',
     secondaryKeywords: 'MS Shuttering Plate Rate Per Sq Ft India, Formwork Plate Cost Gurgaon',
     seoTitle: 'Shuttering Plate Price in India | MS Formwork Rate Guide — Elegant Scaffoldings',
-    seoDescription: 'Check what determines MS Shuttering Plate prices in India: plate dimensions, sheet thickness gauge, angle frame size, stiffeners & finish. Direct Gurgaon factory quotes.',
+    seoDescription: 'See what affects MS shuttering plate rates in India—plate dimensions, sheet gauge, perimeter angle depth, stiffeners, and order volume.',
     heroHeadline: 'MS Shuttering Plate Price Guide — Direct Manufacturer Supply',
     heroLead: 'Key specifications that govern mild steel Shuttering Plate pricing in India—panel dimensions, face sheet thickness, perimeter MS angle section, internal stiffeners, and direct Gurgaon factory pricing.',
     sections: [
@@ -203,7 +203,7 @@ export const buyerIntentPages = [
     primaryKeyword: 'Direct Scaffolding Manufacturer',
     secondaryKeywords: 'Factory Direct Scaffolding India, Gurgaon Scaffolding Manufacturing Plant',
     seoTitle: 'Direct Scaffolding Manufacturer in India (Gurgaon) | Elegant Scaffoldings',
-    seoDescription: 'Buy direct from a scaffolding & shuttering manufacturer in Gurgaon, Haryana. Zero intermediary markups on Cuplock systems, prop jacks, plates, C channels & accessories.',
+    seoDescription: 'Work directly with our Gurgaon factory for transparent batch quality, custom scaffolding sizes, and pan-India delivery without middlemen.',
     heroHeadline: 'Direct Scaffolding & Shuttering Manufacturer in India',
     heroLead: 'Work straight with our Gurgaon manufacturing team—full visibility over steel preparation, welding quality, custom sizing, batch inspection, and factory-direct pan-India dispatch.',
     sections: [

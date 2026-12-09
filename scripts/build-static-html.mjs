@@ -686,7 +686,7 @@ fs.writeFileSync('index.html', pageShell({
   activeNav: 'home',
   canonicalPath: 'index.html',
   title: `${company.name} | Scaffolding &amp; Shuttering Manufacturer in India (Gurgaon)`,
-  description: `Leading manufacturer of Cuplock scaffolding standards & ledgers, adjustable prop jacks, U jacks, base jacks, C channels, challi, and shuttering plates in Gurgaon, Haryana. Call or WhatsApp ${company.phoneDisplay}.`,
+  description: `Elegant Scaffoldings manufactures MS Cuplock scaffolding, prop jacks, and shuttering plates in Gurgaon for builders across India.`,
   jsonLd: [
     {
       '@context': 'https://schema.org',
@@ -793,7 +793,7 @@ fs.writeFileSync('about-us.html', pageShell({
   canonicalPath: 'about-us.html',
   ogImage: 'assets/images/facility_exterior_clean_1796614245207.jpg',
   title: `About Us | ${company.name} — Gurgaon, Haryana`,
-  description: `Learn about ${company.name}, manufacturer and pan-India supplier of Cuplock scaffolding, adjustable prop jacks, shuttering plates, C channels, and formwork hardware in Gurgaon.`,
+  description: `Meet Elegant Scaffoldings, a Gurgaon manufacturer of steel scaffolding, adjustable props, and shuttering plates serving builders nationwide.`,
   jsonLd: [
     productSchemaJsonLd({
       name: `${company.name} — Gurgaon Scaffolding & Shuttering Manufacturer`,
@@ -881,7 +881,7 @@ fs.writeFileSync('manufacturing.html', pageShell({
   canonicalPath: 'manufacturing.html',
   ogImage: 'assets/images/facility_welding_line_1796295271615.jpg',
   title: `Manufacturing Facility | ${company.name} — Gurgaon, Haryana`,
-  description: `Explore the Gurgaon manufacturing capabilities of ${company.name} for Cuplock scaffolding, adjustable prop jacks, shuttering plates, and custom steel formwork.`,
+  description: `See how Elegant Scaffoldings fabricates steel shuttering plates, Cuplock grids, and prop jacks in Gurgaon with strict batch quality checks.`,
   jsonLd: [
     productSchemaJsonLd({
       name: `Steel Scaffolding & Shuttering Fabrication — ${company.name}`,
@@ -962,7 +962,7 @@ fs.writeFileSync('products.html', pageShell({
   canonicalPath: 'products.html',
   ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Products | Scaffolding &amp; Shuttering Manufacturer India — ${company.name}`,
-  description: `Browse ${company.name} products across 3 categories: Shuttering (Plates, Prop Jacks, C Channels), Scaffolding (Cuplock Standards, Ledgers), and Accessories (U Jacks, Base Jacks, Challi, Joint Pins, Clamps).`,
+  description: `Browse Shuttering Plates, Prop Jacks, C Channels, Cuplock Standards, Ledgers, U Jacks, Base Jacks, Challi, Joint Pins, and Clamps in India.`,
   ogType: 'product',
   jsonLd: [
     productSchemaJsonLd({
@@ -1239,7 +1239,7 @@ fs.writeFileSync('blog.html', pageShell({
   canonicalPath: 'blog.html',
   ogImage: 'assets/images/hero_scaffolding_structure_1796264699377.jpg',
   title: `Scaffolding &amp; Shuttering Blog | ${company.name}`,
-  description: 'Technical guides on Cuplock scaffolding, prop jack sizing, shuttering plates, site safety inspection, and construction material procurement in India.',
+  description: 'Read practical guides on Cuplock scaffolding assembly, prop jack selection, shuttering plate care, and bulk buying for Indian building sites.',
   jsonLd: [
     productSchemaJsonLd({
       name: `Scaffolding & Formwork Systems — ${company.name}`,
@@ -1470,7 +1470,7 @@ fs.writeFileSync('contact-us.html', pageShell({
   canonicalPath: 'contact-us.html',
   ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Contact Us | ${company.name} — Gurgaon, Haryana`,
-  description: `Contact ${company.name} in Gurgaon, Haryana by phone or WhatsApp at ${company.phoneDisplay} or email ${company.email} for scaffolding and shuttering supply across India.`,
+  description: `Call or WhatsApp ${company.phoneDisplay} or email ${company.name} in Gurgaon for steel scaffolding and shuttering prices across India.`,
   jsonLd: [
     productSchemaJsonLd({
       name: `Scaffolding & Shuttering Quotations — ${company.name}`,
@@ -1533,7 +1533,7 @@ fs.writeFileSync('privacy-policy.html', pageShell({
   canonicalPath: 'privacy-policy.html',
   ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Privacy Policy | ${company.name}`,
-  description: `Privacy Policy for ${company.name}, Gurgaon, Haryana, India.`,
+  description: `Read the ${company.name} privacy policy explaining how we handle phone, WhatsApp, and email business enquiries safely across India.`,
   jsonLd: [
     productSchemaJsonLd({
       name: `Scaffolding & Shuttering Systems — ${company.name}`,
@@ -1597,7 +1597,7 @@ fs.writeFileSync('terms-and-conditions.html', pageShell({
   canonicalPath: 'terms-and-conditions.html',
   ogImage: 'assets/images/cuplock-vertical.jpg',
   title: `Terms &amp; Conditions | ${company.name}`,
-  description: `Commercial quotation and website terms and conditions for ${company.name}, Gurgaon, Haryana, India.`,
+  description: `Review website usage terms, specification guidelines, and B2B quotation policies for ${company.name} in Gurgaon, Haryana, India.`,
   jsonLd: [
     productSchemaJsonLd({
       name: `Scaffolding & Shuttering Supply Terms — ${company.name}`,

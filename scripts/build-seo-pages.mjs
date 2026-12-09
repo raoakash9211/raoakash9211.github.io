@@ -120,7 +120,7 @@ export function generateSeoExpansionPages({
     canonicalPath: 'locations.html',
     ogImage: 'assets/images/cuplock-vertical.jpg',
     title: `Pan-India Supply Locations | Scaffolding Manufacturer — ${company.name}`,
-    description: 'Explore pan-India scaffolding & shuttering supply from Gurgaon across Delhi NCR, Haryana, Punjab, Chandigarh, Rajasthan, UP, Maharashtra, Gujarat, HP & Uttarakhand.',
+    description: 'Check pan-India scaffolding and shuttering dispatch from Gurgaon to Delhi NCR, Haryana, Punjab, Rajasthan, UP, Gujarat, and Maharashtra.',
     ogType: 'product',
     jsonLd: [
       productSchemaJsonLd({
@@ -218,7 +218,7 @@ export function generateSeoExpansionPages({
     canonicalPath: 'industries.html',
     ogImage: 'assets/images/shuttering-plates.jpg',
     title: `Industries Served & Bulk Supply Guides | ${company.name}`,
-    description: 'Explore scaffolding solutions by construction industry, specialized manufacturing lines, and wholesale material pricing guides from Gurgaon, India.',
+    description: 'Explore steel scaffolding and formwork guides by construction sector, manufacturing capability, and wholesale pricing across India.',
     ogType: 'product',
     jsonLd: [
       productSchemaJsonLd({
