@@ -179,6 +179,38 @@ function productSchemaJsonLd({ name, description, url, image, category = '' }) {
   return obj;
 }
 
+function faqSchemaJsonLd(faqs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: a,
+      },
+    })),
+  };
+}
+
+function faqSectionHtml(faqs, heading, bgClass = 'bg-white') {
+  return `<section class="section ${bgClass} border-b" aria-label="${heading}">
+        <div class="container" style="max-width:56rem;">
+          <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;">${heading}</h2>
+          <div class="faq-list">
+            ${faqs.map(([q, a], idx) => `<div class="faq-item${idx === 0 ? ' open' : ''}">
+              <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="${idx === 0}">
+                <span>${q}</span>
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-answer">${a}</div>
+            </div>`).join('\n            ')}
+          </div>
+        </div>
+      </section>`;
+}
+
 function compactTestimonialsSection(subjectLabel = 'Scaffolding & Shuttering') {
   return `<section id="customer-reviews" class="section bg-light border-b" aria-label="Customer Reviews">
         <div class="container">
@@ -413,16 +445,27 @@ ${content}
             </div>
           </div>
         </div>
-        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #1e293b;font-size:0.75rem;color:#94a3b8;">
-          <p style="color:#ffffff;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.5rem;">Pan-India Supply Locations &amp; Bulk Guides</p>
-          <p style="line-height:1.85;">
-            ${locationPages.map((l) => `<a href="${prefix}locations/${l.slug}.html" style="color:#cbd5e1;">${l.locationName}</a>`).join(' &middot; ')}
-          </p>
-          <p style="line-height:1.85;margin-top:0.375rem;">
-            ${buyerIntentPages.map((b) => `<a href="${prefix}supply/${b.slug}.html" style="color:#cbd5e1;">${b.shortLabel}</a>`).join(' &middot; ')}
-          </p>
+        <div class="footer-directory">
+          <div class="footer-dir-group">
+            <p class="footer-dir-heading">Scaffolding Manufacturer by City</p>
+            <p class="footer-dir-links">
+              ${locationPages.filter((l) => l.locationType === 'city').map((l) => `<a href="${prefix}locations/${l.slug}.html">Scaffolding Manufacturer in ${l.locationName}</a>`).join('<span class="footer-dir-dot" aria-hidden="true">&bull;</span>')}
+            </p>
+          </div>
+          <div class="footer-dir-group">
+            <p class="footer-dir-heading">Scaffolding Manufacturer by State</p>
+            <p class="footer-dir-links">
+              ${locationPages.filter((l) => l.locationType === 'state').map((l) => `<a href="${prefix}locations/${l.slug}.html">Scaffolding Manufacturer in ${l.locationName}</a>`).join('<span class="footer-dir-dot" aria-hidden="true">&bull;</span>')}
+            </p>
+          </div>
+          <div class="footer-dir-group">
+            <p class="footer-dir-heading">Bulk Scaffolding &amp; Formwork Guides</p>
+            <p class="footer-dir-links">
+              ${buyerIntentPages.map((b) => `<a href="${prefix}supply/${b.slug}.html">${b.primaryKeyword}</a>`).join('<span class="footer-dir-dot" aria-hidden="true">&bull;</span>')}
+            </p>
+          </div>
         </div>
-        <div class="footer-bottom" style="margin-top:1.5rem;">
+        <div class="footer-bottom" style="margin-top:2rem;">
           <p>&copy; ${company.establishedYear} ${company.name}. Gurgaon, Haryana, India.</p>
           <p>${company.minOrderPolicy}</p>
         </div>
@@ -469,6 +512,29 @@ const homeCategoryGroups = [
     subtitle: 'U Jacks, Base Jacks, Challi, Joint Pins & Clamps / Couplers',
     gridClass: 'grid-5',
   },
+];
+
+const homeFaqs = [
+  [
+    'Where is Elegant Scaffoldings located and do you supply outside Gurgaon?',
+    'Our manufacturing unit is in Gurgaon, Haryana, and we coordinate full-truckload and consolidated part-load scaffolding and shuttering dispatches to construction sites, dealers, and rental companies across India.',
+  ],
+  [
+    'What product categories does Elegant Scaffoldings manufacture?',
+    'We supply equipment across three main categories: Shuttering (MS Shuttering Plates, Adjustable Prop Jacks, and Shuttering C Channels), Scaffolding (MS Cuplock Standard Verticals and Cuplock Horizontal Ledgers), and Accessories (U Jacks, Base Jacks, Steel Challi Planks, Joint Pins, and Clamps/Couplers).',
+  ],
+  [
+    'Can we order custom dimensions for Shuttering Plates, C Channels, or Column Farma?',
+    'Yes. Alongside standard modular dimensions, we fabricate custom shuttering plate sizes, sheet thicknesses, cut-to-length C channels, custom U-saddle widths, and specific Column Farma cross-sections upon order confirmation.',
+  ],
+  [
+    'Are your Cuplock Verticals and Ledgers compatible with existing 48.3 mm rental stock?',
+    'Yes, our Cuplock standards, forged-blade ledgers, joint pins, and couplers follow standard 48.3 mm NB grid profiles. Share your cup pitch or bay lengths with our sales desk to ensure batch compatibility.',
+  ],
+  [
+    'How can contractors or dealers request a factory-direct quotation?',
+    `Call or WhatsApp +91 7056400331 or email ${company.email} with your product list, approximate quantities, and delivery city for direct manufacturer rates.`,
+  ],
 ];
 
 const homeContent = `
@@ -658,7 +724,7 @@ const homeContent = `
       </section>
 
       <!-- Blog Section -->
-      <section class="section bg-light" aria-labelledby="home-blog-heading">
+      <section class="section bg-light border-b" aria-labelledby="home-blog-heading">
         <div class="container">
           <div class="section-header-row">
             <div>
@@ -679,7 +745,10 @@ const homeContent = `
             </article>`).join('\n            ')}
           </div>
         </div>
-      </section>`;
+      </section>
+
+      <!-- Frequently Asked Questions (Matches FAQPage Schema) -->
+      ${faqSectionHtml(homeFaqs, `Frequently Asked Questions &mdash; ${company.name}`, 'bg-white')}`;
 
 fs.writeFileSync('index.html', pageShell({
   prefix: './',
@@ -732,6 +801,7 @@ fs.writeFileSync('index.html', pageShell({
       url: `${company.siteUrl}/index.html`,
       image: 'assets/images/cuplock-vertical.jpg',
     }),
+    faqSchemaJsonLd(homeFaqs),
   ],
   content: homeContent,
 }));
@@ -906,6 +976,25 @@ fs.writeFileSync('manufacturing.html', pageShell({
 // =========================================================================
 const productCategories = ['All', 'Shuttering', 'Scaffolding', 'Accessories'];
 const productsWa = buildWhatsAppUrl();
+const productsFaqs = [
+  [
+    'Can I bundle Shuttering Plates, Prop Jacks, and Cuplock Scaffolding in one order?',
+    'Yes. Buyers regularly combine MS Shuttering Plates, Adjustable Prop Jacks, C Channels, Cuplock Standards, Ledgers, and Accessories into one consolidated truckload from our Gurgaon facility.',
+  ],
+  [
+    'Do you manufacture custom dimensions for concrete shuttering and scaffolding bays?',
+    'Yes, custom plate dimensions, sheet thickness gauges, prop height ranges, horizontal ledger spans, and cut-to-length C channels are fabricated against confirmed project requirements.',
+  ],
+  [
+    'What surface finishes are available across your scaffolding and shuttering products?',
+    'Products are supplied in anti-rust oxide primer or industrial enamel paint, with pre-galvanized, electro-galvanized, or hot-dip galvanized options available on enquiry.',
+  ],
+  [
+    'How can contractors and hardware dealers verify unit weights and current rates?',
+    `Contact our Gurgaon sales desk on call or WhatsApp at ${company.phoneDisplay} or email ${company.email} with required quantities and your delivery city for a factory quotation.`,
+  ],
+];
+
 const productsContent = `
       <section class="page-banner">
         <div class="container">
@@ -954,6 +1043,7 @@ const productsContent = `
       </section>
 
       ${compactTestimonialsSection('All Scaffolding & Shuttering Products')}
+      ${faqSectionHtml(productsFaqs, 'Frequently Asked Questions &mdash; Product Catalog', 'bg-white')}
       ${directContactCtaSection('./')}`;
 
 fs.writeFileSync('products.html', pageShell({
@@ -971,6 +1061,7 @@ fs.writeFileSync('products.html', pageShell({
       url: `${company.siteUrl}/products.html`,
       image: 'assets/images/cuplock-vertical.jpg',
     }),
+    faqSchemaJsonLd(productsFaqs),
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -1171,15 +1262,7 @@ allProductPages.forEach((p) => {
         { '@type': 'ListItem', position: 3, name: p.name, item: `${company.siteUrl}/products/${p.slug}.html` },
       ],
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: p.faqs.map(([q, a]) => ({
-        '@type': 'Question',
-        name: q,
-        acceptedAnswer: { '@type': 'Answer', text: a },
-      })),
-    },
+    faqSchemaJsonLd(p.faqs),
   ];
 
   fs.writeFileSync(`products/${p.slug}.html`, pageShell({

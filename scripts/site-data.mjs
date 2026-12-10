@@ -334,6 +334,7 @@ export const products = [
     ],
     faqs: [
       ['Can you supply Shuttering C Channels in cut-to-length dimensions?', 'Yes, custom lengths and punched slot configurations can be supplied against confirmed bulk orders.'],
+      ['Do your Shuttering C Channels fit standard Scaffolding U Jacks?', 'Yes, channel widths are matched cleanly to cradle inside single or double Scaffolding U Jack saddles atop Cuplock towers.'],
     ],
     related: ['shuttering-plates', 'adjustable-steel-prop', 'scaffolding-u-jack'],
   },
@@ -498,6 +499,7 @@ export const products = [
     ],
     faqs: [
       ['What is the difference between Solid and Hollow Base Jacks?', 'Solid shaft base jacks offer higher thread-wall durability for heavy slab shoring and rental fleets, while hollow pipe base jacks reduce handling weight for lighter facade access staging.'],
+      ['Can Scaffolding Base Jacks be ordered with custom plate sizes or stem lengths?', 'Yes, custom stem lengths, plate dimensions, and painted or galvanized finishes can be fabricated on confirmed bulk orders from Gurgaon.'],
     ],
     related: ['scaffolding-u-jack', 'cuplock-vertical', 'adjustable-steel-prop'],
   },
@@ -537,6 +539,7 @@ export const products = [
     ],
     faqs: [
       ['Do your steel Challi planks fit standard Cuplock ledger bays?', 'Yes, end hooks and overall plank lengths are fabricated to suit standard Cuplock bay spacings, and custom lengths are manufactured on request.'],
+      ['What surface grip pattern is used on steel Walkway Planks?', 'Steel Challi planks feature an anti-skid punched and perforated tread deck that drains mortar slurry and rainwater cleanly during site work.'],
     ],
     related: ['cuplock-horizontal-ledger', 'cuplock-vertical', 'scaffolding-clamp'],
   },
@@ -659,6 +662,7 @@ export const archiveProducts = [
     ],
     faqs: [
       ['Can you supply Column Farma matching multiple column sizes on one project?', 'Yes. We manufacture complete column box schedules or adjustable multi-hole farma panels tailored to your site drawings.'],
+      ['How do Column Shuttering panels lock together around reinforcement cages?', 'Panels lock cleanly at the corners using bolt-nut flanges or heavy wedge pins so concrete grout stays sealed under vibration.'],
     ],
     related: ['shuttering-plates', 'shuttering-channel', 'scaffolding-clamp'],
   },
@@ -698,6 +702,7 @@ export const archiveProducts = [
     ],
     faqs: [
       ['Can Scaffolding Accessories be ordered in bulk or mixed cartons?', 'Yes. Contractors, rental firms, and dealers can combine clamps, joint pins, U jacks, base jacks, tie rods, and wing nuts directly with their main material order.'],
+      ['Do your scaffolding couplers and joint pins fit 48.3 mm pipes?', 'Yes, our standard double clamps, swivel clamps, and expanding joint pins are built for standard 48.3 mm OD scaffolding tubes across India.'],
     ],
     related: ['scaffolding-joint-pin', 'scaffolding-clamp', 'scaffolding-u-jack'],
   },

@@ -83,13 +83,27 @@ export function generateSeoExpansionPages({
       <section class="section bg-white border-b">
         <div class="container">
           <div style="max-width:46rem;margin-bottom:2rem;">
-            <p class="kicker">State &amp; City Supply Coverage</p>
-            <h2 class="section-title">Select Your City or State</h2>
-            <p class="section-lead">Explore dedicated supply details, local construction applications, product availability, and road freight coordination from Gurgaon for each region.</p>
+            <p class="kicker">Major Cities &amp; NCR Hubs</p>
+            <h2 class="section-title">Select Your City</h2>
+            <p class="section-lead">Explore city-specific construction applications, featured shuttering and Cuplock products, and direct Gurgaon dispatch routes including Noida and Greater Noida.</p>
+          </div>
+          <div class="grid-4" style="margin-bottom:3rem;">
+            ${locationPages.filter((loc) => loc.locationType === 'city').map((loc) => `<a href="./locations/${loc.slug}.html" class="card card-interactive" style="padding:1.375rem;">
+              <p class="card-meta" style="color:#c84409;">City · ${loc.regionTag}</p>
+              <h3 style="margin-top:0.375rem;font-size:1.125rem;font-weight:700;">${loc.locationName}</h3>
+              <p style="margin-top:0.5rem;font-size:0.8125rem;color:#475569;flex:1;">${loc.primaryKeyword} &mdash; direct Gurgaon manufacturing supply.</p>
+              <span class="text-link" style="margin-top:1rem;font-size:0.8125rem;">View Supply Details &rarr;</span>
+            </a>`).join('\n            ')}
+          </div>
+
+          <div style="max-width:46rem;margin-bottom:2rem;padding-top:2.5rem;border-top:1px solid #e2e8f0;">
+            <p class="kicker">Pan-India State Corridors</p>
+            <h2 class="section-title">Select Your State</h2>
+            <p class="section-lead">Statewide bulk truckload and part-load scaffolding supply dispatched straight from our Gurgaon facility.</p>
           </div>
           <div class="grid-4">
-            ${locationPages.map((loc) => `<a href="./locations/${loc.slug}.html" class="card card-interactive" style="padding:1.375rem;">
-              <p class="card-meta" style="color:#c84409;">${loc.regionTag}</p>
+            ${locationPages.filter((loc) => loc.locationType === 'state').map((loc) => `<a href="./locations/${loc.slug}.html" class="card card-interactive" style="padding:1.375rem;">
+              <p class="card-meta" style="color:#c84409;">State · ${loc.regionTag}</p>
               <h3 style="margin-top:0.375rem;font-size:1.125rem;font-weight:700;">${loc.locationName}</h3>
               <p style="margin-top:0.5rem;font-size:0.8125rem;color:#475569;flex:1;">${loc.primaryKeyword} &mdash; direct Gurgaon manufacturing supply.</p>
               <span class="text-link" style="margin-top:1rem;font-size:0.8125rem;">View Supply Details &rarr;</span>
@@ -334,7 +348,7 @@ export function generateSeoExpansionPages({
                   <span style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;margin-top:0.125rem;">${rl.locationName} &rarr;</span>
                 </a>`).join('\n                ')}
               </div>
-              <a href="../locations.html" class="text-link" style="margin-top:1rem;">View All 16 Pan-India Supply Locations &rarr;</a>
+              <a href="../locations.html" class="text-link" style="margin-top:1rem;">View All ${locationPages.length} Pan-India Supply Locations &rarr;</a>
             </div>
           </div>
         </div>
