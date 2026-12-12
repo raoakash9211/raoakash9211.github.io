@@ -152,6 +152,7 @@ function productRatingFields() {
     review: testimonialSlots.map((t) => ({
       '@type': 'Review',
       author: { '@type': 'Person', name: t.reviewerName },
+      datePublished: t.publishedIso,
       reviewRating: {
         '@type': 'Rating',
         ratingValue: t.rating || '5',
@@ -163,19 +164,35 @@ function productRatingFields() {
   };
 }
 
-function productSchemaJsonLd({ name, description, url, image, category = '' }) {
+function productSchemaJsonLd({
+  name,
+  description,
+  url,
+  image,
+  category = '',
+  sku = '',
+  mpn = '',
+  material = '',
+}) {
   const obj = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name,
     description,
     url,
-    image: `${company.siteUrl}/${image}`,
+    image: [`${company.siteUrl}/${image}`],
     brand: { '@type': 'Brand', name: company.name },
-    manufacturer: { '@type': 'Organization', name: company.name },
+    manufacturer: {
+      '@type': 'Organization',
+      name: company.name,
+      url: `${company.siteUrl}/index.html`,
+    },
     ...productRatingFields(),
   };
   if (category) obj.category = category;
+  if (sku) obj.sku = sku;
+  if (mpn) obj.mpn = mpn;
+  if (material) obj.material = material;
   return obj;
 }
 
@@ -231,7 +248,10 @@ function compactTestimonialsSection(subjectLabel = 'Scaffolding & Shuttering') {
               </div>
               <p style="margin-top:0.75rem;font-size:0.875rem;color:#334155;line-height:1.6;flex:1;">&ldquo;${t.quote}&rdquo;</p>
               <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid #e2e8f0;">
-                <p style="font-size:0.8125rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                  <p style="font-size:0.8125rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
+                  <time datetime="${t.publishedIso}" style="font-size:0.75rem;color:#64748b;">${t.publishedDate}</time>
+                </div>
                 <p style="margin-top:0.125rem;font-size:0.75rem;color:#64748b;">${t.reviewerRole}</p>
               </div>
             </article>`).join('\n            ')}
@@ -544,6 +564,7 @@ const homeContent = `
             <p class="kicker kicker-light">Gurgaon, Haryana &middot; All-India Direct Supply</p>
             <h1 class="hero-headline text-balance">Leading Manufacturer of Scaffolding &amp; Shuttering Products in India</h1>
             <p class="hero-subtitle">Your Trusted Manufacturing Partner for Cuplock Scaffolding, Adjustable Prop Jacks, Shuttering Plates and Construction Support Systems. Direct Factory Supply from Gurgaon, Haryana.</p>
+            <div style="margin-top:1.125rem;">${ratingBadgeHtml({ dark: true, linkHref: '#customer-reviews' })}</div>
             <div class="hero-cta-row">
               <a href="${homeWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">WhatsApp Now</a>
               <a href="${company.phoneHref}" class="btn btn-outline-dark btn-lg tabular-nums">Call Now: ${company.phoneDisplay}</a>
@@ -714,7 +735,10 @@ const homeContent = `
               </div>
               <p style="margin-top:0.875rem;font-size:0.9375rem;color:#334155;line-height:1.6;flex:1;">&ldquo;${t.quote}&rdquo;</p>
               <div style="margin-top:1.25rem;padding-top:0.875rem;border-top:1px solid #e2e8f0;">
-                <p style="font-size:0.875rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                  <p style="font-size:0.875rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
+                  <time datetime="${t.publishedIso}" style="font-size:0.75rem;color:#64748b;">${t.publishedDate}</time>
+                </div>
                 <p style="margin-top:0.125rem;font-size:0.75rem;color:#64748b;">${t.reviewerRole}</p>
                 <p style="margin-top:0.25rem;font-size:0.75rem;font-weight:600;color:#475569;">Supplied: ${t.productSupplied}</p>
               </div>
@@ -762,6 +786,8 @@ fs.writeFileSync('index.html', pageShell({
       '@type': 'Organization',
       name: company.name,
       url: `${company.siteUrl}/index.html`,
+      logo: `${company.siteUrl}/assets/favicon.svg`,
+      image: `${company.siteUrl}/assets/images/hero_scaffolding_structure_1796264699377.jpg`,
       telephone: company.phoneE164,
       email: company.email,
       description: company.businessType,
@@ -779,6 +805,8 @@ fs.writeFileSync('index.html', pageShell({
       name: company.name,
       url: `${company.siteUrl}/index.html`,
       image: `${company.siteUrl}/assets/images/hero_scaffolding_structure_1796264699377.jpg`,
+      description: company.businessType,
+      priceRange: '₹₹',
       telephone: company.phoneE164,
       email: company.email,
       address: {
@@ -794,6 +822,11 @@ fs.writeFileSync('index.html', pageShell({
       '@type': 'WebSite',
       name: company.name,
       url: `${company.siteUrl}/index.html`,
+      publisher: {
+        '@type': 'Organization',
+        name: company.name,
+        url: `${company.siteUrl}/index.html`,
+      },
     },
     productSchemaJsonLd({
       name: `${company.name} — Scaffolding & Shuttering Product Range`,
@@ -1252,6 +1285,9 @@ allProductPages.forEach((p) => {
       description: p.overview,
       url: `${company.siteUrl}/products/${p.slug}.html`,
       image: p.image,
+      sku: `ES-${p.slug.toUpperCase()}`,
+      mpn: p.slug.toUpperCase(),
+      material: 'Mild Steel (MS)',
     }),
     {
       '@context': 'https://schema.org',
@@ -1432,22 +1468,33 @@ blogArticles.forEach((a) => {
     description: a.metaDescription,
     ogType: 'article',
     jsonLd: [
-      productSchemaJsonLd({
-        name: relProds[0] ? relProds[0].name : a.title,
-        description: a.metaDescription,
-        url: `${company.siteUrl}/blog/${a.slug}.html`,
-        image: a.image,
-      }),
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${company.siteUrl}/blog/${a.slug}.html`,
+        },
         headline: a.title,
         description: a.metaDescription,
         url: `${company.siteUrl}/blog/${a.slug}.html`,
-        image: `${company.siteUrl}/${a.image}`,
+        image: [`${company.siteUrl}/${a.image}`],
         datePublished: a.publishedIso,
-        author: { '@type': 'Organization', name: company.name },
-        publisher: { '@type': 'Organization', name: company.name },
+        dateModified: a.publishedIso,
+        author: {
+          '@type': 'Organization',
+          name: company.name,
+          url: `${company.siteUrl}/index.html`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: company.name,
+          url: `${company.siteUrl}/index.html`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${company.siteUrl}/assets/favicon.svg`,
+          },
+        },
       },
       {
         '@context': 'https://schema.org',
@@ -1458,6 +1505,12 @@ blogArticles.forEach((a) => {
           { '@type': 'ListItem', position: 3, name: a.title, item: `${company.siteUrl}/blog/${a.slug}.html` },
         ],
       },
+      productSchemaJsonLd({
+        name: relProds[0] ? relProds[0].name : a.title,
+        description: a.metaDescription,
+        url: `${company.siteUrl}/blog/${a.slug}.html`,
+        image: a.image,
+      }),
     ],
     content: articleContent,
   }));
@@ -1726,7 +1779,7 @@ generateSeoExpansionPages({
 // =========================================================================
 // 10. SITEMAP.XML (Complete Google Search Console URLs)
 // =========================================================================
-const lastModDate = '2026-12-07';
+const lastModDate = '2026-12-12';
 const sitemapEntries = [
   { loc: `${company.siteUrl}/index.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/about-us.html`, lastmod: lastModDate },

@@ -147,6 +147,7 @@ export function generateSeoExpansionPages({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'Pan-India Scaffolding & Shuttering Supply Network',
+        description: 'Direct Gurgaon manufacturing and pan-India scaffolding & shuttering supply locations across cities and states.',
         url: `${company.siteUrl}/locations.html`,
       },
       {
@@ -245,6 +246,7 @@ export function generateSeoExpansionPages({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: `Industries Served & Bulk Supply Guides | ${company.name}`,
+        description: 'Sector-specific scaffolding and formwork solutions, production guides, and wholesale pricing information across India.',
         url: `${company.siteUrl}/industries.html`,
       },
       {
@@ -634,7 +636,19 @@ export function generateSeoExpansionPages({
           '@type': 'Service',
           name: ind.primaryKeyword,
           description: ind.seoDescription,
-          provider: { '@type': 'Organization', name: company.name, url: `${company.siteUrl}/index.html` },
+          provider: {
+            '@type': 'Organization',
+            name: company.name,
+            url: `${company.siteUrl}/index.html`,
+            telephone: company.phoneE164,
+            email: company.email,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Gurgaon',
+              addressRegion: 'Haryana',
+              addressCountry: 'IN',
+            },
+          },
           areaServed: 'India',
         },
         {
@@ -760,7 +774,19 @@ export function generateSeoExpansionPages({
           '@type': 'Service',
           name: buy.primaryKeyword,
           description: buy.seoDescription,
-          provider: { '@type': 'Organization', name: company.name, url: `${company.siteUrl}/index.html` },
+          provider: {
+            '@type': 'Organization',
+            name: company.name,
+            url: `${company.siteUrl}/index.html`,
+            telephone: company.phoneE164,
+            email: company.email,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Gurgaon',
+              addressRegion: 'Haryana',
+              addressCountry: 'IN',
+            },
+          },
           areaServed: 'India',
         },
         {
