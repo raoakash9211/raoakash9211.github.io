@@ -1416,7 +1416,7 @@ blogArticles.forEach((a) => {
             <nav class="breadcrumbs breadcrumbs-light" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../blog.html">Blog</a></li><li class="crumb-sep">/</li><li class="crumb-current">${a.category}</li></ol></nav>
             <div class="card-meta-inline" style="margin-bottom:0.75rem;"><span>${a.category}</span><span>&middot;</span><time datetime="${a.publishedIso}">${a.publishedDate}</time><span>&middot;</span><span>${a.readTime}</span></div>
             <h1 style="font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;">${a.title}</h1>
-            <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}</div>
+            ${a.showTrustSignals === false ? '' : `<div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}</div>`}
             <p style="margin-top:1rem;font-size:1.0625rem;color:#475569;">${a.excerpt}</p>
           </div>
         </header>
@@ -1477,7 +1477,7 @@ blogArticles.forEach((a) => {
         </div>
       </section>
 
-      ${compactTestimonialsSection(relProds[0] ? relProds[0].name : a.category)}`;
+      ${a.showTrustSignals === false ? '' : compactTestimonialsSection(relProds[0] ? relProds[0].name : a.category)}`;
 
   fs.writeFileSync(`blog/${a.slug}.html`, pageShell({
     prefix: '../',
@@ -1525,12 +1525,12 @@ blogArticles.forEach((a) => {
           { '@type': 'ListItem', position: 3, name: a.title, item: `${company.siteUrl}/blog/${a.slug}.html` },
         ],
       },
-      productSchemaJsonLd({
+      ...(a.showTrustSignals === false ? [] : [productSchemaJsonLd({
         name: relProds[0] ? relProds[0].name : a.title,
         description: a.metaDescription,
         url: `${company.siteUrl}/blog/${a.slug}.html`,
         image: a.image,
-      }),
+      })]),
     ],
     content: articleContent,
   }));
