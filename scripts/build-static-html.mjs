@@ -63,7 +63,7 @@ function schematicSvg(type, label) {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="108" y="24" width="60" height="172" fill="#FFFFFF"/><path d="M168 24 L212 40 V212 L168 196 Z" fill="#E2E8F0"/><line x1="108" y1="80" x2="168" y2="80" stroke="#475569" stroke-width="1.5"/><line x1="108" y1="140" x2="168" y2="140" stroke="#475569" stroke-width="1.5"/></g>`;
   } else if (type === 'ms-challi') {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="42" y="72" width="236" height="72" fill="#FFFFFF"/><rect x="42" y="144" width="236" height="14" fill="#CBD5E1"/>${[64, 92, 120, 148, 176, 204, 232, 256].map((x) => `<circle cx="${x}" cy="92" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="108" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="124" r="3" fill="#334155" stroke="none"/>`).join('')}</g>`;
-  } else if (type === 'ms-pile') {
+  } else if (type === 'ms-pipe') {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="48" y="68" width="132" height="13" rx="2" fill="#FFFFFF"/><ellipse cx="48" cy="74.5" rx="4" ry="6.5" fill="#CBD5E1"/><ellipse cx="180" cy="74.5" rx="4" ry="6.5" fill="#E2E8F0"/><rect x="48" y="102" width="224" height="13" rx="2" fill="#FFFFFF"/><ellipse cx="48" cy="108.5" rx="4" ry="6.5" fill="#CBD5E1"/><ellipse cx="272" cy="108.5" rx="4" ry="6.5" fill="#E2E8F0"/><line x1="48" y1="142" x2="180" y2="142" stroke="#C84409" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="48" y1="162" x2="272" y2="162" stroke="#0B1F3A" stroke-width="1.5" stroke-dasharray="4 3"/></g>`;
   } else {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><circle cx="102" cy="94" r="28" fill="#FFFFFF"/><circle cx="102" cy="94" r="14" fill="#E2E8F0"/><circle cx="102" cy="142" r="24" fill="#FFFFFF"/><circle cx="102" cy="142" r="11" fill="#E2E8F0"/><rect x="172" y="106" width="106" height="10" fill="#CBD5E1"/><path d="M210 86 L222 98 V124 L210 136 L198 124 V98 Z" fill="#C84409"/><rect x="242" y="96" width="12" height="30" fill="#FFFFFF"/></g>`;
@@ -534,7 +534,7 @@ const homeCategoryGroups = [
   },
   {
     name: 'Scaffolding',
-    subtitle: 'MS Cuplock Standard Verticals, Ledgers & MS Pile (3M & 6M)',
+    subtitle: 'MS Cuplock Standard Verticals, Ledgers & MS Pipe (3M & 6M)',
     gridClass: 'grid-3',
   },
   {
@@ -551,7 +551,7 @@ const homeFaqs = [
   ],
   [
     'What product categories does Elegant Scaffoldings manufacture?',
-    'We supply equipment across three main categories: Shuttering (MS Shuttering Plates, Adjustable Prop Jacks, and Shuttering C Channels), Scaffolding (MS Cuplock Standard Verticals, Cuplock Horizontal Ledgers, and MS Pile 3M & 6M), and Accessories (U Jacks, Base Jacks, Steel Challi Planks, Joint Pins, and Clamps/Couplers).',
+    'We supply equipment across three main categories: Shuttering (MS Shuttering Plates, Adjustable Prop Jacks, and Shuttering C Channels), Scaffolding (MS Cuplock Standard Verticals, Cuplock Horizontal Ledgers, and MS Pipe 3M & 6M), and Accessories (U Jacks, Base Jacks, Steel Challi Planks, Joint Pins, and Clamps/Couplers).',
   ],
   [
     'Can we order custom dimensions for Shuttering Plates, C Channels, or Column Farma?',
@@ -1238,7 +1238,7 @@ allProductPages.forEach((p) => {
                 <a href="../manufacturers/${({
                   'cuplock-vertical': 'cuplock-standard-manufacturer',
                   'cuplock-horizontal-ledger': 'cuplock-ledger-manufacturer',
-                  'ms-pile-3m-6m': 'cuplock-scaffolding-manufacturer-india',
+                  'ms-pipe-3m-6m': 'cuplock-scaffolding-manufacturer-india',
                   'adjustable-steel-prop': 'adjustable-prop-jack-manufacturer',
                   'scaffolding-u-jack': 'u-jack-manufacturer',
                   'scaffolding-base-jack': 'base-jack-manufacturer',
@@ -1255,7 +1255,7 @@ allProductPages.forEach((p) => {
                   'shuttering-plates': 'shuttering-plate-price',
                   'cuplock-vertical': 'bulk-cuplock-scaffolding-supplier',
                   'cuplock-horizontal-ledger': 'bulk-cuplock-scaffolding-supplier',
-                  'ms-pile-3m-6m': 'bulk-cuplock-scaffolding-supplier',
+                  'ms-pipe-3m-6m': 'bulk-cuplock-scaffolding-supplier',
                 }[p.slug] || 'scaffolding-material-price-india')}.html" class="text-link">Price &amp; Bulk Supply Guide &rarr;</a>
                 <a href="../locations.html" class="text-link">All-India Supply &rarr;</a>
               </div>
