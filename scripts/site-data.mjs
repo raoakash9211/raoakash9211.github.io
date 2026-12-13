@@ -969,4 +969,42 @@ export const blogArticles = [
     relatedProducts: ['cuplock-vertical', 'shuttering-plates', 'adjustable-steel-prop'],
     relatedArticles: ['how-to-choose-shuttering-plates', 'manufacturing-of-scaffolding-products'],
   },
+  {
+    slug: 'scaffolding-material-factory-gurgaon',
+    title: 'What to Check When Visiting a Scaffolding Material Factory in Gurgaon',
+    metaTitle: 'Scaffolding Factory in Gurgaon: Buyer Checklist | Elegant Scaffoldings',
+    metaDescription: 'Planning to visit a scaffolding material factory in Gurgaon? Use this buyer checklist to review product details, manufacturing evidence, fitment, and dispatch.',
+    category: 'Manufacturing',
+    publishedDate: 'December 13, 2026',
+    publishedIso: '2026-12-13',
+    readTime: '3 min read',
+    excerpt: 'A practical checklist for contractors comparing scaffolding manufacturers in Gurgaon, from product specifications and factory evidence to order and delivery details.',
+    image: 'assets/images/facility_manufacturing_bay_1796295271909.jpg',
+    imageAlt: 'Manufacturing bay at the Elegant Scaffoldings facility in Gurgaon',
+    sections: [
+      ['Start With the Products Your Project Needs', [
+        'Before visiting a scaffolding material factory in Gurgaon, make a list of the components required for your project. Elegant Scaffoldings lists Cuplock scaffolding, shuttering plates, adjustable props, jacks, channels, and accessories. Confirm which items are available for your order and which specifications apply to each one.',
+        'Bring drawings, a bill of quantities, or details of the system already used on site. This helps the supplier discuss dimensions and compatibility against your actual requirements rather than a general product description.',
+      ]],
+      ['Ask What Is Made at the Facility', [
+        'If you are comparing a manufacturer with a reseller, ask which products are made at the Gurgaon facility and which, if any, are sourced from elsewhere. Request a walk-through or current photographs that show the relevant production areas and products. A company description alone does not tell you how a particular item is produced.',
+        'For each product in your enquiry, ask what production steps take place in-house, whether custom dimensions are available, and what information the supplier needs before confirming them. Do not assume every item in a catalogue is manufactured at the same location.',
+      ]],
+      ['Review Product Details and Quality Checks', [
+        'Ask to see the approved product specifications, drawings, or catalogue details for the items you plan to buy. Check that the quotation and product information describe the same dimensions, materials, finish, and configuration. If inspection records, batch identification, or fitment checks are available, ask how they relate to your order.',
+        'For components intended to connect with existing stock, discuss the relevant system dimensions and request confirmation of compatibility. Do not rely on appearance alone to establish that parts will fit.',
+      ]],
+      ['Confirm the Order and Dispatch Plan', [
+        'A useful factory discussion should also cover quantities, availability, packaging, delivery destination, and the expected dispatch schedule. Ask which details are confirmed and which depend on final specifications or transport arrangements. Put agreed product and delivery details in the written quotation or order documents.',
+        'When requesting a quote from Elegant Scaffoldings, share your product list, quantities, drawings or specifications, delivery city or pincode, and target date. This gives the team a clearer basis for discussing the order.',
+      ]],
+      ['Plan a Useful Factory Visit', [
+        'A visit is most useful when you arrive with specific products and questions in mind. Confirm the address, appointment, and visitor arrangements with the supplier beforehand. Take notes on the information provided and follow up in writing if you need confirmation of specifications, pricing, or dispatch terms.',
+        'For structural design, load capacity, erection, or other safety-critical decisions, use project-approved engineering guidance and qualified professionals. A supplier visit does not replace a project-specific technical review.',
+      ]],
+    ],
+    relatedProducts: ['cuplock-vertical', 'shuttering-plates', 'adjustable-steel-prop'],
+    relatedArticles: ['manufacturing-of-scaffolding-products', 'shuttering-and-scaffolding-procurement-guide'],
+    showTrustSignals: false,
+  },
 ];
