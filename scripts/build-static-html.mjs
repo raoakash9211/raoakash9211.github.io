@@ -63,6 +63,8 @@ function schematicSvg(type, label) {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="108" y="24" width="60" height="172" fill="#FFFFFF"/><path d="M168 24 L212 40 V212 L168 196 Z" fill="#E2E8F0"/><line x1="108" y1="80" x2="168" y2="80" stroke="#475569" stroke-width="1.5"/><line x1="108" y1="140" x2="168" y2="140" stroke="#475569" stroke-width="1.5"/></g>`;
   } else if (type === 'ms-challi') {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="42" y="72" width="236" height="72" fill="#FFFFFF"/><rect x="42" y="144" width="236" height="14" fill="#CBD5E1"/>${[64, 92, 120, 148, 176, 204, 232, 256].map((x) => `<circle cx="${x}" cy="92" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="108" r="3" fill="#334155" stroke="none"/><circle cx="${x}" cy="124" r="3" fill="#334155" stroke="none"/>`).join('')}</g>`;
+  } else if (type === 'ms-pile') {
+    inner = `<g stroke="#0B1F3A" stroke-width="2"><rect x="48" y="68" width="132" height="13" rx="2" fill="#FFFFFF"/><ellipse cx="48" cy="74.5" rx="4" ry="6.5" fill="#CBD5E1"/><ellipse cx="180" cy="74.5" rx="4" ry="6.5" fill="#E2E8F0"/><rect x="48" y="102" width="224" height="13" rx="2" fill="#FFFFFF"/><ellipse cx="48" cy="108.5" rx="4" ry="6.5" fill="#CBD5E1"/><ellipse cx="272" cy="108.5" rx="4" ry="6.5" fill="#E2E8F0"/><line x1="48" y1="142" x2="180" y2="142" stroke="#C84409" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="48" y1="162" x2="272" y2="162" stroke="#0B1F3A" stroke-width="1.5" stroke-dasharray="4 3"/></g>`;
   } else {
     inner = `<g stroke="#0B1F3A" stroke-width="2"><circle cx="102" cy="94" r="28" fill="#FFFFFF"/><circle cx="102" cy="94" r="14" fill="#E2E8F0"/><circle cx="102" cy="142" r="24" fill="#FFFFFF"/><circle cx="102" cy="142" r="11" fill="#E2E8F0"/><rect x="172" y="106" width="106" height="10" fill="#CBD5E1"/><path d="M210 86 L222 98 V124 L210 136 L198 124 V98 Z" fill="#C84409"/><rect x="242" y="96" width="12" height="30" fill="#FFFFFF"/></g>`;
   }
@@ -260,14 +262,21 @@ function compactTestimonialsSection(subjectLabel = 'Scaffolding & Shuttering') {
       </section>`;
 }
 
-function directContactCtaSection(prefix, productName = '') {
+function directContactCtaSection(prefix, productName = '', quoteSection = null) {
   const waCta = buildWhatsAppUrl(productName);
-  const heading = productName
-    ? `Direct Orders &amp; Quotations for ${productName}`
-    : 'Looking for Reliable Scaffolding &amp; Shuttering Materials?';
-  const lead = productName
-    ? `Connect directly with our Gurgaon sales desk on WhatsApp, phone, or email for sizing details, stock availability, and bulk pricing on ${productName}.`
-    : 'Connect directly with our Gurgaon sales desk via WhatsApp, phone call, or email to discuss product specifications, bulk orders, and pan-India delivery.';
+  const heading = quoteSection?.heading
+    ? quoteSection.heading
+    : productName
+      ? `Direct Orders &amp; Quotations for ${productName}`
+      : 'Looking for Reliable Scaffolding &amp; Shuttering Materials?';
+  const lead = quoteSection?.lead
+    ? quoteSection.lead
+    : productName
+      ? `Connect directly with our Gurgaon sales desk on WhatsApp, phone, or email for sizing details, stock availability, and bulk pricing on ${productName}.`
+      : 'Connect directly with our Gurgaon sales desk via WhatsApp, phone call, or email to discuss product specifications, bulk orders, and pan-India delivery.';
+  const noteHtml = quoteSection?.note
+    ? `<p style="margin-top:0.5rem;font-size:0.875rem;color:#475569;">${quoteSection.note}</p>`
+    : '';
 
   return `<section id="contact-section" class="section bg-light border-t border-b" aria-labelledby="direct-contact-heading">
     <div class="container grid-split-12" style="align-items:center;">
@@ -275,6 +284,7 @@ function directContactCtaSection(prefix, productName = '') {
         <p class="kicker">Direct Factory Contact &middot; ${company.locationShort}</p>
         <h2 id="direct-contact-heading" class="section-title text-balance">${heading}</h2>
         <p class="section-lead">${lead}</p>
+        ${noteHtml}
         <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.9375rem;">
           <p><strong style="color:#0b1f3a;">Phone / WhatsApp:</strong> <a href="${company.phoneHref}" class="tabular-nums text-link">${company.phoneDisplay}</a></p>
           <p><strong style="color:#0b1f3a;">Email:</strong> <a href="${company.emailHref}" class="text-link">${company.email}</a></p>
@@ -524,8 +534,8 @@ const homeCategoryGroups = [
   },
   {
     name: 'Scaffolding',
-    subtitle: 'MS Cuplock Standard Verticals & Cuplock Horizontal Ledgers',
-    gridClass: 'grid-2',
+    subtitle: 'MS Cuplock Standard Verticals, Ledgers & MS Pile (3M & 6M)',
+    gridClass: 'grid-3',
   },
   {
     name: 'Accessories',
@@ -541,7 +551,7 @@ const homeFaqs = [
   ],
   [
     'What product categories does Elegant Scaffoldings manufacture?',
-    'We supply equipment across three main categories: Shuttering (MS Shuttering Plates, Adjustable Prop Jacks, and Shuttering C Channels), Scaffolding (MS Cuplock Standard Verticals and Cuplock Horizontal Ledgers), and Accessories (U Jacks, Base Jacks, Steel Challi Planks, Joint Pins, and Clamps/Couplers).',
+    'We supply equipment across three main categories: Shuttering (MS Shuttering Plates, Adjustable Prop Jacks, and Shuttering C Channels), Scaffolding (MS Cuplock Standard Verticals, Cuplock Horizontal Ledgers, and MS Pile 3M & 6M), and Accessories (U Jacks, Base Jacks, Steel Challi Planks, Joint Pins, and Clamps/Couplers).',
   ],
   [
     'Can we order custom dimensions for Shuttering Plates, C Channels, or Column Farma?',
@@ -1153,7 +1163,7 @@ allProductPages.forEach((p) => {
           </div>
           <div class="col-span-6">
             <p class="kicker">${p.category} &middot; ${company.locationShort}</p>
-            <h1 style="font-size:clamp(1.75rem,3vw,2.375rem);font-weight:700;">${p.name}</h1>
+            <h1 style="font-size:clamp(1.75rem,3vw,2.375rem);font-weight:700;">${p.headline || p.name}</h1>
             <div style="margin-top:0.75rem;">${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}</div>
             <p style="margin-top:1rem;font-size:1.0625rem;color:#0f172a;">${p.overview}</p>
             <p style="margin-top:0.875rem;font-size:0.9375rem;color:#475569;">${p.details}</p>
@@ -1189,9 +1199,17 @@ allProductPages.forEach((p) => {
             </div>
 
             <div class="card" style="padding:1.75rem;">
-              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Sizes, Material &amp; Surface Finish</h2>
+              <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Available Sizes, Material &amp; Surface Finish</h2>
               <div style="display:flex;flex-direction:column;gap:1rem;font-size:0.875rem;color:#475569;">
-                <div><h3 style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;">Available Sizes &amp; Dimensions</h3><p style="margin-top:0.25rem;">${p.sizesSummary}</p></div>
+                <div>
+                  <h3 style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;">Available Sizes</h3>
+                  ${p.availableSizesList
+                    ? `<ul class="check-list" style="margin-top:0.5rem;">
+                    ${p.availableSizesList.map((sz) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span class="tabular-nums">${sz}</span></li>`).join('\n                    ')}
+                  </ul>
+                  ${p.customSizeNote ? `<p style="margin-top:0.625rem;">${p.customSizeNote}</p>` : ''}`
+                    : `<p style="margin-top:0.25rem;">${p.sizesSummary}</p>`}
+                </div>
                 <div><h3 style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;">Material Specifications</h3><p style="margin-top:0.25rem;">${p.materialSpec}</p></div>
                 <div><h3 style="font-size:0.9375rem;font-weight:700;color:#0b1f3a;">Surface Finish Options</h3><p style="margin-top:0.25rem;">${p.surfaceFinish}</p></div>
               </div>
@@ -1220,6 +1238,7 @@ allProductPages.forEach((p) => {
                 <a href="../manufacturers/${({
                   'cuplock-vertical': 'cuplock-standard-manufacturer',
                   'cuplock-horizontal-ledger': 'cuplock-ledger-manufacturer',
+                  'ms-pile-3m-6m': 'cuplock-scaffolding-manufacturer-india',
                   'adjustable-steel-prop': 'adjustable-prop-jack-manufacturer',
                   'scaffolding-u-jack': 'u-jack-manufacturer',
                   'scaffolding-base-jack': 'base-jack-manufacturer',
@@ -1236,6 +1255,7 @@ allProductPages.forEach((p) => {
                   'shuttering-plates': 'shuttering-plate-price',
                   'cuplock-vertical': 'bulk-cuplock-scaffolding-supplier',
                   'cuplock-horizontal-ledger': 'bulk-cuplock-scaffolding-supplier',
+                  'ms-pile-3m-6m': 'bulk-cuplock-scaffolding-supplier',
                 }[p.slug] || 'scaffolding-material-price-india')}.html" class="text-link">Price &amp; Bulk Supply Guide &rarr;</a>
                 <a href="../locations.html" class="text-link">All-India Supply &rarr;</a>
               </div>
@@ -1245,7 +1265,7 @@ allProductPages.forEach((p) => {
       </section>
 
       <!-- Direct Order & Quotation CTA (No Enquiry Form) -->
-      ${directContactCtaSection('../', p.name)}
+      ${directContactCtaSection('../', p.name, p.quoteSection || null)}
 
       ${compactTestimonialsSection(p.name)}
 
@@ -1280,7 +1300,7 @@ allProductPages.forEach((p) => {
 
   const productSchemas = [
     productSchemaJsonLd({
-      name: p.name,
+      name: p.headline || p.name,
       category: p.category,
       description: p.overview,
       url: `${company.siteUrl}/products/${p.slug}.html`,

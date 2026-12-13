@@ -84,10 +84,9 @@ function addSubHeader(subtitle) {
   doc.text(subtitle, pageWidth - 18, 11.5, { align: 'right' });
 }
 
-function drawProductCard(item, index, y) {
+function drawProductCard(item, index, y, cardH = 38) {
   const cardX = 18;
   const cardW = pageWidth - 36;
-  const cardH = 38;
 
   doc.setDrawColor(226, 232, 240);
   doc.setFillColor(248, 250, 252);
@@ -95,8 +94,8 @@ function drawProductCard(item, index, y) {
 
   const imgX = cardX + 3;
   const imgY = y + 3;
-  const imgW = 42;
-  const imgH = 32;
+  const imgH = cardH - 6;
+  const imgW = Math.round(imgH * 1.31);
   doc.setFillColor(255, 255, 255);
   doc.rect(imgX, imgY, imgW, imgH, 'F');
   drawContainedImage(doc, item.image, imgX + 1.5, imgY + 1.5, imgW - 3, imgH - 3, item.slug);
@@ -223,24 +222,24 @@ highlights.forEach(([title, body], idx) => {
 
 addPageFooter(1);
 
-// ======================= PAGE 2: PRODUCTS 01 - 05 =======================
+// ======================= PAGE 2: PRODUCTS 01 - 06 =======================
 doc.addPage();
 addSubHeader('Product Catalogue (Part 1 of 2)');
 
 doc.setTextColor(11, 31, 58);
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(13);
-doc.text('Shuttering Systems & Cuplock Scaffolding (Shuttering & Scaffolding)', 18, 30);
+doc.text('Shuttering Systems & Scaffolding Range (Shuttering & Scaffolding)', 18, 30);
 
-let y = 37;
-products.slice(0, 5).forEach((item, idx) => {
-  drawProductCard(item, idx, y);
-  y += 42;
+let y = 36;
+products.slice(0, 6).forEach((item, idx) => {
+  drawProductCard(item, idx, y, 35);
+  y += 39;
 });
 
 addPageFooter(2);
 
-// ======================= PAGE 3: PRODUCTS 06 - 10 & CONTACT =======================
+// ======================= PAGE 3: PRODUCTS 07 - 11 & CONTACT =======================
 doc.addPage();
 addSubHeader('Product Catalogue (Part 2 of 2)');
 
@@ -250,8 +249,8 @@ doc.setFontSize(13);
 doc.text('Scaffolding Accessories (U Jacks, Base Jacks, Challi, Joint Pins & Clamps)', 18, 30);
 
 y = 37;
-products.slice(5).forEach((item, idx) => {
-  drawProductCard(item, idx + 5, y);
+products.slice(6).forEach((item, idx) => {
+  drawProductCard(item, idx + 6, y, 37);
   y += 41;
 });
 

@@ -120,7 +120,7 @@ export function generateSeoExpansionPages({
           </div>
           <div class="card" style="padding:1.75rem;">
             <h2 style="font-size:1.25rem;font-weight:700;">Browse Products &amp; Industry Solutions</h2>
-            <p style="margin-top:0.75rem;font-size:0.9375rem;color:#475569;">Review technical equipment options across our <a href="./products.html" class="text-link">10 scaffolding &amp; shuttering products</a> or explore buyer guides on our <a href="./industries.html" class="text-link">Industries &amp; Bulk Supply Directory</a>.</p>
+            <p style="margin-top:0.75rem;font-size:0.9375rem;color:#475569;">Review technical equipment options across our <a href="./products.html" class="text-link">${products.length} scaffolding &amp; shuttering products</a> or explore buyer guides on our <a href="./industries.html" class="text-link">Industries &amp; Bulk Supply Directory</a>.</p>
           </div>
         </div>
       </section>
