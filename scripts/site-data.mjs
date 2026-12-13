@@ -970,41 +970,128 @@ export const blogArticles = [
     relatedArticles: ['how-to-choose-shuttering-plates', 'manufacturing-of-scaffolding-products'],
   },
   {
-    slug: 'scaffolding-material-factory-gurgaon',
+    slug: 'what-to-check-when-visiting-a-scaffolding-material-factory-in-gurgaon',
     title: 'What to Check When Visiting a Scaffolding Material Factory in Gurgaon',
-    metaTitle: 'Scaffolding Factory in Gurgaon: Buyer Checklist | Elegant Scaffoldings',
-    metaDescription: 'Planning to visit a scaffolding material factory in Gurgaon? Use this buyer checklist to review product details, manufacturing evidence, fitment, and dispatch.',
-    category: 'Manufacturing',
+    metaTitle: 'What to Check When Visiting a Scaffolding Factory in Gurgaon | Checklist',
+    metaDescription: 'Practical factory visit checklist for inspecting Cuplock welding, shuttering plate gauge, jack threads, and dispatch readiness in Gurgaon.',
+    category: 'Procurement Guide',
     publishedDate: 'December 13, 2026',
     publishedIso: '2026-12-13',
-    readTime: '3 min read',
-    excerpt: 'A practical checklist for contractors comparing scaffolding manufacturers in Gurgaon, from product specifications and factory evidence to order and delivery details.',
-    image: 'assets/images/facility_manufacturing_bay_1796295271909.jpg',
-    imageAlt: 'Manufacturing bay at the Elegant Scaffoldings facility in Gurgaon',
+    readTime: '7 min read',
+    excerpt: 'A structured shop-floor inspection checklist for contractors, site engineers, and dealers auditing raw steel thickness, weld alignment, thread fitment, and dispatch readiness in Gurgaon.',
+    image: 'assets/images/facility_quality_check_clean_1796614245438.jpg',
+    imageAlt: 'Dimensional caliper and weld inspection during a scaffolding material factory visit in Gurgaon',
+    showToc: true,
+    keyTakeaways: [
+      '<strong>Bring measurement tools:</strong> Carry a vernier caliper or micrometer, steel tape, and sample coupler or ledger from your existing yard for live fitment verification.',
+      '<strong>Inspect before finishing:</strong> Check bare welds, cup spacing, and plate corners on unpainted stock before primer or enamel paint coats are applied.',
+      '<strong>Test moving hardware by hand:</strong> Spin prop and base jack wing nuts full-length and lock forged blades into Cuplock cups to catch burr or thread issues early.',
+      '<strong>Confirm batch &amp; transport readiness:</strong> Verify raised dry storage, steel strapping, and loading access along Gurgaon NCR freight corridors before scheduling trucks.',
+    ],
     sections: [
-      ['Start With the Products Your Project Needs', [
-        'Before visiting a scaffolding material factory in Gurgaon, make a list of the components required for your project. Elegant Scaffoldings lists Cuplock scaffolding, shuttering plates, adjustable props, jacks, channels, and accessories. Confirm which items are available for your order and which specifications apply to each one.',
-        'Bring drawings, a bill of quantities, or details of the system already used on site. This helps the supplier discuss dimensions and compatibility against your actual requirements rather than a general product description.',
-      ]],
-      ['Ask What Is Made at the Facility', [
-        'If you are comparing a manufacturer with a reseller, ask which products are made at the Gurgaon facility and which, if any, are sourced from elsewhere. Request a walk-through or current photographs that show the relevant production areas and products. A company description alone does not tell you how a particular item is produced.',
-        'For each product in your enquiry, ask what production steps take place in-house, whether custom dimensions are available, and what information the supplier needs before confirming them. Do not assume every item in a catalogue is manufactured at the same location.',
-      ]],
-      ['Review Product Details and Quality Checks', [
-        'Ask to see the approved product specifications, drawings, or catalogue details for the items you plan to buy. Check that the quotation and product information describe the same dimensions, materials, finish, and configuration. If inspection records, batch identification, or fitment checks are available, ask how they relate to your order.',
-        'For components intended to connect with existing stock, discuss the relevant system dimensions and request confirmation of compatibility. Do not rely on appearance alone to establish that parts will fit.',
-      ]],
-      ['Confirm the Order and Dispatch Plan', [
-        'A useful factory discussion should also cover quantities, availability, packaging, delivery destination, and the expected dispatch schedule. Ask which details are confirmed and which depend on final specifications or transport arrangements. Put agreed product and delivery details in the written quotation or order documents.',
-        'When requesting a quote from Elegant Scaffoldings, share your product list, quantities, drawings or specifications, delivery city or pincode, and target date. This gives the team a clearer basis for discussing the order.',
-      ]],
-      ['Plan a Useful Factory Visit', [
-        'A visit is most useful when you arrive with specific products and questions in mind. Confirm the address, appointment, and visitor arrangements with the supplier beforehand. Take notes on the information provided and follow up in writing if you need confirmation of specifications, pricing, or dispatch terms.',
-        'For structural design, load capacity, erection, or other safety-critical decisions, use project-approved engineering guidance and qualified professionals. A supplier visit does not replace a project-specific technical review.',
-      ]],
+      {
+        id: 'raw-material-steel-gauge',
+        kicker: 'Step 01 · Dimensional & Steel Checks',
+        heading: '1. Verify Raw Steel Gauge, Pipe Outer Diameter & Tube Straightness',
+        paragraphs: [
+          'Material performance on a slab pour or multi-tier staging facade starts with accurate steel thickness and straightness. During a Gurgaon factory visit, ask to check raw mild steel (MS) sheets, perimeter angles, and structural tubes on the shop floor before fabrication begins.',
+        ],
+        bullets: [
+          '<strong>Shuttering Plates:</strong> Measure face sheet thickness (such as 3 mm MS sheet) with a vernier caliper away from cut burrs, and confirm perimeter angle sizing (such as 35 &times; 35 &times; 5 mm MS angle frames).',
+          '<strong>Cuplock &amp; MS Pipes:</strong> Verify tube outer diameter accurately—standard Cuplock verticals and ledgers use 48.3 mm NB profiles, whereas slim bracing/shoring MS Pipes (3M &amp; 6M) should hold a calibrated 38 mm OD across the batch.',
+          '<strong>Adjustable Prop Sleeves:</strong> Sight along outer and inner tubes for bowing and check that telescoping inner pipes slide cleanly without binding or excessive play.',
+        ],
+      },
+      {
+        id: 'welding-and-jigs',
+        kicker: 'Step 02 · Fabrication & Fixtures',
+        heading: '2. Inspect Welding Fixtures, Cup Spacing & Joint Consistency',
+        paragraphs: [
+          'Even high-grade mild steel creates assembly bottlenecks on site if cups are welded off-pitch or shuttering plate corners sit out of square. Observing fabrication jigs and unpainted weld seams tells you immediately whether repeated batches will interchange cleanly.',
+        ],
+        bullets: [
+          '<strong>Jig-Guided Cuplock Nodes:</strong> Confirm bottom cups are welded squarely at fixed 500 mm or 1000 mm intervals and top cups rotate smoothly without catching on spatter.',
+          '<strong>Ledger Blade Alignment:</strong> Inspect forged blade ends on Horizontal Ledgers to ensure parallel seating inside four-way cup nodes.',
+          '<strong>Shuttering Plate Framing &amp; Stiffeners:</strong> Check corner mitres, diagonal squareness across the frame, and continuous rib/stiffener welds supporting the back of the plate.',
+          '<strong>Prop &amp; Jack End Plates:</strong> Base plates and U-head saddles should sit perpendicular to the stem axis with full perimeter fillet welds.',
+        ],
+      },
+      {
+        id: 'thread-and-fitment-trials',
+        kicker: 'Step 03 · Live Shop-Floor Trials',
+        heading: '3. Run Hand-Fitment & Thread Engagement Tests on Finished Hardware',
+        paragraphs: [
+          'Never rely solely on visual inspection from a walkway. Ask the plant supervisor to pull random pieces from finished lots so your engineer can test real-world assembly speed right on the shop floor.',
+        ],
+        bullets: [
+          '<strong>Jack Thread Smoothness:</strong> Run the heavy malleable wing nut collar from end to end on Adjustable Steel Props, Base Jacks, and U Jacks to confirm clean rolled threads with zero flat spots.',
+          '<strong>Pin &amp; Lock Alignment:</strong> Insert lock pins through prop adjustment holes across multiple height notches to confirm clean alignment without hammering.',
+          '<strong>Trial Cuplock Bay Lock:</strong> Seat two Horizontal Ledgers into a Standard vertical cup and tap the top cup closed—blades should lock firmly with zero rocking.',
+          '<strong>Coupler &amp; Joint Pin Compatibility:</strong> If replenishing an existing fleet, bring one used clamp, ledger, or joint pin from your yard to verify zero-hassle cross-matching.',
+        ],
+      },
+      {
+        id: 'surface-finish-and-safety',
+        kicker: 'Step 04 · Coating & Site Handling',
+        heading: '4. Check Surface Preparation, Anti-Rust Coating & Edge Deburring',
+        paragraphs: [
+          'Scaffolding and formwork spend months exposed to wet concrete slurry, rain, and crane handling. Proper pre-paint cleaning and clean steel finishing directly impact how many slab cycles your inventory survives.',
+        ],
+        bullets: [
+          '<strong>Pre-Coating Cleanliness:</strong> Confirm mill scale, welding slag, and oil residue are cleaned off before anti-rust red oxide primer or industrial enamel paint is applied.',
+          '<strong>Coating Options &amp; Coverage:</strong> Inspect hard-to-reach inner cup pockets, jack collars, and underside channel corners where early rust typically begins.',
+          '<strong>Challi Plank Punching &amp; Edges:</strong> On steel Walkway Planks (Challi), verify upward anti-skid dimple punching, underside reinforcement ribs, and smooth deburred edges for worker safety.',
+        ],
+      },
+      {
+        id: 'custom-sizing-and-dispatch',
+        kicker: 'Step 05 · Volume & Logistics',
+        heading: '5. Review Yard Storage, Custom Fabrication Capacity & Gurgaon Dispatch',
+        paragraphs: [
+          'Before finalizing bulk purchase orders, inspect how finished materials are stacked and loaded. Organized dispatch planning prevents bent channels, chipped threads, and transport delays across Delhi NCR or pan-India routes.',
+        ],
+        bullets: [
+          '<strong>Dry, Raised Stacking:</strong> Finished shuttering plates, pipes, and threaded jacks should rest on wooden sleepers or racks off damp floors.',
+          '<strong>Custom Order Workflow:</strong> Confirm lead capability for custom shuttering plate dimensions, cut-to-length C channels, custom U-saddle widths, or Column Farma sizes.',
+          '<strong>Strapped Mixed-Load Bundling:</strong> Check how steel-strapped bundles separate heavy plates and channels from props, ledgers, and boxed couplers for safe crane or manual unloading.',
+          '<strong>Highway Loading Access:</strong> Verify vehicle entry clearance for 20-ft or 32-ft trucks connecting out of Gurgaon toward NH-48, Dwarka Expressway, and KMP corridors.',
+        ],
+      },
+      {
+        id: 'factory-inspection-matrix',
+        kicker: 'Quick Reference Matrix',
+        heading: '6. Gurgaon Scaffolding Factory Visit — Item-by-Item Check Table',
+        paragraphs: [
+          'Save or print this summary table before visiting our Gurgaon plant or evaluating any scaffolding manufacturer in NCR:',
+        ],
+        table: {
+          headers: ['Product / Area', 'Key Shop-Floor Checks', 'Why It Matters on Site'],
+          rows: [
+            ['MS Shuttering Plates', '3 mm MS sheet gauge, 35 × 35 × 5 mm angle frame, flat face & corner weld continuity', 'Prevents corner flaring, mortar leakage, and wavy slab soffits'],
+            ['Cuplock Standards & Ledgers', '48.3 mm tube OD, jig-spaced bottom cups, smooth top cups, aligned forged blades', 'Ensures rapid erection and batch compatibility with existing stock'],
+            ['MS Pipe (3M & 6M)', 'Strictly calibrated 38 mm OD, clean tube straightness, uniform weld seam', 'Reliable bracing stiffness and neat coupler clamping'],
+            ['Prop, Base & U Jacks', 'Smooth full-travel rolled threads, thick wing nut, square base/saddle welds', 'Speeds up floor levelling and prevents jammed collars under load'],
+            ['Walkway Planks (Challi)', 'Anti-skid punched deck, end-hook squareness, stiffened underside ribs', 'Improves crew footing safety and prevents deck deflection'],
+            ['Packaging & Dispatch', 'Raised dry stacking, steel-strapped bundles, segregated accessory bags', 'Avoids transit bending and speeds up site receiving checks'],
+          ],
+        },
+      },
+      {
+        id: 'schedule-gurgaon-visit',
+        kicker: 'Plan Your Visit',
+        heading: '7. Scheduling a Batch Check or Sample Review in Gurgaon',
+        paragraphs: [
+          'Contractors, civil EPC engineers, and equipment dealers across Delhi NCR and neighboring states are welcome to coordinate material specification reviews and batch inspections with our Gurgaon sales desk prior to dispatch.',
+          'Share your bill of quantities (BOQ), required plate or pipe dimensions, and preferred visit date via WhatsApp (+91 7056400331), phone call, or email at elegantscaffoldings@gmail.com so our team can stage relevant samples and finished stock ready for your inspection.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Can contractors inspect scaffolding batches in Gurgaon before truck loading?', 'Yes. Buyers across Gurgaon, Delhi, Noida, Greater Noida, and visiting outstation engineers can coordinate shop-floor sample checks and finished batch inspection with our Gurgaon team prior to dispatch.'],
+      ['What should I bring when visiting a scaffolding factory to match existing stock?', 'Bring a vernier caliper or tape measure along with a sample ledger, joint pin, coupler, or jack nut from your current yard if you want to verify direct interchangeability on the spot.'],
+      ['Can custom sizes of Shuttering Plates, C Channels, or 38 mm OD MS Pipes be discussed during a factory visit?', 'Yes. Our Gurgaon manufacturing team reviews project drawings and custom dimensions—such as special shuttering plate sizes, cut C channels, or custom U-head widths—directly during order confirmation.'],
     ],
     relatedProducts: ['cuplock-vertical', 'shuttering-plates', 'adjustable-steel-prop'],
     relatedArticles: ['manufacturing-of-scaffolding-products', 'shuttering-and-scaffolding-procurement-guide'],
-    showTrustSignals: false,
   },
 ];

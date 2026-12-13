@@ -1409,6 +1409,60 @@ blogArticles.forEach((a) => {
   const relPosts = a.relatedArticles.map((s) => blogArticles.find((b) => b.slug === s)).filter(Boolean);
   const articleWa = buildWhatsAppUrl(relProds[0] ? relProds[0].name : '');
 
+  const normalizedSections = a.sections.map((sec, idx) => {
+    if (Array.isArray(sec)) {
+      return {
+        id: `section-${idx + 1}`,
+        kicker: '',
+        heading: sec[0],
+        paragraphs: sec[1] || [],
+        bullets: [],
+        table: null,
+      };
+    }
+    return {
+      id: sec.id || `section-${idx + 1}`,
+      kicker: sec.kicker || '',
+      heading: sec.heading,
+      paragraphs: sec.paragraphs || [],
+      bullets: sec.bullets || [],
+      table: sec.table || null,
+    };
+  });
+
+  const takeawaysHtml = Array.isArray(a.keyTakeaways) && a.keyTakeaways.length
+    ? `<div class="prose-callout">
+        <div class="prose-callout-title">Quick Pre-Visit &amp; Inspection Summary</div>
+        <ul>
+          ${a.keyTakeaways.map((item) => `<li>${item}</li>`).join('\n          ')}
+        </ul>
+      </div>`
+    : '';
+
+  const tocHtml = a.showToc
+    ? `<nav class="prose-toc" aria-label="Article table of contents">
+        <div class="prose-toc-title">In This Factory Inspection Guide</div>
+        <ol>
+          ${normalizedSections.map((sec) => `<li><a href="#${sec.id}">${sec.heading.replace(/^\d+\.\s*/, '')}</a></li>`).join('\n          ')}
+        </ol>
+      </nav>`
+    : '';
+
+  const articleFaqsHtml = Array.isArray(a.faqs) && a.faqs.length
+    ? `<section style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
+        <h2 style="font-size:1.375rem;font-weight:700;margin-bottom:1.25rem;">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          ${a.faqs.map(([q, ans]) => `<div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>${q}</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">${ans}</div>
+          </div>`).join('\n          ')}
+        </div>
+      </section>`
+    : '';
+
   const articleContent = `
       <article class="bg-white">
         <header class="bg-light border-b" style="padding:3rem 0;">
@@ -1416,7 +1470,7 @@ blogArticles.forEach((a) => {
             <nav class="breadcrumbs breadcrumbs-light" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li class="crumb-sep">/</li><li><a href="../blog.html">Blog</a></li><li class="crumb-sep">/</li><li class="crumb-current">${a.category}</li></ol></nav>
             <div class="card-meta-inline" style="margin-bottom:0.75rem;"><span>${a.category}</span><span>&middot;</span><time datetime="${a.publishedIso}">${a.publishedDate}</time><span>&middot;</span><span>${a.readTime}</span></div>
             <h1 style="font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;">${a.title}</h1>
-            ${a.showTrustSignals === false ? '' : `<div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}</div>`}
+            <div style="margin-top:0.875rem;">${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}</div>
             <p style="margin-top:1rem;font-size:1.0625rem;color:#475569;">${a.excerpt}</p>
           </div>
         </header>
@@ -1429,11 +1483,29 @@ blogArticles.forEach((a) => {
 
         <div class="container" style="max-width:56rem;padding-top:2.5rem;padding-bottom:3.5rem;">
           <div class="prose">
-            ${a.sections.map(([heading, paras]) => `<section>
-              <h2>${heading}</h2>
-              ${paras.map((p) => `<p>${p}</p>`).join('\n              ')}
+            ${takeawaysHtml}
+            ${tocHtml}
+            ${normalizedSections.map((sec) => `<section id="${sec.id}">
+              ${sec.kicker ? `<span class="prose-kicker">${sec.kicker}</span>` : ''}
+              <h2>${sec.heading}</h2>
+              ${sec.paragraphs.map((p) => `<p>${p}</p>`).join('\n              ')}
+              ${sec.bullets.length ? `<ul>
+                ${sec.bullets.map((b) => `<li>${b}</li>`).join('\n                ')}
+              </ul>` : ''}
+              ${sec.table ? `<div class="prose-table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>${sec.table.headers.map((h) => `<th>${h}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${sec.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('\n                    ')}
+                  </tbody>
+                </table>
+              </div>` : ''}
             </section>`).join('\n            ')}
           </div>
+
+          ${articleFaqsHtml}
 
           <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
             <h2 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem;">Related Products From ${company.name}</h2>
@@ -1477,7 +1549,57 @@ blogArticles.forEach((a) => {
         </div>
       </section>
 
-      ${a.showTrustSignals === false ? '' : compactTestimonialsSection(relProds[0] ? relProds[0].name : a.category)}`;
+      ${compactTestimonialsSection(relProds[0] ? relProds[0].name : a.category)}`;
+
+  const articleJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${company.siteUrl}/blog/${a.slug}.html`,
+      },
+      headline: a.title,
+      description: a.metaDescription,
+      url: `${company.siteUrl}/blog/${a.slug}.html`,
+      image: [`${company.siteUrl}/${a.image}`],
+      datePublished: a.publishedIso,
+      dateModified: a.publishedIso,
+      author: {
+        '@type': 'Organization',
+        name: company.name,
+        url: `${company.siteUrl}/index.html`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: company.name,
+        url: `${company.siteUrl}/index.html`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${company.siteUrl}/assets/favicon.svg`,
+        },
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
+        { '@type': 'ListItem', position: 3, name: a.title, item: `${company.siteUrl}/blog/${a.slug}.html` },
+      ],
+    },
+    productSchemaJsonLd({
+      name: relProds[0] ? relProds[0].name : a.title,
+      description: a.metaDescription,
+      url: `${company.siteUrl}/blog/${a.slug}.html`,
+      image: a.image,
+    }),
+  ];
+
+  if (Array.isArray(a.faqs) && a.faqs.length) {
+    articleJsonLd.push(faqSchemaJsonLd(a.faqs));
+  }
 
   fs.writeFileSync(`blog/${a.slug}.html`, pageShell({
     prefix: '../',
@@ -1487,51 +1609,7 @@ blogArticles.forEach((a) => {
     title: a.metaTitle,
     description: a.metaDescription,
     ogType: 'article',
-    jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': `${company.siteUrl}/blog/${a.slug}.html`,
-        },
-        headline: a.title,
-        description: a.metaDescription,
-        url: `${company.siteUrl}/blog/${a.slug}.html`,
-        image: [`${company.siteUrl}/${a.image}`],
-        datePublished: a.publishedIso,
-        dateModified: a.publishedIso,
-        author: {
-          '@type': 'Organization',
-          name: company.name,
-          url: `${company.siteUrl}/index.html`,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: company.name,
-          url: `${company.siteUrl}/index.html`,
-          logo: {
-            '@type': 'ImageObject',
-            url: `${company.siteUrl}/assets/favicon.svg`,
-          },
-        },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
-          { '@type': 'ListItem', position: 3, name: a.title, item: `${company.siteUrl}/blog/${a.slug}.html` },
-        ],
-      },
-      ...(a.showTrustSignals === false ? [] : [productSchemaJsonLd({
-        name: relProds[0] ? relProds[0].name : a.title,
-        description: a.metaDescription,
-        url: `${company.siteUrl}/blog/${a.slug}.html`,
-        image: a.image,
-      })]),
-    ],
+    jsonLd: articleJsonLd,
     content: articleContent,
   }));
 });
@@ -1799,7 +1877,7 @@ generateSeoExpansionPages({
 // =========================================================================
 // 10. SITEMAP.XML (Complete Google Search Console URLs)
 // =========================================================================
-const lastModDate = '2026-12-12';
+const lastModDate = '2026-12-13';
 const sitemapEntries = [
   { loc: `${company.siteUrl}/index.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/about-us.html`, lastmod: lastModDate },
