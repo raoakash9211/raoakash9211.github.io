@@ -1463,6 +1463,12 @@ blogArticles.forEach((a) => {
       </section>`
     : '';
 
+  const introHtml = Array.isArray(a.introParagraphs) && a.introParagraphs.length
+    ? `<div style="margin-bottom:2rem;">
+        ${a.introParagraphs.map((p) => `<p>${p}</p>`).join('\n        ')}
+      </div>`
+    : '';
+
   const articleContent = `
       <article class="bg-white">
         <header class="bg-light border-b" style="padding:3rem 0;">
@@ -1483,6 +1489,7 @@ blogArticles.forEach((a) => {
 
         <div class="container" style="max-width:56rem;padding-top:2.5rem;padding-bottom:3.5rem;">
           <div class="prose">
+            ${introHtml}
             ${takeawaysHtml}
             ${tocHtml}
             ${normalizedSections.map((sec) => `<section id="${sec.id}">
@@ -1895,6 +1902,9 @@ const sitemapEntries = [
     loc: `${company.siteUrl}/blog/${b.slug}.html`,
     lastmod: lastModDate,
   })),
+  ...(fs.existsSync('blog/scaffolding-material-factory-gurgaon.html')
+    ? [{ loc: `${company.siteUrl}/blog/scaffolding-material-factory-gurgaon.html`, lastmod: lastModDate }]
+    : []),
   ...getAllSeoSitemapPaths().map((rel) => ({
     loc: `${company.siteUrl}/${rel}`,
     lastmod: lastModDate,

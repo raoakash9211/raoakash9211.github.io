@@ -833,22 +833,38 @@ export const blogArticles = [
   },
   {
     slug: 'adjustable-prop-jack-applications',
-    title: 'How to Select the Right Adjustable Prop Jack for Slab Shoring',
-    metaTitle: 'How to Select Adjustable Prop Jacks | Concrete Shoring Guide',
-    metaDescription: 'Find out how builders choose adjustable prop jack height ranges, pipe gauges, collar threads, and U-head plates for slab casting.',
+    title: 'How to Choose the Right Adjustable Prop Jack for Slab Shoring',
+    metaTitle: 'Adjustable Prop Jacks for Slab Shoring | Elegant Scaffoldings',
+    metaDescription: 'Learn how to choose adjustable prop jacks for slab shoring by checking support height, top connections, adjustment parts, and site conditions.',
     category: 'Props & Shoring',
-    publishedDate: 'April 10, 2026',
-    publishedIso: '2026-04-10',
+    publishedDate: 'December 13, 2026',
+    publishedIso: '2026-12-13',
     readTime: '4 min read',
-    excerpt: 'How contractors match prop jack height ranges, collar threads, and top plate configurations to slab thickness and ceiling clearances.',
+    excerpt: 'Choosing an adjustable prop jack starts with the slab and the space beneath it—covering support height, top connections, locking parts, and site conditions.',
     image: 'assets/images/product_prop_jacks_1796264699681.jpg',
     imageAlt: 'Adjustable steel telescopic prop jacks and U-head jacks prepared for slab shoring',
+    introParagraphs: [
+      'Choosing an adjustable prop jack starts with the slab and the space beneath it. The right setup depends on the required support height, the formwork arrangement, the ground condition, and the project’s design. Taking a few measurements before procurement can help contractors select equipment that fits the work more reliably.',
+    ],
     sections: [
-      ['Measure Floor-to-Soffit Clearance Accurately', [
-        'Selecting an Adjustable Steel Prop begins with measuring minimum slab thickness allowances, shuttering plate height, and C channel runner depth from the finished floor-to-soffit clearance. Picking a prop range that operates comfortably within its middle extension travel maximizes stability compared to over-extending a shorter jack.',
+      ['Measure the full support height', [
+        'Measure from the supporting floor to the underside of the slab. Then account for the height of the shuttering plate and any C channels or other runners in the formwork arrangement. This gives the team a clearer picture of the prop’s required working range.',
+        'Avoid choosing a prop based only on its maximum extension. Where the product range allows, selecting a suitable size that works within its intended adjustment range can help keep the setup practical. Confirm the product specifications and project design before use.',
       ]],
-      ['Inspect Collar Threads, Pin Spacing & Plate Alignment', [
-        'Look for clean rolled collar threads that turn smoothly even in dusty site conditions, sturdy lock pins seated cleanly through the inner tube holes, and square welded top/bottom plates. For beam bottoms requiring timber or steel runners, pairing jacks or Cuplock grids with Scaffolding U Jacks keeps bearers centered.',
+      ['Check the top connection', [
+        'The top of the support should suit the formwork components it will carry. A U head jack can cradle a runner or bearer, while a flat plate may suit other arrangements. Check the dimensions and compatibility of the prop, jack, and formwork parts before ordering.',
+      ]],
+      ['Inspect the adjustment and locking parts', [
+        'Before use, check that the collar turns smoothly, the threads are in usable condition, and the locking pin fits correctly. Inspect the inner and outer tubes for visible damage, deformation, or corrosion, and check that the plates are properly aligned.',
+        'Damaged or mismatched components should be assessed by a qualified person and handled according to the site’s inspection process.',
+      ]],
+      ['Plan for the site conditions', [
+        'A prop jack needs a suitable, stable bearing surface. The project team should consider the ground or floor condition, spacing, bracing, intended loads, and access around the work area. Temporary support arrangements should follow the project design and be reviewed by a qualified site or structural professional.',
+      ]],
+      ['Share project details when sourcing prop jacks', [
+        'When contacting a supplier, have the support height, formwork layout, approximate quantity, and required top connection ready. If the equipment will be added to an existing fleet, share the relevant sizes and compatibility requirements as well.',
+        'Elegant Scaffoldings manufactures scaffolding and shuttering materials in Gurgaon, including adjustable steel props, base jacks, and U jacks. Explore the <a href="../products/adjustable-steel-prop.html" class="text-link">adjustable steel prop range</a> and <a href="../index.html" class="text-link">scaffolding products</a>, or contact the team to discuss your project requirements.',
+        'A well-matched prop jack is selected as part of the complete support arrangement. Measure the setup, check component compatibility, and have the temporary works reviewed for the project before installation.',
       ]],
     ],
     relatedProducts: ['adjustable-steel-prop', 'scaffolding-base-jack', 'scaffolding-u-jack'],
