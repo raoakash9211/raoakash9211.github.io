@@ -311,10 +311,12 @@ function pageShell({
     .map((n) => `<a href="${n.href}" class="${n.key === activeNav ? 'active' : ''}">${n.label}</a>`)
     .join('\n          ');
 
+  const pageType = canonicalPath === 'about-us.html' ? 'AboutPage' : canonicalPath === 'contact-us.html' ? 'ContactPage' : ['products.html','locations.html','industries.html','blog.html'].includes(canonicalPath) ? 'CollectionPage' : 'WebPage';
+  const pageEntity = {'@context':'https://schema.org','@type':pageType,'@id':canonicalUrl+'#webpage',url:canonicalUrl,name:title,description,isPartOf:{'@id':company.siteUrl+'/#website'},publisher:{'@id':company.siteUrl+'/#organization'}};
   const ldScript = jsonLd
     ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
         .filter((obj) => obj['@type'] !== 'Product' || canonicalPath.startsWith('products/'))
-        .map((obj) => `<script type="application/ld+json">${JSON.stringify(normalizeSchema(obj))}</script>`)
+        .concat([pageEntity]).map((obj) => { const normalized = normalizeSchema(obj); if (['Product','Service','BlogPosting','BreadcrumbList'].includes(normalized['@type'])) normalized['@id'] = canonicalUrl+'#'+({'Product':'product','Service':'service','BlogPosting':'article','BreadcrumbList':'breadcrumb'}[normalized['@type']]); return `<script type="application/ld+json">${JSON.stringify(normalized)}</script>`; })
         .join('\n    ')
     : '';
 
@@ -357,6 +359,8 @@ function pageShell({
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${ogImageUrl}" />
     <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="${prefix}assets/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -739,7 +743,7 @@ fs.writeFileSync('index.html', pageShell({
       '@type': 'Organization',
       name: company.name,
       url: `${company.siteUrl}/`,
-      logo: `${company.siteUrl}/assets/favicon.svg`,
+      logo: `${company.siteUrl}/assets/logo.png`,
       image: `${company.siteUrl}/assets/images/hero_scaffolding_structure_1796264699377.jpg`,
       telephone: company.phoneE164,
       email: company.email,
@@ -1526,7 +1530,7 @@ blogArticles.forEach((a) => {
         url: `${company.siteUrl}/`,
         logo: {
           '@type': 'ImageObject',
-          url: `${company.siteUrl}/assets/favicon.svg`,
+          url: `${company.siteUrl}/assets/logo.png`,
         },
       },
     },
