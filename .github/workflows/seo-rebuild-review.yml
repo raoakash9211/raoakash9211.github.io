@@ -31,13 +31,12 @@ jobs:
             if(!s.includes('rel="canonical"'))throw Error('Missing canonical: '+p);
             fs.writeFileSync(p,s);
           }
-          fs.copyFileSync('sitemap.xml','public/sitemap.xml');
           console.log('Validated '+files.length+' HTML pages');
           JS
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- '*.html' sitemap.xml public/sitemap.xml
+          git add -- '*.html' sitemap.xml
           if ! git diff --cached --quiet; then
             git commit -m "Regenerate and validate all 74 SEO pages"
             git push origin HEAD:seo-rich-snippet-fix
