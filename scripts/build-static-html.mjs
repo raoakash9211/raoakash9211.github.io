@@ -132,14 +132,7 @@ function productCardHtml(p, prefix, filterAttrs = false) {
   </article>`;
 }
 
-function ratingBadgeHtml({ dark = false, linkHref = '#customer-reviews' } = {}) {
-  const starSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-  return `<a href="${linkHref}" class="rating-inline${dark ? ' rating-inline-dark' : ''}" aria-label="Rated ${siteRating.ratingValue} out of ${siteRating.bestRating} from ${siteRating.reviewCount} customer reviews">
-    <span class="rating-score">${siteRating.ratingValue}</span>
-    <span class="rating-stars" aria-hidden="true">${starSvg.repeat(5)}</span>
-    <span class="rating-count">(${siteRating.reviewCount} Customer Reviews)</span>
-  </a>`;
-}
+function ratingBadgeHtml() { return ''; }
 
 function productRatingFields() {
   return {
@@ -187,9 +180,9 @@ function productSchemaJsonLd({
     manufacturer: {
       '@type': 'Organization',
       name: company.name,
-      url: `${company.siteUrl}/index.html`,
+      url: `${company.siteUrl}/`,
     },
-    ...productRatingFields(),
+
   };
   if (category) obj.category = category;
   if (sku) obj.sku = sku;
@@ -230,37 +223,7 @@ function faqSectionHtml(faqs, heading, bgClass = 'bg-white') {
       </section>`;
 }
 
-function compactTestimonialsSection(subjectLabel = 'Scaffolding & Shuttering') {
-  return `<section id="customer-reviews" class="section bg-light border-b" aria-label="Customer Reviews">
-        <div class="container">
-          <div class="section-header-row" style="margin-bottom:1.75rem;">
-            <div>
-              <p class="kicker">Client Rating &amp; Reviews</p>
-              <h2 style="font-size:1.375rem;font-weight:700;">Verified Contractor &amp; Buyer Feedback &mdash; ${subjectLabel}</h2>
-            </div>
-            ${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}
-          </div>
-          <div class="grid-3">
-            ${testimonialSlots.map((t) => `<article class="card" style="padding:1.375rem;background:#ffffff;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-                <p style="font-size:0.75rem;font-weight:600;color:#c84409;">${t.clientType}</p>
-                <span class="rating-stars" aria-label="${t.rating || '5'} out of 5 rating">
-                  ${'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'.repeat(5)}
-                </span>
-              </div>
-              <p style="margin-top:0.75rem;font-size:0.875rem;color:#334155;line-height:1.6;flex:1;">&ldquo;${t.quote}&rdquo;</p>
-              <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid #e2e8f0;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-                  <p style="font-size:0.8125rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
-                  <time datetime="${t.publishedIso}" style="font-size:0.75rem;color:#64748b;">${t.publishedDate}</time>
-                </div>
-                <p style="margin-top:0.125rem;font-size:0.75rem;color:#64748b;">${t.reviewerRole}</p>
-              </div>
-            </article>`).join('\n            ')}
-          </div>
-        </div>
-      </section>`;
-}
+function compactTestimonialsSection() { return ''; }
 
 function directContactCtaSection(prefix, productName = '', quoteSection = null) {
   const waCta = buildWhatsAppUrl(productName);
@@ -309,6 +272,18 @@ function directContactCtaSection(prefix, productName = '', quoteSection = null) 
   </section>`;
 }
 
+function normalizeSchema(value) {
+  if (Array.isArray(value)) return value.map(normalizeSchema);
+  if (value && typeof value === 'object') {
+    const out = Object.fromEntries(Object.entries(value).filter(([k]) => !['review','aggregateRating'].includes(k)).map(([k,v]) => [k,normalizeSchema(v)]));
+    if (out['@type'] === 'Organization') out['@id'] = company.siteUrl + '/#organization';
+    if (out['@type'] === 'WebSite') out['@id'] = company.siteUrl + '/#website';
+    if (out['@type'] === 'Article') out['@type'] = 'BlogPosting';
+    return out;
+  }
+  return typeof value === 'string' ? value.replaceAll(company.siteUrl + '/index.html', company.siteUrl + '/') : value;
+}
+
 function pageShell({
   prefix,
   activeNav,
@@ -321,7 +296,7 @@ function pageShell({
   productContextName = '',
   content,
 }) {
-  const canonicalUrl = canonicalPath ? `${company.siteUrl}/${canonicalPath}` : `${company.siteUrl}/`;
+  const canonicalUrl = canonicalPath && canonicalPath !== 'index.html' ? `${company.siteUrl}/${canonicalPath}` : `${company.siteUrl}/`;
   const ogImageUrl = `${company.siteUrl}/${ogImage}`;
   const navItems = [
     { key: 'home', label: 'Home', href: `${prefix}index.html` },
@@ -338,7 +313,8 @@ function pageShell({
 
   const ldScript = jsonLd
     ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
-        .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+        .filter((obj) => obj['@type'] !== 'Product' || canonicalPath.startsWith('products/'))
+        .map((obj) => `<script type="application/ld+json">${JSON.stringify(normalizeSchema(obj))}</script>`)
         .join('\n    ')
     : '';
 
@@ -724,39 +700,6 @@ const homeContent = `
       <!-- Homepage Direct Contact Section (No Enquiry Form) -->
       ${directContactCtaSection('./')}
 
-      <!-- Customer Reviews Section -->
-      <section id="customer-reviews" class="section bg-white border-b" aria-labelledby="testimonials-heading">
-        <div class="container">
-          <div class="section-header-row" style="margin-bottom:2rem;">
-            <div style="max-width:44rem;">
-              <p class="kicker">Client Reviews</p>
-              <h2 id="testimonials-heading" class="section-title">Customer Feedback &amp; Site Testimonials</h2>
-              <p class="section-lead">Feedback from construction contractors, scaffolding rental buyers, and builders sourcing formwork and staging equipment across India.</p>
-            </div>
-            ${ratingBadgeHtml({ dark: false, linkHref: '#customer-reviews' })}
-          </div>
-          <div class="grid-3">
-            ${testimonialSlots.map((t) => `<article class="card" style="padding:1.5rem;background:#f8fafc;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-                <p style="font-size:0.75rem;font-weight:600;color:#c84409;">${t.clientType}</p>
-                <span style="display:inline-flex;align-items:center;gap:2px;color:#c84409;" aria-label="5 out of 5 rating">
-                  ${'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'.repeat(5)}
-                </span>
-              </div>
-              <p style="margin-top:0.875rem;font-size:0.9375rem;color:#334155;line-height:1.6;flex:1;">&ldquo;${t.quote}&rdquo;</p>
-              <div style="margin-top:1.25rem;padding-top:0.875rem;border-top:1px solid #e2e8f0;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-                  <p style="font-size:0.875rem;font-weight:700;color:#0b1f3a;">${t.reviewerName}</p>
-                  <time datetime="${t.publishedIso}" style="font-size:0.75rem;color:#64748b;">${t.publishedDate}</time>
-                </div>
-                <p style="margin-top:0.125rem;font-size:0.75rem;color:#64748b;">${t.reviewerRole}</p>
-                <p style="margin-top:0.25rem;font-size:0.75rem;font-weight:600;color:#475569;">Supplied: ${t.productSupplied}</p>
-              </div>
-            </article>`).join('\n            ')}
-          </div>
-        </div>
-      </section>
-
       <!-- Blog Section -->
       <section class="section bg-light border-b" aria-labelledby="home-blog-heading">
         <div class="container">
@@ -795,7 +738,7 @@ fs.writeFileSync('index.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: company.name,
-      url: `${company.siteUrl}/index.html`,
+      url: `${company.siteUrl}/`,
       logo: `${company.siteUrl}/assets/favicon.svg`,
       image: `${company.siteUrl}/assets/images/hero_scaffolding_structure_1796264699377.jpg`,
       telephone: company.phoneE164,
@@ -813,7 +756,7 @@ fs.writeFileSync('index.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
       name: company.name,
-      url: `${company.siteUrl}/index.html`,
+      url: `${company.siteUrl}/`,
       image: `${company.siteUrl}/assets/images/hero_scaffolding_structure_1796264699377.jpg`,
       description: company.businessType,
       priceRange: '₹₹',
@@ -831,17 +774,17 @@ fs.writeFileSync('index.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: company.name,
-      url: `${company.siteUrl}/index.html`,
+      url: `${company.siteUrl}/`,
       publisher: {
         '@type': 'Organization',
         name: company.name,
-        url: `${company.siteUrl}/index.html`,
+        url: `${company.siteUrl}/`,
       },
     },
     productSchemaJsonLd({
       name: `${company.name} — Scaffolding & Shuttering Product Range`,
       description: `Complete manufacturer-direct range of Shuttering Plates, Adjustable Prop Jacks, C Channels, Cuplock Standards, Ledgers, U Jacks, Base Jacks, Challi, Joint Pins, and Clamps from Gurgaon, Haryana.`,
-      url: `${company.siteUrl}/index.html`,
+      url: `${company.siteUrl}/`,
       image: 'assets/images/cuplock-vertical.jpg',
     }),
     faqSchemaJsonLd(homeFaqs),
@@ -924,7 +867,7 @@ fs.writeFileSync('about-us.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'About Us', item: `${company.siteUrl}/about-us.html` },
       ],
     },
@@ -1006,7 +949,7 @@ fs.writeFileSync('manufacturing.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Manufacturing', item: `${company.siteUrl}/manufacturing.html` },
       ],
     },
@@ -1124,7 +1067,7 @@ fs.writeFileSync('products.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Products', item: `${company.siteUrl}/products.html` },
       ],
     },
@@ -1313,7 +1256,7 @@ allProductPages.forEach((p) => {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Products', item: `${company.siteUrl}/products.html` },
         { '@type': 'ListItem', position: 3, name: p.name, item: `${company.siteUrl}/products/${p.slug}.html` },
       ],
@@ -1396,7 +1339,7 @@ fs.writeFileSync('blog.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
       ],
     },
@@ -1575,12 +1518,12 @@ blogArticles.forEach((a) => {
       author: {
         '@type': 'Organization',
         name: company.name,
-        url: `${company.siteUrl}/index.html`,
+        url: `${company.siteUrl}/`,
       },
       publisher: {
         '@type': 'Organization',
         name: company.name,
-        url: `${company.siteUrl}/index.html`,
+        url: `${company.siteUrl}/`,
         logo: {
           '@type': 'ImageObject',
           url: `${company.siteUrl}/assets/favicon.svg`,
@@ -1591,7 +1534,7 @@ blogArticles.forEach((a) => {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.siteUrl}/blog.html` },
         { '@type': 'ListItem', position: 3, name: a.title, item: `${company.siteUrl}/blog/${a.slug}.html` },
       ],
@@ -1729,7 +1672,7 @@ fs.writeFileSync('contact-us.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${company.siteUrl}/contact-us.html` },
       ],
     },
@@ -1792,7 +1735,7 @@ fs.writeFileSync('privacy-policy.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${company.siteUrl}/privacy-policy.html` },
       ],
     },
@@ -1856,7 +1799,7 @@ fs.writeFileSync('terms-and-conditions.html', pageShell({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/index.html` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.siteUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Terms & Conditions', item: `${company.siteUrl}/terms-and-conditions.html` },
       ],
     },
@@ -1886,7 +1829,7 @@ generateSeoExpansionPages({
 // =========================================================================
 const lastModDate = '2026-12-13';
 const sitemapEntries = [
-  { loc: `${company.siteUrl}/index.html`, lastmod: lastModDate },
+  { loc: `${company.siteUrl}/`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/about-us.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/products.html`, lastmod: lastModDate },
   { loc: `${company.siteUrl}/manufacturing.html`, lastmod: lastModDate },

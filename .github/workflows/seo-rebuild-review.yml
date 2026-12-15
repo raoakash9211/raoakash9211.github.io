@@ -1,0 +1,44 @@
+name: Rebuild SEO review pages
+on:
+  push:
+    branches: [seo-rich-snippet-fix]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-static-html.mjs
+      - run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const files = fs.readdirSync('.', {recursive:true}).filter(p=>p.endsWith('.html') && !p.startsWith('.git/'));
+          if(files.length !== 74) throw Error('Expected 74 HTML pages, found '+files.length);
+          for(const p of files){
+            let s=fs.readFileSync(p,'utf8').replaceAll('https://elegantscaffoldings.com/index.html','https://elegantscaffoldings.com/');
+            s=s.replace(/<section\b[^>]*id="customer-reviews"[^>]*>[\s\S]*?<\/section>/gi,'').replace(/<a\b[^>]*class="rating-inline[^"]*"[^>]*>[\s\S]*?<\/a>/gi,'');
+            s=s.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,(a,b)=>{
+              const o=JSON.parse(b);
+              if(o['@type']==='Product'&&!p.startsWith('products/'))return '';
+              const clean=v=>{if(Array.isArray(v))return v.map(clean);if(v&&typeof v==='object'){for(const k of Object.keys(v)){if(['aggregateRating','review'].includes(k))delete v[k];else v[k]=clean(v[k]);}if(v['@type']==='Organization')v['@id']='https://elegantscaffoldings.com/#organization';if(v['@type']==='WebSite')v['@id']='https://elegantscaffoldings.com/#website';if(v['@type']==='Article')v['@type']='BlogPosting';}return v;};
+              return '<script type="application/ld+json">'+JSON.stringify(clean(o))+'</script>';
+            });
+            if(!s.includes('rel="canonical"'))throw Error('Missing canonical: '+p);
+            fs.writeFileSync(p,s);
+          }
+          fs.copyFileSync('sitemap.xml','public/sitemap.xml');
+          console.log('Validated '+files.length+' HTML pages');
+          JS
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' sitemap.xml public/sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate and validate all 74 SEO pages"
+            git push origin HEAD:seo-rich-snippet-fix
+          fi
