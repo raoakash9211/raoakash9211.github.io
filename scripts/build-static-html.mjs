@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { metaDescriptions } from './meta-descriptions.mjs';
 import {
   company,
   buildWhatsAppUrl,
@@ -296,6 +297,7 @@ function pageShell({
   productContextName = '',
   content,
 }) {
+  description = metaDescriptions[canonicalPath || 'index.html'] || description;
   const canonicalUrl = canonicalPath && canonicalPath !== 'index.html' ? `${company.siteUrl}/${canonicalPath}` : `${company.siteUrl}/`;
   const ogImageUrl = `${company.siteUrl}/${ogImage}`;
   const navItems = [
@@ -316,7 +318,7 @@ function pageShell({
   const ldScript = jsonLd
     ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
         .filter((obj) => obj['@type'] !== 'Product' || canonicalPath.startsWith('products/'))
-        .concat([pageEntity]).map((obj) => { const normalized = normalizeSchema(obj); if (['Product','Service','BlogPosting','BreadcrumbList'].includes(normalized['@type'])) normalized['@id'] = canonicalUrl+'#'+({'Product':'product','Service':'service','BlogPosting':'article','BreadcrumbList':'breadcrumb'}[normalized['@type']]); return `<script type="application/ld+json">${JSON.stringify(normalized)}</script>`; })
+        .concat([pageEntity]).map((obj) => { const normalized = normalizeSchema(obj); if (['Product','Service','BlogPosting','WebPage','AboutPage','ContactPage','CollectionPage'].includes(normalized['@type'])) normalized.description = description; if (['Product','Service','BlogPosting','BreadcrumbList'].includes(normalized['@type'])) normalized['@id'] = canonicalUrl+'#'+({'Product':'product','Service':'service','BlogPosting':'article','BreadcrumbList':'breadcrumb'}[normalized['@type']]); return `<script type="application/ld+json">${JSON.stringify(normalized)}</script>`; })
         .join('\n    ')
     : '';
 
@@ -1874,3 +1876,24 @@ ${sitemapEntries
 fs.writeFileSync('sitemap.xml', sitemapXml);
 
 console.log(`Generated ${sitemapEntries.length - 1} static HTML pages + PDF sitemap entry for ${company.siteUrl}`);
+
+const expectedHtml = sitemapEntries.map(entry => entry.loc.slice(company.siteUrl.length + 1) || 'index.html').filter(path => path.endsWith('.html'));
+if (expectedHtml.length !== Object.keys(metaDescriptions).length || new Set(expectedHtml).size !== expectedHtml.length) throw new Error('Meta description coverage mismatch');
+const seenDescriptions = new Set();
+for (const path of expectedHtml) {
+  const html = fs.readFileSync(path, 'utf8');
+  const desc = metaDescriptions[path];
+  if (!desc || desc.length < 110 || desc.length > 175 || seenDescriptions.has(desc)) throw new Error('Invalid or duplicate description: ' + path);
+  seenDescriptions.add(desc);
+  for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    if (!html.includes('<meta ' + tag + ' content="' + desc + '"')) throw new Error('Metadata mismatch: ' + path + ' ' + tag);
+  }
+  const canonical = path === 'index.html' ? company.siteUrl + '/' : company.siteUrl + '/' + path;
+  if (!html.includes('<link rel="canonical" href="' + canonical + '"')) throw new Error('Canonical mismatch: ' + path);
+  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    const schema = JSON.parse(match[1]);
+    if (/"aggregateRating"|"reviewCount"|"ratingValue"/.test(match[1])) throw new Error('Unexpected rating: ' + path);
+    if (['Product','Service','BlogPosting','WebPage','AboutPage','ContactPage','CollectionPage'].includes(schema['@type']) && schema.description !== desc) throw new Error('Schema description mismatch: ' + path);
+  }
+}
+console.log('Validated ' + seenDescriptions.size + ' unique page descriptions, social metadata, canonicals and JSON-LD');
