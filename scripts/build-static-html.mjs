@@ -272,6 +272,18 @@ function directContactCtaSection(prefix, productName = '', quoteSection = null) 
   </section>`;
 }
 
+function normalizeSchema(value) {
+  if (Array.isArray(value)) return value.map(normalizeSchema);
+  if (value && typeof value === 'object') {
+    const out = Object.fromEntries(Object.entries(value).filter(([k]) => !['review','aggregateRating'].includes(k)).map(([k,v]) => [k,normalizeSchema(v)]));
+    if (out['@type'] === 'Organization') out['@id'] = company.siteUrl + '/#organization';
+    if (out['@type'] === 'WebSite') out['@id'] = company.siteUrl + '/#website';
+    if (out['@type'] === 'Article') out['@type'] = 'BlogPosting';
+    return out;
+  }
+  return typeof value === 'string' ? value.replaceAll(company.siteUrl + '/index.html', company.siteUrl + '/') : value;
+}
+
 function pageShell({
   prefix,
   activeNav,
@@ -302,7 +314,7 @@ function pageShell({
   const ldScript = jsonLd
     ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
         .filter((obj) => obj['@type'] !== 'Product' || canonicalPath.startsWith('products/'))
-        .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+        .map((obj) => `<script type="application/ld+json">${JSON.stringify(normalizeSchema(obj))}</script>`)
         .join('\n    ')
     : '';
 
